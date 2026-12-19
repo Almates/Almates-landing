@@ -1,23 +1,29 @@
-# AlmaTech · Landing
+# AlmaTech · Sitio de servicios de software
 
-Abre `dist/index.html` o inicia un servidor dentro de esta carpeta.
+Abre `dist/index.html` o inicia un servidor dentro de esta carpeta con el siguiente comando.
 
     python -m http.server 4173 --bind 127.0.0.1 --directory dist
 
-La vista local queda en http://127.0.0.1:4173/. El sitio es estático. El contenido de `dist/` puede publicarse sin instalar dependencias.
+La vista local queda en http://127.0.0.1:4173/. El sitio se puede alojar como archivos estáticos. Las fuentes Manrope e IBM Plex Mono y sus licencias están en `dist/tipografias/`.
 
-## Estructura
+## Recorrido
 
-- `index.html` contiene la portada, el selector de pedidos, los tres servicios, el proceso y el contacto.
-- `main.js` gestiona la demo, las muestras de servicios, el menú y las transiciones de scroll.
-- `scene.js` dibuja las ondas de fondo. Detiene la animación fuera de la portada y si se activa el movimiento reducido.
-- `styles.css` define la maquetación. `demo.css` estiliza el panel de pedidos y `assets/almatech.css` conserva los colores y fuentes del manual.
-- `tipografias/` incluye las fuentes locales y sus licencias.
+1. Pulsa **Probar demo** y elige el pedido 1049. En móvil, utiliza el selector situado junto al título.
+2. Pulsa **Extraer con IA** y **Consultar inventario**. Solo hay 12 ratones para un pedido de 14. Vuelve a editar, reduce la cantidad a 12, consulta el inventario y confirma.
+3. Baja a **Servicios**. La vista del portal refleja la confirmación. La API de ejemplo muestra los ratones reservados y el inventario restante. La extracción conserva las 14 unidades del documento original.
+4. Explora las cuatro fases de **Proceso** con las flechas o los nombres de cada fase.
+5. En **Contacto** puedes copiar el correo o preparar un borrador en tu aplicación de correo. El destinatario es almatech@tecalmates.com. El envío siempre lo hace la persona que escribe.
 
-## Probar el recorrido
+La demo simula la extracción, la API y la reserva con datos locales. No utiliza claves, envía documentos ni modifica un inventario externo. Al recargar se reinicia el ejemplo. La preferencia de movimiento reducido del sistema desactiva el paralaje, las animaciones y el avance automático por sección.
 
-Elige el pedido 1049 y pulsa «Extraer con IA». Consulta el inventario. Ajusta los ratones de 14 a 12 para poder confirmar. Al bajar a Servicios, la vista del portal y la respuesta de la API reflejan el cambio. El ejemplo de IA conserva las cantidades originales.
+## Archivos
 
-La demo usa datos locales de ejemplo y simula la extracción. Ningún archivo se carga ni se modifica un inventario real. El estado se reinicia al recargar. El enlace de contacto abre el cliente de correo para escribir a almatech@tecalmates.com.
+- `dist/index.html` contiene la estructura, el contenido y las ilustraciones SVG.
+- `dist/main.js` gestiona la demostración, las muestras de servicios, la navegación y el contacto.
+- `dist/scene.js` dibuja los pulsos de luz y las partículas visibles en la portada. Se detiene fuera de pantalla.
+- `dist/styles.css` define la composición y el movimiento. `dist/demo.css` contiene los estilos del simulador. `dist/assets/almatech.css` conserva los colores y fuentes de la marca.
+- `design/light.cjs` genera las dos texturas de luz originales. Los archivos WebP ya vienen incluidos. Para regenerarlos, ejecuta `node design/light.cjs` con Node y sharp 0.35 disponibles.
 
-Las referencias de diseño son [Linear](https://linear.app/) para las interfaces de producto y [Stripe](https://stripe.com/es) para los ejemplos por servicio. El contenido y los gráficos se crearon para AlmaTech.
+## Referencias de diseño
+
+El mensaje y la paleta parten de la página 15 del manual de AlmaTech. La nueva composición da más espacio al producto. [Huly](https://huly.io/) inspiró la iluminación y la jerarquía de la portada. [Raycast](https://www.raycast.com/) sirvió de referencia para mostrar una función mediante controles que se pueden probar. [Lusion](https://lusion.co/) inspiró los cambios de profundidad al desplazarse entre secciones. Los gráficos y la demo se crearon para AlmaTech.

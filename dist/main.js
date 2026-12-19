@@ -79,12 +79,7 @@ function startDemo() {
   const picker = $('#document');
   let products = orders[0];
   const stages = [
-    [
-      'Orden de compra',
-      'Simula cómo la IA lee un pedido recibido por correo.',
-      'Extraer con IA',
-      'Cantidad',
-    ],
+    ['Orden de compra', 'Extrae los artículos del documento adjunto.', 'Extraer con IA', 'Cantidad'],
     [
       'Revisa los datos',
       'Ajusta las cantidades antes de consultar el almacén.',
@@ -173,14 +168,38 @@ function startDemo() {
       phrases[i].textContent = quantity + ' ' + units[Number(picker.value)][i];
     });
   }
+  const entries = $$('.order');
+  const bars = $('.chart-bars');
+  for (let i = 0; i < 20; i++) bars.append(document.createElement('i'));
+  function reportInventory() {
+    const total = products.reduce(
+      (count, p, i) => count + p.stock - (stage === 3 ? quantities[i] : 0),
+      0,
+    );
+    $('.stock-count b').textContent = total;
+    [...bars.children].forEach((bar, i) => {
+      bar.classList.toggle('filled', i < total);
+      bar.style.transitionDelay = i * 17 + 'ms';
+    });
+    entries.forEach((entry, i) =>
+      entry.setAttribute('aria-pressed', String(i === Number(picker.value))),
+    );
+    $('.demo-note span').textContent = [
+      'Elige un pedido y prueba la extracción.',
+      'Cambia las cantidades para consultar otro escenario.',
+      'La reserva solo afecta a esta demo.',
+      'Explora el resultado en Servicios.',
+    ][stage];
+  }
   function render(focus = true) {
     short = stage === 2 && products.some((product, i) => quantities[i] > product.stock);
     syncExamples();
+    reportInventory();
     const [heading, desc, action, column] = stages[stage];
     title.textContent = short ? 'Faltan existencias' : heading;
     message.textContent = short ? 'El pedido supera el stock. Reduce las cantidades.' : desc;
     $('#qty-label').textContent = column;
-    picker.disabled = stage !== 0;
+    picker.disabled = false;
     body.dataset.step = short ? 'error' : String(stage);
     $('#ejemplo').dataset.step = body.dataset.step;
     $('.file-name').hidden = stage !== 0;
@@ -218,16 +237,16 @@ function startDemo() {
     next.textContent = short ? 'Ajustar cantidades' : action;
     back.hidden = stage === 0 || stage === 3 || short;
     $$('.demo-steps li').forEach((li, i) => {
-      li.classList.toggle('current', i === Math.min(stage, 2));
+      li.classList.toggle('current', i === stage);
       li.classList.toggle('done', i < stage);
-      if (i === Math.min(stage, 2)) li.setAttribute('aria-current', 'step');
+      if (i === stage) li.setAttribute('aria-current', 'step');
       else li.removeAttribute('aria-current');
     });
     if (focus) {
       title.focus({ preventScroll: true });
       body.classList.remove('changing');
       requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('changing')));
-      if (title.getBoundingClientRect().top < mast.offsetHeight) {
+      if (title.getBoundingClientRect().top < mast.offsetHeight && !body.closest('dialog')) {
         body.scrollIntoView({ block: 'start' });
       }
     }
@@ -238,6 +257,13 @@ function startDemo() {
     quantities = products.map((p) => p.quantity);
     render(false);
   }
+  entries.forEach((entry, i) =>
+    entry.addEventListener('click', () => {
+      if (Number(picker.value) === i) return;
+      picker.value = i;
+      reset();
+    }),
+  );
   picker.addEventListener('change', reset);
   $('.reset-demo').addEventListener('click', reset);
   function advance() {
@@ -250,11 +276,13 @@ function startDemo() {
     next.disabled = true;
     picker.disabled = true;
     $('.reset-demo').disabled = true;
+    entries.forEach((entry) => (entry.disabled = true));
     body.classList.add('extracting');
     next.textContent = 'Leyendo PDF…';
     setTimeout(() => {
       next.disabled = false;
       $('.reset-demo').disabled = false;
+      entries.forEach((entry) => (entry.disabled = false));
       body.classList.remove('extracting');
       advance();
     }, 850);
@@ -265,101 +293,146 @@ function startDemo() {
   });
   $('#ejemplo').hidden = false;
   $('.demo-link').hidden = false;
+  $('.nav-demo').hidden = false;
   render(false);
 }
 startDemo();
 
-// La página conserva el desplazamiento nativo. Cada cuadro empieza por leer
-// la geometría y aplica los estilos al final, solo a las escenas visibles.
-const hero = $('.hero');
-const stack = $('.stack');
-const sample = $('.sample');
-const serviceList = $$('.service');
-const panels = $$('.sample-panel');
-const meter = $$('.step-meter span');
-const phaseList = $$('.timeline li');
-let lockedAt = null;
-let selectedIndex = -1;
-function showService(index, force = false) {
-  if (index === selectedIndex && !force) return;
-  selectedIndex = index;
-  serviceList.forEach((article, i) => {
-    const current = i === index;
-    const control = $('button', article);
-    control.removeAttribute(small.matches ? 'aria-pressed' : 'aria-expanded');
-    control.setAttribute(small.matches ? 'aria-expanded' : 'aria-pressed', String(current));
-    article.classList.toggle('selected', current);
-    panels[i].hidden = !current;
-  });
-  stack.hidden = index < 0;
-  if (small.matches && index >= 0) serviceList[index].after(stack);
-  else if (stack.parentElement !== $('#servicios')) $('.service-list').before(stack);
+// Se conserva el nodo de la demo al ampliarlo para no reiniciar el pedido.
+const demo = $('#ejemplo');
+const modal = $('.theater');
+const expand = $('.expand-demo');
+let savedY = 0;
+function setExpandLabel(active) {
+  expand.title = active ? 'Cerrar vista ampliada' : 'Ampliar demo';
+  expand.setAttribute('aria-label', expand.title);
 }
-serviceList.forEach((article, i) => {
-  $('.choose', article).addEventListener('click', () => {
-    lockedAt = scrollY;
-    showService(small.matches && selectedIndex === i ? -1 : i);
-    if (small.matches && selectedIndex >= 0) article.scrollIntoView({ block: 'start' });
-  });
+expand.addEventListener('click', () => {
+  if (modal.open) return modal.close();
+  savedY = scrollY;
+  demo.parentElement.style.setProperty('--space', demo.offsetHeight + 'px');
+  modal.append(demo);
+  setExpandLabel(true);
+  modal.showModal();
+  expand.focus({ preventScroll: true });
 });
-small.addEventListener('change', () => showService(Math.max(0, selectedIndex), true));
+modal.addEventListener('close', () => {
+  modal.before(demo);
+  demo.parentElement.style.removeProperty('--space');
+  setExpandLabel(false);
+  window.scrollTo({ top: savedY, behavior: 'instant' });
+  expand.focus({ preventScroll: true });
+});
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.close();
+});
+
+const brief = $('.brief');
+brief.hidden = false;
+brief.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!$('#summary').value.trim()) {
+    $('#summary').value = '';
+    $('#summary').reportValidity();
+    return;
+  }
+  const subject = encodeURIComponent('Proyecto con AlmaTech · ' + $('#type').value);
+  const message = encodeURIComponent($('#summary').value.trim());
+  location.href = 'mailto:' + email.textContent + '?subject=' + subject + '&body=' + message;
+});
+
+const services = $('#servicios');
+const showcase = $('.showcase');
+const choices = $$('.choose');
+const panels = $$('.sample-panel');
+const sticky = matchMedia(
+  '(min-width: 961px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)',
+);
+let activeService = -1,
+  lastScrollStep = -1;
+function showService(index) {
+  if (index === activeService) return;
+  activeService = index;
+  showcase.dataset.layer = index;
+  choices.forEach((button, i) => {
+    const chosen = i === index;
+    button.setAttribute('aria-expanded', String(chosen));
+    const article = button.closest('.service');
+    article.classList.toggle('selected', chosen);
+    $('.detail', article).inert = !chosen;
+    panels[i].hidden = !chosen;
+  });
+}
+choices.forEach((button, i) =>
+  button.addEventListener('click', () => {
+    showService(i);
+    if (small.matches) $('.service-list').scrollIntoView({ block: 'start' });
+  }),
+);
 showService(0);
-const timeline = $('.timeline');
-const stripes = $$('.contact-art i');
-const contact = $('#contacto');
-const sections = $$('nav a').map((link) => ({ link, target: $(link.hash) }));
+
+const phases = $$('.phase');
+const indicators = $$('.rail button');
+let phaseIndex = 0;
+$('.rail').hidden = $('.phase-controls').hidden = false;
+function choosePhase(index) {
+  phaseIndex = (index + phases.length) % phases.length;
+  phases.forEach((phase, i) => {
+    phase.hidden = i !== phaseIndex;
+    indicators[i].setAttribute('aria-pressed', String(!phase.hidden));
+  });
+}
+indicators.forEach((button, i) => button.addEventListener('click', () => choosePhase(i)));
+$('.prev').addEventListener('click', () => choosePhase(phaseIndex - 1));
+$('.next').addEventListener('click', () => choosePhase(phaseIndex + 1));
+choosePhase(0);
+
+const hero = $('.hero'),
+  intro = $('.intro'),
+  contact = $('#contacto');
+const sections = $$('nav a, .nav-contact').map((link) => ({ link, target: $(link.hash) }));
 const clamp = (n) => Math.min(1, Math.max(0, n));
-const visible = (box, h) => box.bottom > 0 && box.top < h;
 let pending = false;
 function paint() {
   pending = false;
-  const h = innerHeight;
-  const y = Math.max(0, scrollY);
-  const range = document.documentElement.scrollHeight - h;
-  const read = clamp(y / Math.max(1, range));
+  const h = innerHeight,
+    y = Math.max(0, scrollY);
+  const read = clamp(y / Math.max(1, document.documentElement.scrollHeight - h));
   const active = sections.filter(({ target }) => target.getBoundingClientRect().top <= h * 0.38).at(-1);
-  const cover = hero.getBoundingClientRect();
-  const tower = stack.getBoundingClientRect();
-  const rowIndex = serviceList.findLastIndex((el) => el.getBoundingClientRect().top <= h * 0.5);
-  const stepIndex = Math.max(
-    0,
-    phaseList.findLastIndex((el) => el.getBoundingClientRect().top <= h * 0.44),
-  );
-  const steps = timeline.getBoundingClientRect();
+  const stage = services.getBoundingClientRect();
+  const space = stage.height - showcase.offsetHeight;
+  const progress = clamp((mast.offsetHeight - stage.top) / Math.max(1, space));
   const end = contact.getBoundingClientRect();
+  const offset = intro.offsetHeight;
+  const ease = 1 - clamp(y / Math.max(1, offset * 0.78));
   mast.classList.toggle('scrolled', y > 28);
   mast.style.setProperty('--read', read.toFixed(4));
   for (const { link } of sections) {
-    const selected = link === (read >= 0.999 ? sections.at(-1).link : active?.link);
-    if (selected && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
-    else if (!selected && link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+    const on = link === (read >= 0.999 ? sections.at(-1).link : active?.link);
+    if (on && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    else if (!on) link.removeAttribute('aria-current');
   }
-  if (lockedAt !== null && Math.abs(lockedAt - y) > 110) lockedAt = null;
-  if (!small.matches && lockedAt === null && visible(tower, h)) showService(Math.max(0, rowIndex));
-  meter.forEach((node, i) => {
-    node.classList.toggle('seen', i < stepIndex);
-    node.classList.toggle('current', i === stepIndex);
-    phaseList[i].classList.toggle('active', i === stepIndex);
-  });
+  if (sticky.matches && stage.bottom > 0 && stage.top < h) {
+    const i = Math.min(2, Math.floor(progress * 3));
+    if (i !== lastScrollStep) {
+      if (lastScrollStep !== -1) showService(i);
+      lastScrollStep = i;
+    }
+    showcase.style.setProperty('--scan', progress);
+  }
   if (reduceMotion.matches) return;
-  if (visible(cover, h)) {
-    hero.style.setProperty('--hero-y', y * (small.matches ? 0 : 0.19) + 'px');
-
-    hero.style.setProperty('--copy-y', y * (small.matches ? 0 : 0.055) + 'px');
+  if (y < offset + h) {
+    hero.style.setProperty('--drift', Math.min(y, offset) * 0.24 + 'px');
+    hero.style.setProperty('--lag', Math.min(y, offset) * 0.08 + 'px');
+    hero.style.setProperty('--visibility', clamp((0.68 - y / offset) * 4));
+    hero.style.setProperty('--tilt', ease * (small.matches ? 0 : 9) + 'deg');
+    hero.style.setProperty('--scale', 1 - ease * (small.matches ? 0.018 : 0.055));
   }
-  if (visible(tower, h)) {
-    const t = clamp((h - tower.top) / (h + tower.height)) - 0.5;
-    sample.style.setProperty('--turn', -t * 14 + 'deg');
-    sample.style.setProperty('--travel', -t * 36 + 'px');
+  if (stage.top < h && stage.bottom > 0) {
+    const travel = clamp((h - stage.top) / (h + stage.height)) - 0.5;
+    showcase.style.setProperty('--float', travel * 86 + 'px');
   }
-  if (visible(steps, h))
-    timeline.style.setProperty('--line', clamp((h * 0.77 - steps.top) / steps.height));
-  if (visible(end, h)) {
-    const t = clamp((h - end.top) / Math.min(h, end.height));
-    stripes.forEach((stripe, i) =>
-      stripe.style.setProperty('--stripe', (1 - t) * (58 + i * 18) - 12 + '%'),
-    );
-  }
+  if (end.top < h) contact.style.setProperty('--shift', Math.max(0, end.top) * -0.24 + 'px');
 }
 function schedule() {
   if (!pending) {
@@ -372,7 +445,7 @@ window.addEventListener('resize', schedule);
 window.addEventListener('pageshow', schedule);
 new ResizeObserver(schedule).observe(document.body);
 reduceMotion.addEventListener('change', () => {
-  for (const node of [hero, sample, timeline, ...stripes]) node.removeAttribute('style');
+  for (const node of [hero, showcase, contact]) node.removeAttribute('style');
   schedule();
 });
 if (!reduceMotion.matches && 'IntersectionObserver' in window) {

@@ -8,7 +8,7 @@
       name="description"
       content="En AlmaTech desarrollamos aplicaciones web a medida, conectamos tus sistemas y aplicamos inteligencia artificial a tareas concretas de tu negocio."
     />
-    <meta name="theme-color" content="#0B1D39" />
+    <meta name="theme-color" content="#050915" />
     <meta property="og:title" content="AlmaTech · Un solo equipo, de la interfaz a los datos." />
     <meta property="og:type" content="website" />
     <meta
@@ -21,6 +21,8 @@
     <link rel="icon" href="assets/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="assets/icono-180.png" />
     <link rel="preload" as="font" type="font/woff2" href="tipografias/Manrope.woff2" crossorigin />
+    <link rel="preload" as="image" href="assets/luz.webp" media="(min-width:761px)" />
+    <link rel="preload" as="image" href="assets/luz-movil.webp" media="(max-width:760px)" />
     <link rel="stylesheet" href="assets/almatech.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="demo.css" />
@@ -44,97 +46,201 @@
         >
           <span></span><span></span>
         </button>
+
         <nav aria-label="Principal" id="navigation">
+          <a href="#ejemplo" class="nav-demo" hidden>Demo</a>
           <a href="#servicios">Servicios</a>
           <a href="#proceso">Proceso</a>
-          <a class="nav-contact" href="#contacto">Contacto</a>
         </nav>
+        <a class="nav-contact" href="#contacto"
+          >Contacto
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 18 18 6M7 6h11v11" /></svg
+        ></a>
       </div>
       <div class="progress" aria-hidden="true"></div>
     </header>
     <main id="contenido">
       <section class="hero" id="inicio" aria-labelledby="titular">
-        <div class="scenery" aria-hidden="true">
-          <div class="waves"><canvas id="scene" width="1000" height="820"></canvas></div>
-        </div>
-        <div class="frame hero-frame">
+        <div class="intro">
+          <div class="scenery" aria-hidden="true">
+            <div class="field"></div>
+            <canvas id="scene"></canvas>
+          </div>
           <div class="hero-copy">
             <p class="eyebrow">Ingeniería de software</p>
             <h1 id="titular">
-              <span><span>Un solo equipo,</span></span>
-              <span><span>de la interfaz</span></span>
-              <span><span>a los datos.</span></span>
+              <span>Un solo equipo,</span> <span>de la interfaz <br />a los datos.</span>
             </h1>
             <p class="lead">
-              Desarrollamos aplicaciones web, conectamos tus sistemas e integramos IA en tareas
-              concretas.
+              Desarrollamos aplicaciones web a medida, conectamos tus sistemas e integramos IA en tu
+              operación.
             </p>
             <div class="hero-actions">
               <a class="cta" href="#contacto"
                 >Hablemos de tu proyecto
                 <svg
                   viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
+                  width="20"
+                  height="20"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.8"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M2 12h19m-8-8 8 8-8 8" />
-                </svg>
-              </a>
+                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+              ></a>
               <a class="demo-link" href="#ejemplo" hidden
-                ><svg viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
-                  <path d="M10 7.7 16.6 12 10 16.3Z" fill="currentColor" /></svg
-                >Ver demo</a
+                ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                  <path d="M6 5q0-2 2-1l12 7q1.5 1 0 2L8 20q-2 1-2-1Z" fill="currentColor" /></svg
+                >Probar demo</a
               >
             </div>
           </div>
-          <section
-            class="example"
-            id="ejemplo"
-            aria-label="Demo interactiva de gestión de pedidos"
-            hidden
-          >
-            <div class="demo-panel">
-              <div class="demo-header">
-                <span class="live"><i aria-hidden="true"></i>Demo interactiva</span>
+        </div>
+        <section class="example" id="ejemplo" aria-label="Demo interactiva de gestión de pedidos" hidden>
+          <div class="demo-panel">
+            <div class="demo-header">
+              <div class="app-name">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2 1 8l11 6 11-6ZM1 12l11 6 11-6M1 16l11 6 11-6" /></svg
+                ><b>Operaciones</b><span>/</span>Pedidos
+              </div>
+              <span class="live"><i aria-hidden="true"></i>Demo interactiva</span>
+              <div class="demo-tools">
                 <button
-                  class="reset-demo"
                   type="button"
+                  class="reset-demo"
                   aria-label="Reiniciar demo"
                   title="Reiniciar demo"
                 >
                   <svg
-                    width="19"
-                    height="19"
                     viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
                     aria-hidden="true"
                   >
                     <path d="M3 4v6h6M3.4 9.8A9 9 0 1 1 5 18" />
                   </svg>
                 </button>
+                <button type="button" class="expand-demo" aria-label="Ampliar demo" title="Ampliar demo">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" />
+                  </svg>
+                </button>
               </div>
-              <ol class="demo-steps" aria-label="Etapas de la demo">
-                <li>
-                  <svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6" /></svg
-                  >Documento
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24"><path d="M9 5H4v16h16V5h-5M9 3h6v5H9zM8 14l3 3 5-6" /></svg
-                  >Revisión
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24">
-                    <path d="m2 7 10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5" /></svg
-                  >Inventario
-                </li>
-              </ol>
+            </div>
+            <div class="workspace">
+              <div class="inbox">
+                <div class="panel-label">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 14 6 4h12l4 10v6H2zM2 14h6l2 3h4l2-3h6" />
+                  </svg>
+                  Bandeja de entrada
+                </div>
+                <button type="button" class="order" aria-pressed="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6" /></svg
+                  ><span><b>Pedido 1048</b><small>Teclado, monitor</small></span></button
+                ><button type="button" class="order" aria-pressed="false">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6" /></svg
+                  ><span><b>Pedido 1049</b><small>Ratón, auriculares</small></span></button
+                ><button type="button" class="order" aria-pressed="false">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6" /></svg
+                  ><span><b>Pedido 1050</b><small>Cámara, portátil</small></span>
+                </button>
+              </div>
               <div class="demo-body">
                 <div class="sheet">
                   <div class="sheet-top">
@@ -179,164 +285,615 @@
                   <button type="button" id="advance"></button>
                 </div>
               </div>
-            </div>
-          </section>
-        </div>
-      </section>
-
-      <section class="services frame" id="servicios" aria-labelledby="oferta">
-        <div class="services-head reveal">
-          <p class="eyebrow">Servicios</p>
-          <h2 id="oferta">Software a medida</h2>
-        </div>
-        <div class="stack" id="muestra" aria-live="polite">
-          <div class="workbench">
-            <div class="sample">
-              <div class="window-bar"><i aria-hidden="true"></i><span>Vista de ejemplo</span></div>
-              <div class="sample-panel dashboard">
-                <strong>Portal de pedidos</strong>
-                <div class="chart">
-                  <svg viewBox="0 0 360 114" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="area" x2="0" y2="1">
-                        <stop stop-color="#397dff" stop-opacity=".36" />
-                        <stop offset="1" stop-color="#397dff" stop-opacity=".02" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0 12H360M0 52H360M0 92H360" stroke="#d7e5f9" stroke-dasharray="3 3" />
-                    <path
-                      d="M0 92 38 69 76 76 121 47 164 65 209 32 254 46 306 15 350 23V114H0Z"
-                      fill="url(#area)"
-                    />
-                    <path
-                      d="M0 92 38 69 76 76 121 47 164 65 209 32 254 46 306 15 350 23"
-                      stroke="#174EDD"
-                      stroke-width="3"
+              <aside class="report" aria-label="Seguimiento de la demo">
+                <div class="stock">
+                  <div class="panel-label">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="17"
+                      height="17"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
                       stroke-linejoin="round"
-                      pathLength="1"
-                      class="chart-path"
-                    />
-                    <circle cx="350" cy="23" r="5" fill="#174edd" stroke="white" stroke-width="2" />
-                  </svg>
+                      aria-hidden="true"
+                    >
+                      <path d="M2 7 12 2l10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5" />
+                    </svg>
+                    Inventario
+                  </div>
+                  <div class="stock-count"><b>16</b> uds. disponibles</div>
+                  <div class="chart-bars" aria-hidden="true"></div>
+                  <div class="stock-key">Stock total de los dos artículos</div>
                 </div>
-                <div class="sample-row"><span>Pedido 1048</span><b>En revisión</b></div>
-                <div class="sample-row"><span>Pedido 1047</span><b>Confirmado</b></div>
+                <ol class="demo-steps" aria-label="Etapas de la demo">
+                  <li>Lectura con IA</li>
+                  <li>Revisión manual</li>
+                  <li>Reserva de stock</li>
+                </ol>
+              </aside>
+            </div>
+          </div>
+          <p class="demo-note">
+            Simulación con datos de ejemplo. <span>Elige un pedido y prueba la extracción.</span>
+          </p>
+        </section>
+        <dialog class="theater" aria-label="Demo ampliada"></dialog>
+      </section>
+      <section class="services" id="servicios" aria-labelledby="oferta">
+        <div class="frame showcase">
+          <div class="services-head">
+            <p class="eyebrow">Servicios</p>
+            <h2 id="oferta">
+              Un producto.<br />
+              Tres especialidades.
+            </h2>
+          </div>
+          <div class="service-list">
+            <article class="service">
+              <h3>
+                <button class="choose" type="button" aria-controls="muestra">
+                  <span>01</span>Desarrollo full-stack<svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 18 18 6M7 6h11v11" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="detail">
+                <p>
+                  Desarrollamos portales, tiendas y herramientas internas. En el portal de la demo puedes
+                  revisar un pedido, corregir cantidades y confirmar la reserva.
+                </p>
               </div>
-              <div class="sample-panel terminal" hidden>
-                <strong>API de inventario</strong>
-                <code><em>GET</em> /inventario/TEC-04</code>
-                <pre><em>200 OK</em>
+            </article>
+            <article class="service">
+              <h3>
+                <button class="choose" type="button" aria-controls="muestra">
+                  <span>02</span>Desarrollo backend<svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 18 18 6M7 6h11v11" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="detail">
+                <p>
+                  Conectamos los sistemas que ya usas. Al confirmar el pedido, una API reserva las
+                  unidades en el almacén y actualiza el stock de la tienda.
+                </p>
+              </div>
+            </article>
+            <article class="service">
+              <h3>
+                <button class="choose" type="button" aria-controls="muestra">
+                  <span>03</span>Integración de IA<svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 18 18 6M7 6h11v11" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="detail">
+                <p>
+                  Integramos modelos que leen documentos y clasifican solicitudes. Aquí, la IA identifica
+                  los artículos del pedido y tu equipo revisa las cantidades.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="stack" id="muestra">
+            <div class="workbench">
+              <svg class="device" viewBox="0 0 600 570" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="edge">
+                    <stop stop-color="#94d2ff" />
+                    <stop offset=".5" stop-color="#346fff" />
+                    <stop offset=".68" stop-color="#8ebeff" />
+                    <stop offset="1" stop-color="#1849b0" />
+                  </linearGradient>
+                  <linearGradient id="glass" x1="0" x2=".85" y2="1">
+                    <stop stop-color="#061127" />
+                    <stop offset=".56" stop-color="#123775" />
+                    <stop offset="1" stop-color="#081730" />
+                  </linearGradient>
+                  <linearGradient id="powered" x1=".1" y1="1" x2=".76" y2=".2">
+                    <stop stop-color="#072359" />
+                    <stop offset=".32" stop-color="#185be9" />
+                    <stop offset=".84" stop-color="#386efd" />
+                    <stop offset="1" stop-color="#a4d3ff" />
+                  </linearGradient>
+                  <path
+                    id="plate"
+                    d="M150 150q-18-10 0-20L336 30q18-10 36 0L558 130q18 10 0 20L372 250q-18 10-36 0Z"
+                  />
+                  <path
+                    id="side"
+                    d="M141 140q0 6 9 10L336 250q18 10 36 0L558 150q9-5 9-10v19q0 6-9 10L372 269q-18 10-36 0L150 169q-9-5-9-10Z"
+                  />
+                  <pattern id="pins" width="16" height="9" patternUnits="userSpaceOnUse">
+                    <circle cx="8" cy="4.5" r="1" fill="white" />
+                    <circle r="1" fill="white" />
+                  </pattern>
+                </defs>
+                <g stroke="#467dcd" stroke-width="1" opacity=".65">
+                  <path stroke-dasharray="4 6" d="M141 140v342M354 26v373M567 140v342M354 250v305" />
+                  <path
+                    d="M0 70 354 260 600 128M0 94l354 190L600 152M0 184l354 190L600 242M0 208l354 190L600 266M0 298l354 190L600 356M0 322l354 190L600 380"
+                  />
+                </g>
+                <g transform="translate(0 238)">
+                  <g class="layer layer2">
+                    <use href="#side" fill="url(#glass)" stroke="url(#edge)" />
+                    <use href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5" />
+                    <use
+                      href="#plate"
+                      fill="url(#powered)"
+                      stroke="#b6ddff"
+                      stroke-width="1.8"
+                      class="power"
+                    />
+                    <use href="#plate" fill="url(#pins)" opacity=".24" />
+                    <use
+                      href="#plate"
+                      transform="translate(35.4 14) scale(.9)"
+                      stroke="#8ebeff"
+                      stroke-opacity=".6"
+                    />
+                    <g
+                      transform="matrix(1 .54 -1 .54 354 84)"
+                      stroke="#d7ebff"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M45 8Q51 48 88 50 51 54 45 95 39 54 3 50 39 46 45 8ZM92 1q1 16 16 18-15 2-16 18-1-16-16-18 15-2 16-18Z"
+                      />
+                    </g>
+                    <path
+                      stroke="#a1dbff"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      d="m510 186 8-4m6-3 8-4m6-3 8-4"
+                    />
+                  </g>
+                </g>
+                <g transform="translate(0 124)">
+                  <g class="layer layer1">
+                    <use href="#side" fill="url(#glass)" stroke="url(#edge)" />
+                    <use href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5" />
+                    <use
+                      href="#plate"
+                      fill="url(#powered)"
+                      stroke="#b6ddff"
+                      stroke-width="1.8"
+                      class="power"
+                    />
+                    <use href="#plate" fill="url(#pins)" opacity=".24" />
+                    <use
+                      href="#plate"
+                      transform="translate(35.4 14) scale(.9)"
+                      stroke="#8ebeff"
+                      stroke-opacity=".6"
+                    />
+                    <g
+                      transform="matrix(1 .54 -1 .54 354 84)"
+                      stroke="#d7ebff"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <ellipse cx="52" cy="16" rx="48" ry="16" />
+                      <path
+                        d="M4 16v74a48 16 0 0 0 96 0V16M4 40a48 16 0 0 0 96 0M4 65a48 16 0 0 0 96 0"
+                      />
+                    </g>
+                    <path
+                      stroke="#a1dbff"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      d="m510 186 8-4m6-3 8-4m6-3 8-4"
+                    />
+                  </g>
+                </g>
+                <g transform="translate(0 10)">
+                  <g class="layer layer0">
+                    <use href="#side" fill="url(#glass)" stroke="url(#edge)" />
+                    <use href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5" />
+                    <use
+                      href="#plate"
+                      fill="url(#powered)"
+                      stroke="#b6ddff"
+                      stroke-width="1.8"
+                      class="power"
+                    />
+                    <use href="#plate" fill="url(#pins)" opacity=".24" />
+                    <use
+                      href="#plate"
+                      transform="translate(35.4 14) scale(.9)"
+                      stroke="#8ebeff"
+                      stroke-opacity=".6"
+                    />
+                    <g
+                      transform="matrix(1 .54 -1 .54 354 84)"
+                      stroke="#d7ebff"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="104" height="104" rx="8" />
+                      <path d="M0 25h104M23 25v79M11 12h1m8 0h1m8 0h1M40 45h46M40 62h29M40 79h39" />
+                    </g>
+                    <path
+                      stroke="#a1dbff"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      d="m510 186 8-4m6-3 8-4m6-3 8-4"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <div class="sample" aria-live="polite">
+                <div class="window-bar"><i aria-hidden="true"></i><span>Datos de la demo</span></div>
+                <div class="sample-panel dashboard">
+                  <strong>Portal de pedidos</strong>
+                  <div class="chart">
+                    <svg viewBox="0 0 360 114" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="area" x2="0" y2="1">
+                          <stop stop-color="#397dff" stop-opacity=".36" />
+                          <stop offset="1" stop-color="#397dff" stop-opacity=".02" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M0 12H360M0 52H360M0 92H360" stroke="#d7e5f9" stroke-dasharray="3 3" />
+                      <path
+                        d="M0 92 38 69 76 76 121 47 164 65 209 32 254 46 306 15 350 23V114H0Z"
+                        fill="url(#area)"
+                      />
+                      <path
+                        d="M0 92 38 69 76 76 121 47 164 65 209 32 254 46 306 15 350 23"
+                        stroke="#174EDD"
+                        stroke-width="3"
+                        stroke-linejoin="round"
+                        pathLength="1"
+                        class="chart-path"
+                      />
+                      <circle cx="350" cy="23" r="5" fill="#174edd" stroke="white" stroke-width="2" />
+                    </svg>
+                  </div>
+                  <div class="sample-row"><span>Pedido 1048</span><b>En revisión</b></div>
+                  <div class="sample-row"><span>Pedido 1047</span><b>Confirmado</b></div>
+                </div>
+                <div class="sample-panel terminal" hidden>
+                  <strong>API de inventario</strong>
+                  <code><em>GET</em> /inventario/TEC-04</code>
+                  <pre><em>200 OK</em>
 {
   "articulo": <span>"Teclado"</span>,
   "disponibles": <span>10</span>,
   "reservados": <span>8</span>
 }</pre>
-              </div>
-              <div class="sample-panel scanner" hidden>
-                <strong>Extracción de datos</strong>
-                <div class="scan-doc">
-                  <span>Pedido-1048.pdf</span>
-                  <p>Necesitamos <b>8 teclados</b> y <b>3 monitores</b> para la oficina.</p>
                 </div>
-                <div class="sample-row"><span>TEC-04</span><b>8 unidades</b></div>
-                <div class="sample-row"><span>MON-27</span><b>3 unidades</b></div>
+                <div class="sample-panel scanner" hidden>
+                  <strong>Extracción de datos</strong>
+                  <div class="scan-doc">
+                    <span>Pedido-1048.pdf</span>
+                    <p>Necesitamos <b>8 teclados</b> y <b>3 monitores</b> para la oficina.</p>
+                  </div>
+                  <div class="sample-row"><span>TEC-04</span><b>8 unidades</b></div>
+                  <div class="sample-row"><span>MON-27</span><b>3 unidades</b></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="service-list">
-          <article class="service reveal">
-            <img src="assets/full-stack.svg" width="40" height="40" alt="" />
+      </section>
+      <section class="process" id="proceso" aria-labelledby="metodo">
+        <div class="frame">
+          <div class="process-head reveal">
             <div>
-              <h3>
-                <button class="choose" type="button" aria-controls="muestra">
-                  Desarrollo full-stack
-                </button>
-              </h3>
-              <p>
-                Construimos portales y aplicaciones web para tu operación. Cada persona puede consultar,
-                editar y aprobar lo que le corresponde desde una misma pantalla.
-              </p>
+              <p class="eyebrow">Proceso</p>
+              <h2 id="metodo">Cómo trabajamos.</h2>
             </div>
-          </article>
-          <article class="service reveal">
-            <img src="assets/backend.svg" width="40" height="40" alt="" />
-            <div>
-              <h3>
-                <button class="choose" type="button" aria-controls="muestra">Desarrollo backend</button>
-              </h3>
-              <p>
-                Conectamos tus herramientas mediante APIs y bases de datos. Cuando se confirma una venta,
-                tu tienda y tu almacén comparten el mismo inventario.
-              </p>
+            <div class="phase-controls" hidden>
+              <button class="prev" aria-label="Etapa anterior">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg></button
+              ><button class="next" aria-label="Etapa siguiente">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
             </div>
-          </article>
-          <article class="service reveal">
-            <img src="assets/ia.svg" width="40" height="40" alt="" />
-            <div>
-              <h3>
-                <button class="choose" type="button" aria-controls="muestra">Integración de IA</button>
-              </h3>
-              <p>
-                Integramos modelos que leen documentos, clasifican solicitudes y proponen respuestas. Tu
-                equipo revisa los datos antes de tomar decisiones.
-              </p>
-            </div>
-          </article>
+          </div>
+          <div class="rail" hidden>
+            <button aria-controls="phase0" type="button"><span>01</span>Análisis</button
+            ><button aria-controls="phase1" type="button"><span>02</span>Prototipo</button
+            ><button aria-controls="phase2" type="button"><span>03</span>Desarrollo</button
+            ><button aria-controls="phase3" type="button"><span>04</span>Lanzamiento</button>
+          </div>
+          <div class="story" aria-live="polite">
+            <article id="phase0" class="phase">
+              <div class="phase-text">
+                <h3>Seguimos una tarea real.</h3>
+                <p>
+                  Vemos cómo trabaja tu equipo y dónde se atasca. Si los pedidos llegan por correo,
+                  medimos cuánto tarda cada uno en pasar al almacén.
+                </p>
+                <strong
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
+                  </svg>
+                  Mapa del proceso y objetivos</strong
+                >
+              </div>
+              <div class="canvas">
+                <div class="flow" aria-hidden="true">
+                  <div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="34"
+                      height="34"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M2 4h20v16H2zM2 5l10 8 10-8" /></svg
+                    >Correo
+                  </div>
+                  <div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="34"
+                      height="34"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 4H4v17h16V4h-4M8 2h8v5H8zM8 14l3 3 5-6" /></svg
+                    >Revisión
+                  </div>
+                  <div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="34"
+                      height="34"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M2 7 12 2l10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5" /></svg
+                    >Almacén
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article id="phase1" class="phase">
+              <div class="phase-text">
+                <h3>Probamos el recorrido.</h3>
+                <p>
+                  Diseñamos una primera versión navegable. Tu equipo revisa las pantallas y decide qué
+                  hacer si falta stock o llega un pedido incompleto.
+                </p>
+                <strong
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
+                  </svg>
+                  Prototipo interactivo y alcance</strong
+                >
+              </div>
+              <div class="canvas">
+                <div class="draft" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                  <div class="sketch"><b></b><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </article>
+            <article id="phase2" class="phase">
+              <div class="phase-text">
+                <h3>Construimos por entregas.</h3>
+                <p>
+                  Conectamos la aplicación a tus sistemas y probamos cada regla con casos reales. Puedes
+                  revisar los avances y pedir ajustes en cada entrega.
+                </p>
+                <strong
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
+                  </svg>
+                  Versiones funcionales y pruebas</strong
+                >
+              </div>
+              <div class="canvas">
+                <div class="checks" aria-hidden="true">
+                  <div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12l5 5 9-10" />
+                    </svg>
+                    Documento leído
+                  </div>
+                  <div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12l5 5 9-10" />
+                    </svg>
+                    Inventario verificado
+                  </div>
+                  <div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12l5 5 9-10" />
+                    </svg>
+                    Pedido registrado
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article id="phase3" class="phase">
+              <div class="phase-text">
+                <h3>Ponemos el sistema en marcha.</h3>
+                <p>
+                  Publicamos la aplicación, formamos a las personas que van a usarla y revisamos que los
+                  primeros pedidos se registren correctamente.
+                </p>
+                <strong
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
+                  </svg>
+                  Aplicación, documentación y soporte</strong
+                >
+              </div>
+              <div class="canvas">
+                <div class="deploy" aria-hidden="true">
+                  <i></i><i></i><i></i
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="46"
+                    height="46"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 21h18M12 16V3M5 10l7-7 7 7" />
+                  </svg>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-
-      <section class="process frame" id="proceso" aria-labelledby="metodo">
-        <div class="process-head">
-          <div class="reveal">
-            <p class="eyebrow">Proceso</p>
-            <h2 id="metodo">Cómo trabajamos</h2>
-          </div>
-          <div class="step-meter" aria-hidden="true">
-            <span>01</span><span>02</span><span>03</span><span>04</span>
-          </div>
-        </div>
-        <div class="process-info">
-          <ol class="timeline">
-            <li class="reveal">
-              <h3>Entendemos el problema</h3>
-              <p>
-                Recorremos una tarea real con tu equipo. Identificamos dónde se pierde tiempo y qué
-                resultado serviría para medir la mejora.
-              </p>
-            </li>
-            <li class="reveal">
-              <h3>Definimos la primera versión</h3>
-              <p>
-                Preparamos un prototipo y acordamos el alcance, las integraciones y los criterios de
-                aceptación antes de programar.
-              </p>
-            </li>
-            <li class="reveal">
-              <h3>Desarrollamos y probamos</h3>
-              <p>
-                Entregamos avances que puedes probar con tus propios casos. Revisamos los cambios contigo
-                en cada entrega.
-              </p>
-            </li>
-            <li class="reveal">
-              <h3>Lo ponemos en marcha</h3>
-              <p>
-                Publicamos la aplicación, documentamos su funcionamiento y acompañamos a las personas que
-                van a usarla.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
       <section class="contact" id="contacto" aria-labelledby="contact-title">
-        <div class="contact-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="contact-art" aria-hidden="true"></div>
         <div class="frame">
           <div class="contact-copy reveal">
             <p class="eyebrow">Contacto</p>
             <h2 id="contact-title">Hablemos de<br />tu proyecto.</h2>
-            <p>Cuéntanos qué quieres construir o qué parte de tu proceso necesitas mejorar.</p>
             <div class="email">
               <a href="mailto:almatech@tecalmates.com?subject=Proyecto%20con%20AlmaTech"
                 >almatech@tecalmates.com</a
@@ -358,6 +915,40 @@
               <span class="copy-status" role="status"></span>
             </div>
           </div>
+          <form class="brief reveal" hidden>
+            <label for="type">¿Qué quieres construir?</label>
+            <select id="type">
+              <option>Una aplicación a medida</option>
+              <option>Una integración entre sistemas</option>
+              <option>Una automatización con IA</option>
+              <option>Otro proyecto</option>
+            </select>
+            <label for="summary">Cuéntanos tu idea</label>
+            <textarea
+              id="summary"
+              rows="3"
+              placeholder="Hoy hacemos este proceso a mano y queremos…"
+              maxlength="1000"
+              required
+            ></textarea>
+            <button class="cta" type="submit">
+              Preparar correo
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M7 5h12v12" />
+              </svg>
+            </button>
+            <small>Se abrirá un borrador en tu aplicación de correo.</small>
+          </form>
         </div>
       </section>
     </main>
@@ -366,7 +957,21 @@
         <a href="#inicio" aria-label="AlmaTech, volver al inicio"
           ><img src="assets/almatech.svg" width="148" height="24" alt="AlmaTech"
         /></a>
-        <a href="#inicio">Volver al inicio</a>
+        <a href="#inicio"
+          >Volver al inicio
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 20V4M5 11l7-7 7 7" /></svg
+        ></a>
       </div>
     </footer>
   </body>
