@@ -449,6 +449,20 @@ h2 {
 .piso-cobalto li {
   border-color: #ffffff4d;
 }
+.piso-mas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-top: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+.piso-mas:hover {
+  text-decoration-thickness: 2px;
+}
 .piso-muestra {
   display: grid;
   place-items: center;
@@ -1862,6 +1876,34 @@ h2 {
 .dato:has([aria-invalid='true']) label {
   color: #a3261b;
 }
+.permiso {
+  display: flex;
+  gap: 0.8rem;
+  padding: 1.1rem clamp(1.2rem, 3vw, 1.9rem) 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.permiso input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.permiso a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.permiso:has([aria-invalid='true']) {
+  color: #a3261b;
+}
+.permiso [aria-invalid='true'] {
+  outline: 2px solid #a3261b;
+  outline-offset: 1px;
+}
 .brief-pie {
   display: flex;
   align-items: center;
@@ -2059,6 +2101,20 @@ footer {
 }
 .foot-correo {
   font-weight: 700;
+}
+.foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  width: 100%;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line-dark);
+  color: #b9c8de;
+  font-size: 0.9rem;
+}
+.foot-legal [aria-current] {
+  color: white;
 }
 
 @media (max-width: 960px) {

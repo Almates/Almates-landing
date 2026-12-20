@@ -50,7 +50,8 @@ copy.addEventListener('click', async () => {
 });
 
 // Dirección que recibe el formulario por POST, en JSON:
-// { tipo, tarea, programas: [], nombre, correo, empresa, telefono }
+// { tipo, tarea, programas: [], nombre, correo, empresa, telefono, privacidad }
+// privacidad es la fecha de la versión de la política que aceptó el visitante.
 // Cualquier respuesta 2xx cuenta como recibida. Mientras esté vacía no se envía nada y el cuadro lo dice.
 const ENVIO = '';
 
@@ -113,11 +114,12 @@ function chooseType(value) {
 }
 // Devuelve lo primero que falta, en el orden en que se lee el cuadro.
 function problem() {
-  const { nombre, correo } = brief.elements;
+  const { nombre, correo, acepta } = brief.elements;
   if (!summary.value.trim()) return [summary, 'Cuéntanos la tarea, aunque sea en una frase.'];
   if (!nombre.value.trim()) return [nombre, 'Dinos cómo te llamas.'];
   if (!correo.value.trim()) return [correo, 'Necesitamos un correo para responderte.'];
   if (!correo.checkValidity()) return [correo, 'Revisa el correo: parece que falta algo.'];
+  if (!acepta.checked) return [acepta, 'Marca la casilla de privacidad para poder responderte.'];
   return null;
 }
 function answers() {
@@ -130,6 +132,7 @@ function answers() {
     correo: text('correo'),
     empresa: text('empresa'),
     telefono: text('telefono'),
+    privacidad: brief.elements.acepta.value,
   };
 }
 function setSending(sending) {
@@ -258,6 +261,14 @@ caseList.addEventListener('keydown', (event) => {
   caseTabs[next].focus({ preventScroll: true });
 });
 openCase(Math.max(0, caseTabs.findIndex((tab) => tab.hash === location.hash)), false);
+
+// Las páginas de servicio enlazan con ?tipo=… y el formulario se abre con ese tipo marcado.
+const asked = {
+  software: 'una aplicación a medida',
+  integracion: 'una integración entre sistemas',
+  ia: 'una automatización con IA',
+}[new URLSearchParams(location.search).get('tipo')];
+if (asked) chooseType(asked);
 
 // «Necesito algo parecido» deja marcado el tipo de proyecto en el formulario.
 $$('[data-tipo]').forEach((link) =>

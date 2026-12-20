@@ -3,21 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Almates — Desarrollo de software a medida e integración de IA</title>
+    <title>Software a medida e integración de IA para empresas | Almates</title>
     <meta
       name="description"
       content="Creamos aplicaciones web a medida, conectamos tus sistemas e integramos IA para gestionar pedidos, facturas y solicitudes sin copiar datos a mano."
     />
     <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="Almates · Un solo equipo, de la interfaz a los datos." />
+    <meta property="og:title" content="Almates: software a medida e integración de IA para empresas" />
+    <meta property="og:site_name" content="Almates" />
+    <meta property="og:locale" content="es_LA" />
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="Desarrollo full-stack, backend e integración de IA para tu empresa."
+      content="Creamos aplicaciones a medida, conectamos tus sistemas e integramos IA para que tu equipo deje de copiar datos a mano."
     />
     <meta property="og:url" content="https://tecalmates.com/" />
     <meta property="og:image" content="https://tecalmates.com/assets/tarjeta-social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Almates, un solo equipo, de la interfaz a los datos" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://tecalmates.com/" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" href="assets/favicon.ico" sizes="any" />
@@ -27,6 +32,84 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="demo.css" />
     <link rel="stylesheet" href="portada.css" />
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://tecalmates.com/#empresa",
+   "name": "Almates",
+   "url": "https://tecalmates.com/",
+   "logo": "https://tecalmates.com/assets/icono-180.png",
+   "image": "https://tecalmates.com/assets/tarjeta-social.png",
+   "email": "almatech@tecalmates.com",
+   "description": "Desarrollo de software a medida, integración de sistemas e inteligencia artificial para empresas.",
+   "areaServed": [
+    "Latinoamérica",
+    "Estados Unidos"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "almatech@tecalmates.com",
+    "availableLanguage": "es"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://tecalmates.com/#web",
+   "url": "https://tecalmates.com/",
+   "name": "Almates",
+   "inLanguage": "es",
+   "publisher": {
+    "@id": "https://tecalmates.com/#empresa"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://tecalmates.com/#pagina",
+   "url": "https://tecalmates.com/",
+   "name": "Software a medida e integración de IA para empresas | Almates",
+   "inLanguage": "es",
+   "isPartOf": {
+    "@id": "https://tecalmates.com/#web"
+   },
+   "about": {
+    "@id": "https://tecalmates.com/#empresa"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Desarrollo full-stack",
+   "serviceType": "Desarrollo de software a medida",
+   "description": "Portales para clientes y proveedores, tiendas online, sistemas internos de gestión, paneles de control e informes automáticos.",
+   "provider": {
+    "@id": "https://tecalmates.com/#empresa"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Desarrollo backend",
+   "serviceType": "Integración de sistemas",
+   "description": "Conexión entre CRM, ERP, tienda y almacén, bases de datos, reglas de negocio y API documentadas.",
+   "provider": {
+    "@id": "https://tecalmates.com/#empresa"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Integración de IA",
+   "serviceType": "Automatización con inteligencia artificial",
+   "description": "Lectura de pedidos y facturas en PDF, clasificación de correos y solicitudes, con revisión humana antes de guardar.",
+   "provider": {
+    "@id": "https://tecalmates.com/#empresa"
+   }
+  }
+ ]
+}
+    </script>
+    <!-- analítica --><!-- /analítica -->
     <script src="librerias/motion.min.js" defer></script>
     <script src="demo.js" defer></script>
     <script src="recorrido.js" defer></script>
@@ -90,7 +173,7 @@
     </header>
 
     <main id="contenido">
-      <!-- Portada. Aurora de hilos de luz sobre blanco y una ventana con volumen. -->
+      <!-- Portada. Aurora de hilos de luz sobre blanco y un sistema abierto en tres capas. -->
       <section class="hero" id="inicio" aria-labelledby="titular">
         <div class="aurora" aria-hidden="true"><canvas></canvas></div>
         <div class="frame hero-copy">
@@ -106,41 +189,71 @@
             <a class="demo-link" href="#demo" hidden>Probar la demo</a>
           </div>
         </div>
-        <!-- Pantalla de muestra del pedido 1054. Es decorativa: la aplicación que se usa está en la sección Demo. -->
-        <div class="volumen" aria-hidden="true" inert>
-          <div class="losa">
-            <div class="suelo"></div>
-            <div class="canto" style="--capa: 1"></div><div class="canto" style="--capa: 2"></div><div class="canto" style="--capa: 3"></div><div class="canto" style="--capa: 4"></div><div class="canto" style="--capa: 5"></div><div class="canto" style="--capa: 6"></div><div class="canto" style="--capa: 7"></div>
-            <div class="app" data-vista="pedido" data-etapa="2">
-              <div class="app-barra">
-                <div class="app-migas"><span>Ventas</span><span>/</span><b>Pedido 1054</b></div>
-                <div class="app-ejemplo">Datos de ejemplo</div>
+        <!-- Sistema abierto por capas: interfaz, conexiones e IA, y datos. Es decorativo. -->
+        <div class="capas" aria-hidden="true" inert>
+          <div class="capas-escena">
+            <div class="capas-suelo"></div>
+
+            <div class="capa capa-datos" style="--n: -1">
+              <i class="capa-canto"></i><i class="capa-canto"></i><i class="capa-canto"></i>
+              <div class="capa-cara">
+                <div class="tabla"><b>Clientes</b><p><span>Estudio Arce</span><em>Activo</em></p><p><span>Librería Central</span><em>Activo</em></p><p><span>Academia Puente</span><em>Nuevo</em></p></div>
+                <div class="tabla"><b>Citas</b><p><span>Marta Gil</span><em>09:30</em></p><p><span>Iván Soler</span><em>11:00</em></p><p><span>Lucía Ramos</span><em>12:15</em></p></div>
+                <div class="tabla"><b>Documentos</b><p><span>Contrato.pdf</span><em>Leído</em></p><p><span>Informe.pdf</span><em>Leído</em></p><p><span>Solicitud.pdf</span><em>Leído</em></p></div>
+                <div class="tabla"><b>Mensajes</b><p><span>Cambio de cita</span><em>Hecho</em></p><p><span>Alta de cliente</span><em>Hecho</em></p><p><span>Consulta</span><em>Nuevo</em></p></div>
               </div>
-              <div class="app-cuerpo">
-                <div class="app-cola">
-                  <h3>Pedidos de hoy</h3>
-                  <ul><li><button type="button" aria-pressed="false"><span><b>Estudio Arce</b><time>09:41</time></span><small>Pedido 1052 · 5 artículos</small><em class="nuevo">Nuevo</em></button></li><li><button type="button" aria-pressed="false"><span><b>Librería Central</b><time>09:58</time></span><small>Pedido 1053 · 3 artículos</small><em class="nuevo">Nuevo</em></button></li><li><button type="button" aria-pressed="true"><span><b>Academia Puente</b><time>10:07</time></span><small>Pedido 1054 · 4 artículos</small><em class="ojo">Necesita revisión</em></button></li></ul>
-                </div>
-                <div class="app-visor">
-                  <div class="correo"><svg class="i"><use href="#i-correo" /></svg><p><b>Lucía, de Academia Puente</b> <span>Hola, adjunto nuestro pedido. ¿Me lo confirmáis?</span></p><time>10:07</time></div>
-                  <div class="hoja">
-                    <div class="hoja-cabeza"><b>Academia Puente</b><small>Centro de formación</small><span>Pedido 1054</span></div>
-                    <table><thead><tr><th>Ref.</th><th>Artículo</th><th>Uds.</th><th>Precio</th></tr></thead><tbody><tr class="leida"><td>CAM-01</td><td>Cámara web</td><td>6</td><td>72,00&nbsp;€</td></tr><tr class="leida"><td>MIC-06</td><td>Micrófono de mesa</td><td>6</td><td>54,00&nbsp;€</td></tr><tr class="leida"><td>SOP-02</td><td>Soporte para portátil</td><td>12</td><td>26,00&nbsp;€</td></tr><tr class="leida"><td>CAB-30</td><td>Cable HDMI 3 m</td><td>10</td><td>9,50&nbsp;€</td></tr></tbody></table>
-                    <p>Entrega: lunes.<br />Precios según el catálogo impreso.</p>
+              <svg class="hilos" data-hilos="datos" viewBox="0 0 920 250" preserveAspectRatio="none"></svg>
+            </div>
+
+            <div class="capa capa-conexiones" style="--n: 0">
+              <i class="capa-canto"></i><i class="capa-canto"></i><i class="capa-canto"></i>
+              <div class="capa-cara"></div>
+              <div class="nodo n-correo" style="--x: 26px; --w: 144px"><svg class="i"><use href="#i-correo" /></svg><b>Correo</b><span>Clasificado</span></div>
+              <div class="nodo n-calendario" style="--x: 184px; --w: 144px"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5" /></svg><b>Calendario</b><span>Al día</span></div>
+              <div class="nodo nodo-ia" style="--x: 342px; --w: 236px"><svg class="i" viewBox="0 0 24 24"><path d="M12 3q1.200 7.800 9 9-7.800 1.200-9 9-1.200-7.800-9-9 7.800-1.200 9-9z" /></svg><b>Borrador listo</b><span>Pendiente de revisión</span></div>
+              <div class="nodo n-documentos" style="--x: 592px; --w: 144px"><svg class="i" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5" /></svg><b>Documentos</b><span>Leídos</span></div>
+              <div class="nodo n-api" style="--x: 750px; --w: 144px"><svg class="i" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" /></svg><b>API</b><span>Conectada</span></div>
+              <svg class="hilos" data-hilos="conexiones" viewBox="0 0 920 250" preserveAspectRatio="none"></svg>
+            </div>
+
+            <div class="capa capa-interfaz" style="--n: 1">
+              <i class="capa-canto"></i><i class="capa-canto"></i><i class="capa-canto"></i>
+              <div class="capa-cara">
+                <div class="ui-barra"><b>Hoy</b><span>Agenda</span><span>Clientes</span><span>Mensajes</span><em>Datos de ejemplo</em></div>
+                <div class="ui-cuerpo">
+                  <div class="ui-tareas">
+                    <h3>Tareas</h3>
+                    <p class="hecha"><i><svg class="i"><use href="#i-hecho" /></svg></i><span><b>Confirmar la cita de Marta</b><small>Hecho a las 09:12</small></span></p>
+                    <p class="hecha"><i><svg class="i"><use href="#i-hecho" /></svg></i><span><b>Archivar el contrato firmado</b><small>Hecho a las 09:40</small></span></p>
+                    <p><i></i><span><b>Revisar la respuesta a Iván</b><small>Borrador preparado con IA</small></span></p>
+                    <p><i></i><span><b>Preparar la reunión del equipo</b><small>Antes de las 12:00</small></span></p>
+                  </div>
+                  <div class="ui-agenda">
+                    <h3>Agenda</h3>
+                    <div class="ui-horas">
+                      <time>09</time><time>10</time><time>11</time><time>12</time><time>13</time>
+                      <p style="--de: 0.5; --dura: 1"><b>Marta Gil</b><small>09:30, primera visita</small></p>
+                      <p style="--de: 2; --dura: 0.95" class="tono-2"><b>Iván Soler</b><small>11:00, videollamada</small></p>
+                      <p style="--de: 3.25; --dura: 1" class="tono-3"><b>Reunión del equipo</b><small>12:15, sala grande</small></p>
+                    </div>
+                  </div>
+                  <div class="ui-lado">
+                    <h3>Solicitudes resueltas</h3>
+                    <div class="ui-barras"><i style="--h: 46%"></i><i style="--h: 62%"></i><i style="--h: 54%"></i><i style="--h: 78%"></i><i style="--h: 94%"></i><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span></div>
+                    <p class="ui-aviso"><svg class="i"><use href="#i-correo" /></svg><span><b>3 mensajes nuevos</b><small>Ya clasificados</small></span></p>
                   </div>
                 </div>
-                <div class="app-ficha">
-                  <div class="ficha-cabeza"><h3>Pedido 1054</h3><dl><div><dt>Cliente</dt><dd>Academia Puente</dd></div><div><dt>Entrega</dt><dd>Lunes</dd></div></dl></div>
-                  <ul class="controles"><li class="bien"><svg class="i"><use href="#i-hecho" /></svg>Cliente reconocido</li><li class="ojo"><svg class="i"><use href="#i-revision" /></svg>1 precio distinto</li><li class="bien"><svg class="i"><use href="#i-hecho" /></svg>Hay existencias</li></ul>
-                  <table class="lineas con-stock"><thead><tr><th>Artículo</th><th>Uds.</th><th>Quedan</th><th class="precio">Precio</th><th>Importe</th></tr></thead><tbody><tr class="marcada"><td><b>Cámara web</b><small>CAM-01</small></td><td>6</td><td class="hay">14</td><td class="precio">79,00&nbsp;€</td><td>474,00&nbsp;€</td></tr><tr><td><b>Micrófono de mesa</b><small>MIC-06</small></td><td>6</td><td class="hay">8</td><td class="precio">54,00&nbsp;€</td><td>324,00&nbsp;€</td></tr><tr><td><b>Soporte para portátil</b><small>SOP-02</small></td><td>12</td><td class="hay">25</td><td class="precio">26,00&nbsp;€</td><td>312,00&nbsp;€</td></tr><tr><td><b>Cable HDMI de 3 m</b><small>CAB-30</small></td><td>10</td><td class="hay">60</td><td class="precio">9,50&nbsp;€</td><td>95,00&nbsp;€</td></tr></tbody></table>
-                  <fieldset class="decision"><legend><svg class="i"><use href="#i-revision" /></svg>El precio de la cámara no coincide</legend><p>El cliente escribió 72,00 €. Su tarifa actual es de 79,00 €.</p>
-                    <div><label><input type="radio" name="portada" checked /><span><b>Aplicar la tarifa actual</b><small>79,00 € por unidad</small></span></label><label><input type="radio" name="portada" /><span><b>Respetar el precio esta vez</b><small>72,00 € por unidad</small></span></label></div></fieldset>
-                </div>
               </div>
-              <div class="app-pie">
-                <div class="app-resumen"><span>Total sin IVA</span><b>1.205,00&nbsp;€</b></div>
-                <button type="button" class="app-volver">Atrás</button>
-                <button type="button" class="app-avanzar"><span>Aprobar pedido</span><svg class="i"><use href="#i-derecha" /></svg></button>
+              <div class="movil-sombra"></div>
+              <div class="movil">
+                <div class="movil-cara">
+                  <time>10:24</time>
+                  <h3>Hola, Lucía</h3>
+                  <div class="movil-cita"><small>Siguiente cita</small><b>Iván Soler</b><span>11:00, videollamada</span><em>Entrar</em></div>
+                  <p><i><svg class="i"><use href="#i-hecho" /></svg></i>Cita confirmada</p>
+                  <p><i><svg class="i"><use href="#i-hecho" /></svg></i>Contrato archivado</p>
+                  <p><i class="falta"></i>Revisar respuesta</p>
+                </div>
               </div>
             </div>
           </div>
@@ -302,6 +415,7 @@
                     <li>Tiendas online y sistemas internos de gestión</li>
                     <li>Paneles de control e informes automáticos</li>
                   </ul>
+                  <a class="piso-mas" href="software-a-medida.html">Más sobre software a medida <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
                 <div class="piso-muestra">
                   <div class="ventana" data-velocidad="0.07">
@@ -329,6 +443,7 @@
                     <li>Bases de datos y reglas de negocio</li>
                     <li>API documentadas para otros equipos</li>
                   </ul>
+                  <a class="piso-mas" href="integracion-de-sistemas.html">Más sobre integración de sistemas <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
                 <div class="piso-muestra">
                   <div class="ventana oscura" data-velocidad="0.07">
@@ -359,6 +474,7 @@
                     <li>Clasificación de correos y solicitudes</li>
                     <li>Revisión humana antes de guardar</li>
                   </ul>
+                  <a class="piso-mas" href="automatizacion-con-ia.html">Más sobre automatización con IA <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
                 <div class="piso-muestra">
                   <div class="ventana" data-velocidad="0.07">
@@ -451,7 +567,7 @@
               <a href="#caso-galeria">Galería de arte online</a>
             </div>
             <div class="casos-hojas">
-              <article class="caso" id="caso-correo" aria-labelledby="caso-correo-titulo">
+              <div class="caso" id="caso-correo" aria-labelledby="caso-correo-titulo">
                 <div class="caso-plano plano-correo" aria-hidden="true"><div class="cap cap-correo">
   <div class="cap-centro">
     <div class="cap-titulo"><b>Correos de hoy</b><span>Clasificados al llegar</span></div>
@@ -477,8 +593,8 @@
                   <ul aria-label="Tecnologías"><li>Automatización por flujos</li><li>Código propio</li><li>Modelos de IA</li><li>Gmail</li><li>Outlook</li></ul>
                   <a href="#contacto" data-tipo="una automatización con IA">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
-              </article>
-              <article class="caso" id="caso-ia" aria-labelledby="caso-ia-titulo">
+              </div>
+              <div class="caso" id="caso-ia" aria-labelledby="caso-ia-titulo">
                 <div class="caso-plano plano-ia" aria-hidden="true"><div class="cap cap-ia">
   <div class="cap-lado"><b>Documentos</b><span class="on">Devoluciones.pdf</span><span>Manual de atención.docx</span><span>Tarifas.xlsx</span><span>Garantías.pdf</span><small>4 documentos listos</small></div>
   <div class="cap-centro">
@@ -502,8 +618,8 @@
                   <ul aria-label="Tecnologías"><li>Python</li><li>FastAPI</li><li>Pydantic AI</li><li>LiteLLM</li><li>Gemini</li><li>PostgreSQL</li><li>pgvector</li><li>Docling</li><li>Celery</li><li>Redis</li><li>OpenTelemetry</li><li>React</li></ul>
                   <a href="#contacto" data-tipo="una automatización con IA">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
-              </article>
-              <article class="caso" id="caso-finanzas" aria-labelledby="caso-finanzas-titulo">
+              </div>
+              <div class="caso" id="caso-finanzas" aria-labelledby="caso-finanzas-titulo">
                 <div class="caso-plano plano-finanzas" aria-hidden="true"><div class="cap cap-finanzas">
   <div class="cap-lado"><b>Organización</b><span class="on">Organización A</span><span>Organización B</span><span>Organización C</span><small>Cada una ve solo sus datos</small></div>
   <div class="cap-centro">
@@ -528,8 +644,8 @@
                   <ul aria-label="Tecnologías"><li>Python</li><li>Django</li><li>Multi-tenant</li></ul>
                   <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
-              </article>
-              <article class="caso" id="caso-facturacion" aria-labelledby="caso-facturacion-titulo">
+              </div>
+              <div class="caso" id="caso-facturacion" aria-labelledby="caso-facturacion-titulo">
                 <div class="caso-plano plano-facturacion" aria-hidden="true"><div class="cap cap-facturas">
   <div class="cap-centro">
     <div class="cap-titulo"><b>Facturas</b><span>Clientes · Productos · Pagos</span></div>
@@ -554,8 +670,8 @@
                   <ul aria-label="Tecnologías"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Firebase</li><li>Kafka</li></ul>
                   <a href="#contacto" data-tipo="una integración entre sistemas">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
-              </article>
-              <article class="caso" id="caso-marketplace" aria-labelledby="caso-marketplace-titulo">
+              </div>
+              <div class="caso" id="caso-marketplace" aria-labelledby="caso-marketplace-titulo">
                 <div class="caso-plano plano-marketplace" aria-hidden="true"><div class="cap cap-mercado">
   <div class="cap-centro">
     <p class="cap-campo">Buscar en el catálogo</p>
@@ -583,8 +699,8 @@
                   <ul aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>Express</li><li>GraphQL</li><li>Redis</li><li>RabbitMQ</li><li>Firebase</li></ul>
                   <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
-              </article>
-              <article class="caso" id="caso-salud" aria-labelledby="caso-salud-titulo">
+              </div>
+              <div class="caso" id="caso-salud" aria-labelledby="caso-salud-titulo">
                 <div class="caso-plano plano-salud" aria-hidden="true"><div class="cap cap-salud">
   <div class="cap-centro">
     <div class="cap-titulo"><b>Registro de constantes</b><span>Paciente de ejemplo</span></div>
@@ -610,8 +726,8 @@
                   <ul aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>Firebase</li><li>SQL</li></ul>
                   <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
-              </article>
-              <article class="caso" id="caso-galeria" aria-labelledby="caso-galeria-titulo">
+              </div>
+              <div class="caso" id="caso-galeria" aria-labelledby="caso-galeria-titulo">
                 <div class="caso-plano plano-galeria" aria-hidden="true"><div class="cap cap-galeria">
   <div class="cap-titulo"><b>Obras disponibles</b><span>Pintura · Obra gráfica · Escultura</span></div>
   <div class="cap-obras">
@@ -633,7 +749,7 @@
                   <ul aria-label="Tecnologías"><li>Angular</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li></ul>
                   <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
                 </div>
-              </article>
+              </div>
             </div>
           </div>
         </div>
@@ -834,7 +950,6 @@
         </div>
       </section>
 
-      <!-- Contacto. El borrador de la derecha se escribe con las respuestas. -->
       <!-- Contacto. main.js valida el cuadro y lo envía a la dirección indicada en ENVIO. -->
       <section class="contact" id="contacto" aria-labelledby="contact-title">
         <div class="aurora" aria-hidden="true"><canvas></canvas></div>
@@ -889,6 +1004,10 @@
                 <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="120" aria-describedby="brief-nota" />
               </div>
             </div>
+            <label class="permiso">
+              <input id="acepta" name="acepta" type="checkbox" value="2026-12-20" aria-describedby="brief-nota" required />
+              <span>He leído la <a href="privacidad.html" target="_blank">política de privacidad</a> y autorizo a Almates a usar mis datos para responderme.</span>
+            </label>
             <div class="brief-pie">
               <p class="brief-nota" id="brief-nota" role="status">Usamos tus datos solo para responderte.</p>
               <button class="cta" type="submit">
@@ -931,14 +1050,12 @@
           /></a>
           <p>Un solo equipo, de la interfaz a los datos.</p>
         </div>
-        <nav aria-label="Pie de página">
-          <a href="#servicios">Servicios</a>
-          <a href="#usos">Usos</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#proceso">Proceso</a>
-          <a href="#preguntas">Preguntas</a>
-        </nav>
+        <nav aria-label="Pie de página"><a href="software-a-medida.html">Software a medida</a><a href="integracion-de-sistemas.html">Integración de sistemas</a><a href="automatizacion-con-ia.html">Automatización con IA</a><a href="#proyectos">Proyectos</a><a href="#preguntas">Preguntas</a></nav>
         <a class="foot-correo" href="mailto:almatech@tecalmates.com">almatech@tecalmates.com</a>
+        <div class="foot-legal">
+          <span>© 2026 Almates</span>
+          <nav aria-label="Textos legales"><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a><a href="terminos.html">Términos de uso</a></nav>
+        </div>
       </div>
     </footer>
   </body>
