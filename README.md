@@ -9,7 +9,7 @@ La vista local queda en http://127.0.0.1:4173/. El sitio se puede alojar como ar
 ## Secciones
 
 1. **Portada.** Fondo blanco con una aurora de hilos finos que ondea y cambia de color y de brillo. Delante, un sistema abierto en tres capas: la interfaz en web y móvil, las conexiones con IA y los datos. Entra como una sola pieza, se abre, gira un poco con el puntero y se cierra al bajar. Es decorativo y no se centra en ningún sector.
-2. **Problema.** Un correo, un PDF, una hoja y una llamada se ordenan en un solo pedido a medida que bajas.
+2. **Problema.** Un correo, una hoja de cálculo, un mensaje y una nota se ordenan en la ficha de un cliente a medida que bajas. Cada dato conserva la etiqueta de donde salió. El ejemplo vale para cualquier sector; el de pedidos está en la demo.
 3. **Demo.** Tiene dos modos. «Ver el recorrido» reproduce sola la aplicación en unos 36 segundos, con puntero, cámara y subtítulos. La velocidad se cambia con `ritmo`, en `dist/recorrido.js`. Se puede pausar, saltar a un paso o tomar el mando con un clic, y se detiene fuera de pantalla. «Probarlo tú» deja la aplicación en manos del visitante. Es una aplicación de pedidos con tres casos. En el 1052 hay un artículo sin código y faltan dos ratones. El 1053 pasa sin incidencias. En el 1054 un precio no coincide con la tarifa. Cada decisión cambia el total, la reserva, el historial y la respuesta al cliente.
 4. **Servicios.** Tres paneles que se apilan y dejan su título a la vista.
 5. **Usos.** Seis tareas, cómo se hacen a mano y cómo quedan con el sistema.

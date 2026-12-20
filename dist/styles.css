@@ -315,12 +315,45 @@ h2 {
 .origen {
   opacity: calc(1 - var(--t) * 2.2);
 }
+.origen small {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.cara .i {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--blue);
+}
+/* La nota es de papel. */
+.p4 .origen {
+  border-radius: inherit;
+  background: #fff4d6;
+}
 .destino {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   opacity: calc(var(--t) * 2.2 - 1.2);
+}
+/* De dónde salió el dato. */
+.fuente {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.35rem;
+  background: var(--cloud);
+  color: var(--slate);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .cara .celdas {
   display: grid;
-  grid-template-columns: 2fr 1fr 2fr 1fr;
+  grid-template-columns: 1fr 1fr;
   margin-top: 0.4rem;
   border: 1px solid var(--line);
   font: 500 0.82rem/1.5 var(--at-mono);
@@ -328,8 +361,11 @@ h2 {
 .celdas span {
   padding: 0.25rem 0.5rem;
 }
-.celdas span + span {
+.celdas span:nth-child(even) {
   border-left: 1px solid var(--line);
+}
+.celdas span:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
 }
 @media (min-width: 961px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   .js .problema {
