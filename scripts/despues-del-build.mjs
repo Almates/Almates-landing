@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+// Node ejecuta estos .ts con type stripping: no pueden usar el alias `@/` ni sintaxis no borrable (enum, namespace...).
 import { MIDE } from '../lib/analitica.ts';
 import { faltan } from '../lib/legal.ts';
 

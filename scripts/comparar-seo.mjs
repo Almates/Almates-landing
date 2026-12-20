@@ -12,7 +12,7 @@ const atributos = (s) => Object.fromEntries([...s.matchAll(/([\w:-]+)="([^"]*)"/
 const ordenar = (v) => Array.isArray(v) ? v.map(ordenar)
   : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordenar(v[k])])) : v;
 
-function etiquetas(html) {
+function etiquetas(html, ruta) {
   const mapa = new Map();
   const poner = (clave, valor) => mapa.set(clave, [...(mapa.get(clave) ?? []), valor].sort());
   poner('title', decodificar(html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim() ?? ''));
@@ -27,17 +27,25 @@ function etiquetas(html) {
     if (a.rel === 'alternate' && a.hreflang) poner(`alternate:${a.hreflang}`, a.href);
   }
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    poner('ld+json', JSON.stringify(ordenar(JSON.parse(json))));
+    try {
+      poner('ld+json', JSON.stringify(ordenar(JSON.parse(json))));
+    } catch (e) {
+      throw new Error(`${ruta}: JSON-LD que no se puede leer (${e.message})`);
+    }
   }
   return mapa;
 }
 
-const leer = async (base, ruta) => (await fetch(base + ruta)).text();
+const leer = async (base, ruta) => {
+  const respuesta = await fetch(base + ruta);
+  if (!respuesta.ok && ruta !== '/404.html') throw new Error(`${base}${ruta} respondió ${respuesta.status}`);
+  return respuesta.text();
+};
 const errores = [];
 const avisos = [];
 
 for (const ruta of RUTAS) {
-  const [a, b] = await Promise.all([leer(ANTES, ruta), leer(DESPUES, ruta)]).then((h) => h.map(etiquetas));
+  const [a, b] = await Promise.all([leer(ANTES, ruta), leer(DESPUES, ruta)]).then((h) => h.map((x) => etiquetas(x, ruta)));
   for (const [clave, valores] of a) {
     const nuevos = b.get(clave);
     if (!nuevos) errores.push(`${ruta}: falta ${clave} = ${valores.join(' | ')}`);
@@ -49,7 +57,11 @@ for (const ruta of RUTAS) {
 }
 
 const entradas = (xml) => new Set([...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].flatMap(([, u]) => {
-  const loc = u.match(/<loc>(.*?)<\/loc>/)[1];
+  const loc = u.match(/<loc>(.*?)<\/loc>/)?.[1];
+  if (!loc) {
+    avisos.push('sitemap: entrada sin <loc>, se salta');
+    return [];
+  }
   const alternas = [...u.matchAll(/<xhtml:link\s+([^>]*?)\/?>/g)].map(([, s]) => atributos(s)).map((x) => `${x.hreflang}=${x.href}`);
   return [`${loc}`, ...alternas.map((x) => `${loc} ${x}`)];
 }));

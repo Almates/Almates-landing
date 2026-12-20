@@ -19,6 +19,8 @@ describe('metadatos', () => {
     const m = metadatos({ ...base, pagina: 'privacidad', idioma: 'en', indexable: false });
     expect(m.robots).toEqual({ index: false });
     expect(m.alternates).toBeUndefined();
+    expect(m.openGraph).toBeUndefined();
+    expect(m.twitter).toBeUndefined();
   });
 
   it('la tarjeta social española es la de español', () => {
