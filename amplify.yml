@@ -1,0 +1,12 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        # La web es estática y dist/ ya va generada en el repositorio
+        # (python paginas/generar.py). No hay paso de npm.
+        - test -f dist/index.html
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
