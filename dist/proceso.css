@@ -1,0 +1,280 @@
+/* Proceso. Láminas animadas de cada fase. El dibujo está en la página y el movimiento, en proceso.js. */
+.canvas {
+  isolation: isolate;
+  display: grid;
+  margin-top: 1.5rem;
+}
+/* Cuadrícula de puntos que une las cuatro escenas y se pierde en los bordes. */
+.canvas::before,
+.fases .lamina {
+  background: radial-gradient(#b4c7e4 1px, transparent 1.4px) center / 20px 20px;
+}
+.canvas::before {
+  content: '';
+  z-index: -1;
+  position: relative;
+  grid-area: 1/1;
+  margin: -1rem;
+  mask: radial-gradient(closest-side, #000 45%, transparent);
+}
+.lamina {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font: 700 14px var(--at-sans);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+.canvas .lamina {
+  grid-area: 1/1;
+  /* El titular ocupa unas 19 rem: en pantallas bajas la lámina encoge para caber entera. */
+  max-height: max(16rem, calc(100svh - 21.5rem));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.25rem) scale(0.97);
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s,
+    transform 0.7s var(--out);
+}
+.canvas[data-fase='0'] > :nth-child(1),
+.canvas[data-fase='1'] > :nth-child(2),
+.canvas[data-fase='2'] > :nth-child(3),
+.canvas[data-fase='3'] > :nth-child(4) {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.12s, 0s, 0.12s;
+}
+/* En pantallas estrechas cada lámina va dentro de su fase y el marco queda vacío. */
+@media (max-width: 960px) {
+  .canvas {
+    display: none;
+  }
+}
+.fases .lamina {
+  max-width: 30rem;
+  margin: 1.5rem 0 0.25rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.lamina text {
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.lamina .l-izq {
+  text-anchor: start;
+}
+.lamina .l-t-menor {
+  font-size: 12.5px;
+}
+.lamina .l-t-media {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.lamina .l-t-blanco {
+  fill: white;
+}
+.lamina .l-t-cielo {
+  fill: var(--sky);
+}
+.lamina .l-t-ambar {
+  fill: #8a4b00;
+}
+.lamina .l-t-verde {
+  fill: #0a6b52;
+}
+
+/* Superficies */
+.l-papel {
+  fill: white;
+  stroke: #c5d4ea;
+}
+/* Sombra pintada con un degradado: un desenfoque se volvería a calcular en cada cuadro. */
+.l-sombra {
+  fill: url(#l-sombra);
+}
+.l-sombra-grande {
+  fill: url(#l-sombra-grande);
+}
+.l-tinta {
+  fill: var(--ink);
+}
+.l-azul,
+.lamina .l-cielo .l-azul {
+  fill: var(--blue);
+}
+.l-cielo {
+  fill: #9cc4ff;
+}
+.l-blanco {
+  fill: white;
+}
+.l-nube {
+  fill: var(--cloud);
+}
+.l-suave {
+  fill: #e3ecfc;
+}
+.l-verde {
+  fill: #0a6b52;
+}
+.l-menta {
+  fill: #d9f1e8;
+}
+.l-naranja {
+  fill: #c86f06;
+}
+.l-ambar,
+.l-hoja {
+  fill: #fff1d9;
+  stroke: #e2b266;
+}
+.l-hoja {
+  fill: white;
+  stroke-linejoin: round;
+}
+.l-ambar-2 {
+  fill: #f3d7a6;
+}
+.l-ambar-3 {
+  fill: #c86f06;
+}
+.l-esqueleto,
+.l-renglon,
+.l-renglones {
+  fill: #cbd9ee;
+}
+.l-renglon-azul {
+  fill: #9cb9ef;
+}
+.l-tenue {
+  fill: #ffffff3d;
+}
+.l-pieza {
+  fill: white;
+  stroke: #9dbbf3;
+}
+.l-casilla {
+  fill: white;
+  stroke: #a9bcd6;
+  stroke-width: 1.5;
+}
+.l-hueco {
+  fill: #e9f0fc80;
+  stroke: #a9c1ee;
+  stroke-dasharray: 5 5;
+}
+.l-borde {
+  stroke: white;
+  stroke-width: 2.5;
+}
+
+/* Trazos */
+.l-trazo,
+.l-cable,
+.l-pulso,
+.l-visto,
+.l-guia,
+.l-division,
+.l-aro,
+.l-onda,
+.l-alerta,
+.l-mango,
+.l-brillo {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.l-cable {
+  stroke: #8db0f3;
+  stroke-width: 2;
+}
+.l-cable-ambar {
+  stroke: #d98a1c;
+}
+.l-pulso {
+  stroke-width: 9;
+  stroke-dasharray: 0.01 300;
+}
+.l-visto {
+  stroke: white;
+  stroke-width: 2.4;
+}
+.l-guia {
+  stroke: #e0559a;
+  stroke-width: 1;
+}
+.l-division {
+  stroke: #dfe7f2;
+  stroke-width: 1;
+}
+.l-aro {
+  stroke-width: 2.5;
+}
+.l-alerta {
+  stroke: #d98a1c;
+  stroke-width: 3;
+}
+.l-mango {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+.l-lente {
+  fill: #d6e6ff80;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.l-brillo {
+  stroke: white;
+  stroke-width: 4;
+}
+.l-puntero {
+  stroke: white;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.l-toque {
+  fill: #174edd40;
+}
+
+/* Código */
+.l-puntos {
+  fill: #ffffff40;
+}
+.k-azul {
+  fill: #5b8cff;
+}
+.k-cielo {
+  fill: var(--sky);
+}
+.k-gris {
+  fill: #ffffff59;
+}
+.k-verde {
+  fill: #5fd3ae;
+}
+.k-ambar {
+  fill: #ffb547;
+}
+.k-fondo {
+  fill: #ffb54726;
+}
+.k-cursor {
+  fill: white;
+}
+.k-prueba {
+  fill: #ffffff24;
+}
+
+/* Piezas que crecen desde su centro. */
+.b-cambio,
+.d-publicar,
+.d-latido,
+.d-ondas rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}

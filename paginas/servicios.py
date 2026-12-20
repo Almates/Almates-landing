@@ -1,7 +1,7 @@
 """Textos de las tres páginas de servicio. Los usa generar.py.
 
 Cada lista se puede ampliar sin tocar nada más. Los casos se nombran por su id de sistemas.html
-(«caso-correo», «caso-ia»…): la pantalla, el resumen, el recorrido y los detalles se copian de ahí al generar.
+(«email-support», «document-assistant»…): la pantalla, el resumen, el recorrido y los detalles se copian de ahí al generar.
 «pantalla» y «tarjeta» son lo que enseña la tarjeta de ese servicio en la portada.
 """
 
@@ -18,7 +18,7 @@ SERVICIOS = [
         servicio='Desarrollo de software a medida',
         h1='Software a medida para tu forma de trabajar.',
         lead='Reunimos en una sola aplicación la tarea que hoy vive entre hojas de cálculo, correos y programas sueltos. La construimos entera, desde las pantallas hasta los datos.',
-        pantalla='caso-marketplace',
+        pantalla='marketplace',
         senales_titulo='Sabrás que te hace falta cuando pase esto.',
         senales=[
             ('La hoja de cálculo ya no da más.', 'Hay varias versiones, se rompe alguna fórmula y nadie sabe cuál es la buena.'),
@@ -42,7 +42,7 @@ SERVICIOS = [
             ('Cambios', 'Los decide el fabricante.', 'Los decides tú.'),
             ('Coste', 'Suele ser una cuota por usuario.', 'Es una inversión inicial, más el soporte que acordemos.'),
         ],
-        casos=['caso-marketplace', 'caso-finanzas', 'caso-salud', 'caso-galeria'],
+        casos=['marketplace', 'financial-platform', 'clinic', 'art-gallery'],
         tarjeta='Marketplace, finanzas, salud y galería de arte',
         preguntas=[
             ('¿Cuánto cuesta desarrollar software a medida?', COSTE),
@@ -56,13 +56,13 @@ SERVICIOS = [
     dict(
         archivo='integracion-de-sistemas.html',
         enlace='Integración de sistemas',
-        tipo='integracion',
+        tipo='integration',
         titulo='Integración de sistemas: ERP, CRM y tienda online',
         descripcion='Conectamos tu ERP, tu CRM, tu tienda online y tu almacén para que cada dato se escriba una sola vez y llegue a donde hace falta.',
         servicio='Integración de sistemas',
         h1='Integración de sistemas para escribir cada dato una sola vez.',
         lead='Conectamos los programas que ya usas. Cuando algo cambia en uno, los demás se enteran sin que nadie lo copie a mano.',
-        pantalla='caso-facturacion',
+        pantalla='billing',
         senales_titulo='El problema se nota en el día a día.',
         senales=[
             ('La tienda vende algo que no queda.', 'Las existencias se actualizan en dos sitios y dejan de coincidir.'),
@@ -85,7 +85,7 @@ SERVICIOS = [
             ('Importa y exporta archivos', 'Un proceso recoge el archivo, lo revisa y lo carga en el otro.', 'Los datos pasan cada cierto tiempo, sin copiarlos a mano.'),
             ('No permite ninguna de las dos', 'Te explicamos las opciones antes de proponer un cambio.', 'Decides con la información completa.'),
         ],
-        casos=['caso-facturacion', 'caso-marketplace'],
+        casos=['billing', 'marketplace'],
         tarjeta='Facturación, pagos y tiendas conectadas',
         preguntas=[
             ('¿Tengo que cambiar los programas que ya uso?', 'De entrada, no. Primero comprobamos si tienen una API o una forma de importar y exportar datos.'),
@@ -99,13 +99,13 @@ SERVICIOS = [
     dict(
         archivo='automatizacion-con-ia.html',
         enlace='Automatización con IA',
-        tipo='ia',
+        tipo='ai',
         titulo='Automatización con IA para empresas',
         descripcion='Automatizamos la lectura de pedidos y facturas, la respuesta a correos y las consultas sobre documentos. Tu equipo revisa lo importante.',
         servicio='Automatización con inteligencia artificial',
         h1='Automatización con IA, con tu equipo al mando.',
         lead='La IA lee correos y documentos, extrae los datos y prepara la respuesta. Una persona confirma lo que importa antes de que se guarde o se envíe.',
-        pantalla='caso-correo',
+        pantalla='email-support',
         senales_titulo='Tareas que hoy hace una persona y no deberían ocuparle el día.',
         senales=[
             ('Copiar un PDF línea por línea.', 'Los pedidos y las facturas llegan en documentos que alguien transcribe.'),
@@ -129,7 +129,7 @@ SERVICIOS = [
             ('Pregunta habitual', 'Responde con las reglas que marcaste.', 'Define esas reglas y puede cambiarlas.'),
             ('Consulta interna', 'Responde y cita el documento.', 'Abre la fuente y comprueba el dato.'),
         ],
-        casos=['caso-correo', 'caso-ia'],
+        casos=['email-support', 'document-assistant'],
         tarjeta='Correos que se ordenan solos y documentos que responden',
         preguntas=[
             ('¿Qué ocurre si la IA se equivoca?', 'Diseñamos el sistema contando con ello. Los datos que deban revisarse no se guardan hasta que una persona los confirma.'),

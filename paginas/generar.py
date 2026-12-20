@@ -1,10 +1,13 @@
-"""Genera las páginas de servicio, las legales, la 404, robots.txt y sitemap.xml dentro de dist/.
+"""Genera todas las páginas de la web dentro de dist/, en inglés y en español, además de robots.txt y sitemap.xml.
 
 Uso: python paginas/generar.py
 
-Los textos de los servicios están en servicios.py. Los datos legales se cambian aquí abajo. Después se vuelve
-a generar. No edites a mano esas páginas en dist: se sobrescriben. De index.html solo se cambian los enlaces
-del pie, la analítica y la fecha de la política que acepta el formulario.
+No edites a mano las páginas de dist: se sobrescriben. Los textos se escriben en español en estos archivos:
+  portada.html    la portada
+  servicios.py    las páginas de servicio
+  sistemas.html   los sistemas que enseñan esas páginas
+  generar.py      los textos legales, el menú y el pie
+Su traducción está en ingles.txt. Si falta alguna, este programa se para y la pide.
 Lo que esté vacío en DATOS sale resaltado como pendiente, y esa página pide a los buscadores que no la indexen.
 """
 from datetime import date
@@ -13,6 +16,7 @@ from pathlib import Path
 import json
 import re
 
+from idiomas import FALTAN, INGLES, WEB, direccion, textos_de_scripts, version
 from servicios import SERVICIOS
 
 DATOS = {
@@ -20,20 +24,24 @@ DATOS = {
     'identificacion': '',   # Número fiscal o de registro
     'domicilio': '',        # Dirección completa
     'ley': '',              # País o estado cuyas leyes se aplican, por ejemplo: «las leyes de México»
+    'ley_en': '',           # Lo mismo en inglés: «the laws of Mexico»
     'correo': 'almatech@tecalmates.com',
     'conservacion': '12 meses',       # Cuánto se guardan los mensajes que no acaban en proyecto
     'plazo': '10 días hábiles',       # En cuánto se responde a quien ejerce sus derechos
+    'conservacion_en': '12 months',
+    'plazo_en': '10 business days',
     'fecha': date(2026, 12, 20),      # Fecha de la versión. Cámbiala cuando cambie un texto
 }
 # Analítica sin cookies (Umami Cloud). Vacío = no se carga nada y las páginas dicen que no se miden visitas.
 # Al poner el identificador de la web se añade el script y cambian solos los textos de privacidad y cookies.
 ANALITICA_ID = ''
 
-WEB = 'https://tecalmates.com'
-DIST = Path(__file__).resolve().parent.parent / 'dist'
+AQUI = Path(__file__).resolve().parent
+DIST = AQUI.parent / 'dist'
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 FECHA = DATOS['fecha']
 FECHA_TEXTO = f'{FECHA.day} de {MESES[FECHA.month - 1]} de {FECHA.year}'
+MESES_EN = 'January February March April May June July August September October November December'.split()
 CORREO = f'<a href="mailto:{DATOS["correo"]}">{DATOS["correo"]}</a>'
 MIDE = bool(ANALITICA_ID)
 ETIQUETA = (
@@ -42,8 +50,17 @@ ETIQUETA = (
 ) if MIDE else ''
 
 
-def dato(clave, nombre):
-    return escape(DATOS[clave]) if DATOS[clave] else f'<mark class="pendiente">Pendiente: {nombre}</mark>'
+# Los datos legales no están en ingles.txt: los nombres propios quedan igual y el resto tiene su versión arriba.
+INGLES[FECHA_TEXTO] = f'{MESES_EN[FECHA.month - 1]} {FECHA.day}, {FECHA.year}'
+INGLES[DATOS['correo']] = DATOS['correo']
+for clave in ('titular', 'identificacion', 'domicilio', 'ley', 'conservacion', 'plazo'):
+    if DATOS[clave]:
+        INGLES[' '.join(escape(DATOS[clave]).split())] = escape(DATOS.get(f'{clave}_en', DATOS[clave]))
+assert bool(DATOS['ley']) == bool(DATOS['ley_en']), 'La ley aplicable va en los dos idiomas: ley y ley_en'
+
+
+def dato(clave, nombre=''):
+    return f'<span>{escape(DATOS[clave])}</span>' if DATOS[clave] else f'<mark class="pendiente">Pendiente: {nombre}</mark>'
 
 
 TITULAR = f'''
@@ -91,7 +108,7 @@ PRIVACIDAD = dict(
 <p>También los entregaremos si una autoridad nos lo exige conforme a la ley.</p>
 <p>Esos servicios pueden guardar los datos en un país distinto del tuyo, como Estados Unidos. Cuando la ley de tu país pida garantías para ese traslado, las aplicaremos.</p>'''),
         ('tiempo', 'Cuánto tiempo los guardamos', f'''
-<p>Mientras dure la conversación y hasta {escape(DATOS['conservacion'])} después del último mensaje. Luego los borramos.</p>
+<p>Mientras dure la conversación y hasta {dato('conservacion')} después del último mensaje. Luego los borramos.</p>
 <p>Si hay un contrato, los guardamos mientras esté vigente y durante el plazo que obligue la ley.</p>'''),
         ('derechos', 'Qué puedes pedirnos', f'''
 <p>Vivas donde vivas, puedes pedirnos:</p>
@@ -102,7 +119,7 @@ PRIVACIDAD = dict(
   <li>Oponerte a que los usemos o limitar para qué.</li>
   <li>Retirar tu autorización y pedir una prueba de ella.</li>
 </ul>
-<p>Escribe a {CORREO} y cuéntanos qué necesitas. Es gratis. Te responderemos en un máximo de {escape(DATOS['plazo'])}. Podemos pedirte un dato más para confirmar que eres tú.</p>
+<p>Escribe a {CORREO} y cuéntanos qué necesitas. Es gratis. Te responderemos en un máximo de {dato('plazo')}. Podemos pedirte un dato más para confirmar que eres tú.</p>
 <p>Si no quedas conforme con la respuesta, puedes reclamar ante la autoridad de protección de datos de tu país.</p>'''),
         ('estados-unidos', 'Si vives en Estados Unidos', '''
 <p>Las categorías de datos que recoge esta web son identificadores (nombre, correo, teléfono e IP), información profesional (empresa y programas que usas) y lo que escribas en el mensaje''' + (', además de actividad en la web' if MIDE else '') + '''.</p>
@@ -223,7 +240,7 @@ def cabeza(titulo, descripcion, ruta, indexable, raiz='', estilo='legal.css', ma
       <div class="frame mast-inner">
         <a class="brand" href="{raiz or './'}" aria-label="Almates, inicio"><img src="{raiz}assets/almates.svg" width="162" height="30" alt="" /></a>
         {menu(ruta, raiz)}
-        <a class="nav-contact" href="{raiz or './'}#contacto">Contacto</a>
+        <a class="nav-contact" href="{raiz or './'}#contact">Contacto</a>
       </div>
     </header>
 '''
@@ -235,18 +252,23 @@ def servicios(actual='', raiz=''):
         for x in SERVICIOS)
 
 
+def sistemas(raiz=''):
+    """Enlaces a cada sistema, dentro de la página de servicio que lo explica."""
+    return ''.join(
+        f'<a href="{raiz}{next(x["archivo"] for x in SERVICIOS if ide in x["casos"])}#{ide}">{nombre}</a>'
+        for ide, nombre in re.findall(r'<article id="([^"]+)">\s*<h3>(.*?)</h3>', SISTEMAS))
+
+
 def menu(actual='', raiz=''):
     """Botón del móvil y navegación. En la portada, «raiz» es «#» y los apartados van sin ruta."""
     portada = raiz == '#'
     inicio = '' if portada else (raiz or './')
     ruta = '' if portada else raiz
     columnas = (
-        ('Servicios', servicios(actual, ruta) + f'<a href="{inicio}#soporte">Soporte y mantenimiento</a>'),
-        ('Sistemas', ''.join(
-            f'<a href="{ruta}{next(x["archivo"] for x in SERVICIOS if ide in x["casos"])}#{ide}">{nombre}</a>'
-            for ide, nombre in re.findall(r'<article id="([^"]+)">\s*<h3>(.*?)</h3>', SISTEMAS))),
-        ('Conócenos', f'<a href="{inicio}#proceso">Cómo trabajamos</a><a href="{inicio}#tecnologias">Tecnologías</a>'
-                      f'<a href="{inicio}#preguntas">Preguntas frecuentes</a>'),
+        ('Servicios', servicios(actual, ruta) + f'<a href="{inicio}#support">Soporte y mantenimiento</a>'),
+        ('Sistemas', sistemas(ruta)),
+        ('Conócenos', f'<a href="{inicio}#process">Cómo trabajamos</a><a href="{inicio}#technologies">Tecnologías</a>'
+                      f'<a href="{inicio}#faq">Preguntas frecuentes</a>'),
     )
     panel = ''.join(
         f'\n                <div role="group" aria-labelledby="menu-{n}"><p id="menu-{n}">{titulo}</p>{enlaces}</div>'
@@ -256,22 +278,17 @@ def menu(actual='', raiz=''):
         <nav aria-label="Principal" id="navigation">
           <a href="{inicio}#demo"{' class="nav-demo" hidden' if portada else ''}>Demo</a>
           <div class="nav-grupo">
-            <button class="nav-boton" type="button" data-seccion="#servicios" aria-expanded="false" aria-controls="menu-servicios"{' aria-current="true"' if dentro else ''}>Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button>
+            <button class="nav-boton" type="button" data-seccion="#services" aria-expanded="false" aria-controls="menu-servicios"{' aria-current="true"' if dentro else ''}>Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button>
             <div class="desplegable" id="menu-servicios">
               <div class="frame desplegable-columnas">{panel}
               </div>
             </div>
           </div>
-          <a href="{inicio}#usos">Usos</a>
-          <a href="{inicio}#proyectos">Proyectos</a>
-          <a href="{inicio}#proceso">Proceso</a>
+          <a href="{inicio}#use-cases">Usos</a>
+          <a href="{inicio}#projects">Proyectos</a>
+          <a href="{inicio}#process">Proceso</a>
+          {{{{idioma-menu}}}}
         </nav>'''
-
-
-def seccion(actual='', raiz=''):
-    """Enlaces del pie. En la portada, «raiz» es «#» y los apartados van sin ruta."""
-    inicio = '' if raiz == '#' else (raiz or './')
-    return servicios(actual, '' if raiz == '#' else raiz) + f'<a href="{inicio}#proyectos">Proyectos</a><a href="{inicio}#preguntas">Preguntas</a>'
 
 
 def legales(actual='', raiz=''):
@@ -281,32 +298,59 @@ def legales(actual='', raiz=''):
 
 
 def pie(actual='', raiz=''):
-    return f'''    <footer>
+    """Pie de todas las páginas. En la portada, «raiz» es «#» y los apartados van sin ruta."""
+    portada = raiz == '#'
+    inicio = '' if portada else (raiz or './')
+    ruta = '' if portada else raiz
+    tipo = next((f'?type={x["tipo"]}' for x in SERVICIOS if x['archivo'] == actual), '')
+    columnas = (
+        ('Servicios', servicios(actual, ruta) + f'<a href="{inicio}#support">Soporte y mantenimiento</a>'),
+        ('Sistemas', sistemas(ruta)),
+        ('Empresa', ''.join(f'<a href="{inicio}#{ide}">{texto}</a>' for ide, texto in (
+            ('process', 'Cómo trabajamos'), ('use-cases', 'Casos de uso'), ('projects', 'Proyectos'),
+            ('technologies', 'Tecnologías'), ('faq', 'Preguntas frecuentes')))),
+        ('Legal', legales(actual, ruta)),
+    )
+    grupos = ''.join(
+        f'\n          <div role="group" aria-labelledby="pie-{n}"><p id="pie-{n}">{titulo}</p>{enlaces}</div>'
+        for n, (titulo, enlaces) in enumerate(columnas, 1))
+    return f'''<footer>
       <div class="frame foot">
         <div class="foot-marca">
-          <a href="{raiz or './'}" aria-label="Almates, volver al inicio"><img src="{raiz}assets/almates.svg" width="130" height="24" alt="Almates" /></a>
+          <a class="foot-logo" href="{inicio or '#home'}" aria-label="Almates, volver al inicio"><img src="{ruta}assets/almates.svg" width="152" height="28" alt="" /></a>
           <p>Un solo equipo, de la interfaz a los datos.</p>
+          <a class="foot-boton" href="{inicio}{tipo}#contact">Cuéntanos tu proyecto</a>
+          <a class="foot-correo" href="mailto:{DATOS['correo']}">{DATOS['correo']}</a>
         </div>
-        <nav aria-label="Pie de página">{seccion(actual, raiz)}</nav>
-        <a class="foot-correo" href="mailto:{DATOS['correo']}">{DATOS['correo']}</a>
-        <div class="foot-legal">
+        <nav class="foot-columnas" aria-label="Pie de página">{grupos}
+        </nav>
+        <div class="foot-final">
           <span>© {FECHA.year} Almates</span>
-          <nav aria-label="Textos legales">{legales(actual, raiz)}</nav>
+          <span>Trabajamos en remoto con Latinoamérica y Estados Unidos</span>
+          {{{{idioma-pie}}}}
         </div>
       </div>
-    </footer>
-  </body>
-</html>
-'''
+    </footer>'''
+
+
+FIN = '\n  </body>\n</html>\n'
 
 
 def escribir(nombre, texto):
     (DIST / nombre).write_text(texto, 'utf8', newline='\n')
 
 
+PUBLICAR = {}
+
+
+def publicar(archivo, html):
+    """Guarda una página en español. Al final se escriben todas en los dos idiomas."""
+    PUBLICAR[archivo] = html
+
+
 # ---------------------------------------------------------------- Servicios
-INDICE = (DIST / 'index.html').read_text('utf8')
-SISTEMAS = (Path(__file__).parent / 'sistemas.html').read_text('utf8')
+INDICE = (AQUI / 'portada.html').read_text('utf8')
+SISTEMAS = (AQUI / 'sistemas.html').read_text('utf8')
 SIMBOLOS = re.search(r'<svg width="0" height="0" class="sprite".*?</svg>\s*(?=\n)', INDICE, re.S)[0]
 FLECHA = '<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg>'
 
@@ -337,7 +381,7 @@ def tarjetas():
 
 
 def pagina_servicio(x):
-    contacto = f'./?tipo={x["tipo"]}#contacto'
+    contacto = f'./?type={x["tipo"]}#contact'
     url = f'{WEB}/{x["archivo"]}'
     datos = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Service', '@id': url + '#servicio', 'name': x['enlace'], 'serviceType': x['servicio'],
@@ -437,12 +481,12 @@ def pagina_servicio(x):
         </div>
       </section>
     </main>
-''' + pie(x['archivo'])
+    ''' + pie(x['archivo']) + FIN
 
 
-indexables = [''] + [x['archivo'] for x in SERVICIOS]
+indexables = ['index.html'] + [x['archivo'] for x in SERVICIOS]
 for x in SERVICIOS:
-    escribir(x['archivo'], pagina_servicio(x))
+    publicar(x['archivo'], pagina_servicio(x))
 for p in PAGINAS:
     cuerpo = ''.join(f'<section id="{i}"><h2>{t}</h2>{c}\n</section>\n' for i, t, c in p['secciones'])
     completa = 'class="pendiente"' not in cuerpo
@@ -450,7 +494,7 @@ for p in PAGINAS:
         indexables.append(p['archivo'])
     indice = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in p['secciones'])
     resumen = ''.join(f'<li>{x}</li>' for x in p['resumen'])
-    escribir(p['archivo'], cabeza(p['titulo'], p['descripcion'], p['archivo'], completa) + f'''
+    publicar(p['archivo'], cabeza(p['titulo'], p['descripcion'], p['archivo'], completa) + f'''
     <main id="contenido" class="frame legal">
       <header class="legal-cabeza">
         <h1>{p['titulo']}</h1>
@@ -461,35 +505,45 @@ for p in PAGINAS:
         <aside class="legal-resumen" aria-labelledby="resumen"><h2 id="resumen">En resumen</h2><ul>{resumen}</ul></aside>
 {cuerpo}      </div>
     </main>
-''' + pie(p['archivo']))
+    ''' + pie(p['archivo']) + FIN)
 
-escribir('404.html', cabeza('Página no encontrada', 'Esta página no existe en la web de Almates.', '404.html', False, '/') + '''
+publicar('404.html', cabeza('Página no encontrada', 'Esta página no existe en la web de Almates.', '404.html', False, '/') + '''
     <main id="contenido" class="frame perdida">
       <h1>Esta página no existe.</h1>
       <p>Puede que el enlace esté mal escrito o que la hayamos movido.</p>
       <a class="at-button" href="/">Volver al inicio</a>
     </main>
-''' + pie(raiz='/'))
+    ''' + pie(raiz='/') + FIN)
 
+# Portada: los huecos {{…}} se rellenan con lo que comparten todas las páginas.
+portada = INDICE
+for hueco, valor in (('analitica', ETIQUETA), ('menu', menu(raiz='#')), ('tarjetas', tarjetas()), ('pie', pie(raiz='#')), ('fecha', FECHA.isoformat())):
+    assert portada.count(f'{{{{{hueco}}}}}') == 1, hueco
+    portada = portada.replace(f'{{{{{hueco}}}}}', valor)
+publicar('index.html', portada)
+
+# Los dos idiomas. La 404 va solo en inglés, porque el alojamiento enseña una sola.
+salida = {}
+for archivo, html in PUBLICAR.items():
+    salida[direccion(archivo, 'en') or 'index.html'] = version(html, archivo, 'en')
+    if archivo != '404.html':
+        salida[f'es/{archivo}'] = version(html, archivo, 'es')
+salida['en.js'] = textos_de_scripts(DIST)
+if FALTAN:
+    raise SystemExit('No se ha generado nada. Faltan estas traducciones en paginas/ingles.txt:\n\n'
+                     + '\n'.join(f'{texto}\n    ({donde})' for texto, donde in FALTAN.items()))
+
+(DIST / 'es').mkdir(exist_ok=True)
+for nombre, texto in salida.items():
+    escribir(nombre, texto)
 escribir('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {WEB}/sitemap.xml\n')
-escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-         + ''.join(f'  <url><loc>{WEB}/{r}</loc><lastmod>{FECHA.isoformat()}</lastmod></url>\n' for r in indexables) + '</urlset>\n')
-
-# Portada: analítica, versión de la política que acepta el formulario, menú y enlaces del pie.
-portada = (DIST / 'index.html').read_text('utf8')
-for patron, nuevo in (
-    (r'<!-- analítica -->.*?<!-- /analítica -->', f'<!-- analítica -->{ETIQUETA}<!-- /analítica -->'),
-    (r'(id="acepta"[^>]*value=")[^"]*', rf'\g<1>{FECHA.isoformat()}'),
-    (r'<button\s+class="menu-button".*?</nav>', menu(raiz='#')),
-    (r'(<div class="sistemas">).*?(</div>\s*<p class="sistemas-nota">)', lambda m: m[1] + tarjetas() + m[2]),
-    (r'(<nav aria-label="Pie de página">).*?(</nav>)', rf'\g<1>{seccion(raiz="#")}\g<2>'),
-    (r'(<nav aria-label="Textos legales">).*?(</nav>)', rf'\g<1>{legales()}\g<2>'),
-    (r'© \d{4} Almates', f'© {FECHA.year} Almates'),
-):
-    portada, veces = re.subn(patron, nuevo, portada, flags=re.S)
-    assert veces == 1, (patron, veces)
-escribir('index.html', portada)
+escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+         + ''.join(f'  <url><loc>{WEB}/{direccion(r, idioma)}</loc><lastmod>{FECHA.isoformat()}</lastmod>'
+                   + ''.join(f'<xhtml:link rel="alternate" hreflang="{codigo}" href="{WEB}/{direccion(r, cual)}"/>'
+                             for codigo, cual in (('en', 'en'), ('es', 'es'), ('x-default', 'en')))
+                   + '</url>\n' for r in indexables for idioma in ('en', 'es')) + '</urlset>\n')
 
 faltan = [k for k in ('titular', 'identificacion', 'domicilio', 'ley') if not DATOS[k]]
-print('Páginas generadas.', 'Analítica activa.' if MIDE else 'Analítica apagada.')
+print(f'{len(salida) - 1} páginas generadas en inglés y español.', 'Analítica activa.' if MIDE else 'Analítica apagada.')
 print('FALTA ANTES DE PUBLICAR: ' + ', '.join(faltan) if faltan else 'Datos legales completos.')

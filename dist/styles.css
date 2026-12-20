@@ -251,6 +251,26 @@ h2 {
 .nav-boton[aria-expanded='true'] svg {
   rotate: 180deg;
 }
+/* Cambio de idioma, en la cabecera y en el pie. */
+.nav-idioma,
+.foot-idioma {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.nav-idioma svg,
+.foot-idioma svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.foot-idioma:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 .desplegable-columnas p {
   margin-bottom: 0.5rem;
   font-size: 0.9rem;
@@ -622,11 +642,11 @@ h2 {
   color: var(--ink);
   background: #c4dcff;
 }
-.sistema-integracion {
+.sistema-integration {
   color: white;
   background: var(--blue);
 }
-.sistema-ia {
+.sistema-ai {
   background: var(--sky);
 }
 .sistema > :is(h3, p) {
@@ -1263,157 +1283,6 @@ h2 {
 .fases dd {
   font-weight: 700;
 }
-.canvas {
-  display: grid;
-  place-items: center;
-  min-height: 21rem;
-  margin-top: 1.5rem;
-  color: var(--blue);
-}
-.canvas > * {
-  grid-area: 1/1;
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition:
-    opacity 0.3s,
-    transform 0.6s var(--out);
-}
-.canvas[data-fase='0'] > :nth-child(1),
-.canvas[data-fase='1'] > :nth-child(2),
-.canvas[data-fase='2'] > :nth-child(3),
-.canvas[data-fase='3'] > :nth-child(4) {
-  opacity: 1;
-  transform: none;
-}
-.flow {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-}
-.flow::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 50% 5% auto;
-  border-top: 2px dashed var(--blue);
-}
-.flow div {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.6rem;
-  width: 28%;
-  aspect-ratio: 1;
-  font-weight: 700;
-  font-size: 0.95rem;
-  border-radius: 0.75rem;
-  background: white;
-  border: 1px solid #b9cdef;
-}
-.flow div:nth-child(2) {
-  color: white;
-  background: var(--blue);
-}
-.flow .i {
-  width: 2.1rem;
-  height: 2.1rem;
-}
-.draft {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 64%;
-  aspect-ratio: 1.6;
-  background: white;
-  border: 1px solid var(--blue);
-}
-.draft i {
-  position: absolute;
-  border: 0 dashed #7c9dec;
-}
-.draft i:nth-child(-n + 2) {
-  inset-inline: -18%;
-  border-top-width: 1px;
-}
-.draft i:nth-child(1) {
-  top: -9%;
-}
-.draft i:nth-child(2) {
-  bottom: -9%;
-}
-.draft i:nth-child(3),
-.draft i:nth-child(4) {
-  inset-block: -26%;
-  border-left-width: 1px;
-}
-.draft i:nth-child(3) {
-  left: -6%;
-}
-.draft i:nth-child(4) {
-  right: -6%;
-}
-.sketch {
-  width: 86%;
-  height: 78%;
-  display: grid;
-  grid-template: 14% 1fr 1fr / 28% 1fr;
-  gap: 8%;
-}
-.sketch > * {
-  border: 1px solid #92afeb;
-  border-radius: 0.25rem;
-}
-.sketch b {
-  grid-column: span 2;
-  background: var(--blue);
-}
-.sketch span:first-of-type {
-  grid-row: span 2;
-  background: #c3d7ff;
-}
-.checks {
-  display: grid;
-  gap: 0.8rem;
-  width: min(100%, 21rem);
-}
-.checks div {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 1rem 1.3rem;
-  color: var(--ink);
-  font-weight: 700;
-  background: white;
-  border: 1px solid #b9cdef;
-  border-radius: var(--radius);
-}
-.checks .i {
-  padding: 3px;
-  width: 1.5rem;
-  height: 1.5rem;
-  color: white;
-  background: var(--blue);
-  border-radius: 50%;
-  stroke-width: 2.6;
-}
-.deploy {
-  display: grid;
-  place-items: center;
-  width: 9.5rem;
-  aspect-ratio: 1;
-  color: white;
-  background: var(--blue);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1.9rem #174edd24,
-    0 0 0 4rem #174edd14;
-}
-.deploy .i {
-  width: 3.4rem;
-  height: 3.4rem;
-}
 
 /* Garantías. La trama repite la inclinación de la A del logotipo. */
 .garantias {
@@ -1935,47 +1804,83 @@ footer {
   background: #07142a;
 }
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.8rem 3rem;
-  padding-block: 2.8rem;
-  font-size: 0.95rem;
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr);
+  gap: 3.5rem clamp(2.5rem, 6vw, 6rem);
+  padding-block: clamp(4rem, 6.5vw, 6rem) 2.2rem;
   line-height: 1.5;
 }
+.foot-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
 .foot-marca p {
-  margin-top: 0.7rem;
+  text-wrap: balance;
+  max-width: 15em;
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
   color: #b9c8de;
 }
-.foot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.8rem;
+.foot-boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 1.8rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.375rem;
+  font: var(--at-button);
+  color: var(--ink);
+  background: white;
+  transition: background 0.2s;
 }
-.foot nav a:hover,
-.foot-correo:hover {
+.foot-boton:hover {
+  background: var(--sky);
+}
+.foot-correo {
+  margin-top: 1rem;
+  padding: 0.4rem 0;
+  font-weight: 600;
+}
+.foot-columnas {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 2.5rem 2rem;
+}
+.foot-columnas p {
+  margin-bottom: 0.7rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.foot-columnas a {
+  display: block;
+  width: fit-content;
+  padding: 0.35rem 0;
+  font-size: 0.98rem;
+  color: #b9c8de;
+  transition: color 0.2s;
+}
+.foot-columnas a:hover,
+.foot-columnas [aria-current] {
+  color: white;
+}
+.foot-correo:hover,
+.foot-columnas a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.foot-correo {
-  font-weight: 700;
-}
-.foot-legal {
+.foot-final {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.6rem 2rem;
-  width: 100%;
+  gap: 0.4rem 2rem;
   padding-top: 1.6rem;
   border-top: 1px solid var(--line-dark);
   color: #b9c8de;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
-.foot-legal [aria-current] {
-  color: white;
-}
-
 @media (max-width: 960px) {
   :root {
     --bar: 4rem;
@@ -2076,9 +1981,6 @@ footer {
   .preguntas h2 {
     position: static;
   }
-  .canvas {
-    display: none;
-  }
 }
 @media (max-width: 760px) {
   .p1 {
@@ -2143,6 +2045,12 @@ footer {
     content: 'Con el sistema';
     color: var(--blue);
   }
+  .usos td:lang(en)::before {
+    content: 'By hand';
+  }
+  .usos td:last-child:lang(en)::before {
+    content: 'With the system';
+  }
   .fases {
     padding-left: 1.6rem;
   }
@@ -2158,9 +2066,6 @@ footer {
   }
   .trama i {
     width: 30vw;
-  }
-  .foot {
-    display: grid;
   }
 }
 @media (max-width: 720px) {
@@ -2218,5 +2123,24 @@ footer {
   .order,
   .nav-contact {
     border: 1px solid currentColor;
+  }
+}
+
+@media (max-width: 1180px) {
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .foot {
+    gap: 2.75rem;
+  }
+  .foot-columnas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.25rem;
+  }
+  .foot-columnas a {
+    padding: 0.5rem 0;
+    line-height: 1.35;
   }
 }

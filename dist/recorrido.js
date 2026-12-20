@@ -32,7 +32,7 @@
   const subtitulo = crear('subtitulo');
   const puntero = crear(
     'puntero',
-    '<i></i><svg viewBox="0 0 24 24"><path d="M4 2.5 20 11l-7 2.3L9.6 20z" /></svg><span>Tu equipo</span>',
+    '<i></i><svg viewBox="0 0 24 24"><path d="M4 2.5 20 11l-7 2.3L9.6 20z" /></svg><span>' + t('Tu equipo') + '</span>',
   );
   lente.after(subtitulo);
   app.append(puntero);
@@ -154,7 +154,7 @@
   }
   function sumar(de, a, segundos) {
     const cifra = $('.app-resumen b', app);
-    return contar(segundos, (t) => (cifra.textContent = demoPedidos.euros.format(de + (a - de) * t)));
+    return contar(segundos, (t) => (cifra.textContent = demoPedidos.dinero.format(de + (a - de) * t)));
   }
   async function cambiarVista(nombre) {
     if (!estrecho.matches) return;
@@ -197,16 +197,16 @@
         const huecos = $$('.vacia i', app);
         ocultar(correo, hoja, vacia, huecos);
         await esperar(0.3);
-        decir('Entra un pedido por correo');
+        decir(t('Entra un pedido por correo'));
         await entrar(correo, { y: -18 });
         await entrar(hoja, { y: 70, rotate: 2.5 }, { duration: 0.9 });
         await esperar(1.5);
         await cambiarVista('pedido');
-        decir('Hoy, alguien lo copia a mano');
+        decir(t('Hoy, alguien lo copia a mano'));
         await entrar(vacia);
         await entrar(huecos, { scaleX: 0.2 }, { delay: stagger(0.12), duration: 0.45 });
         await esperar(1.3);
-        decir('Con el sistema, un clic');
+        decir(t('Con el sistema, un clic'));
         await pulsar(avanzar, 0.8);
       },
     },
@@ -224,7 +224,7 @@
         ocultar(destino, caja);
         sumar(0, 0, 0);
         soltar();
-        decir('La IA lee el documento');
+        decir(t('La IA lee el documento'));
         await cambiarVista('documento');
 
         const marco = hoja.getBoundingClientRect();
@@ -257,13 +257,13 @@
 
         const duda = $('.marcada', app)?.dataset.linea;
         origen[duda].classList.add('duda');
-        decir('Si algo no está claro, pregunta');
+        decir(t('Si algo no está claro, pregunta'));
         await esperar(1.3);
         await cambiarVista('pedido');
         caja.style.opacity = 1;
         await Promise.all([encuadrar(caja, 1.28), entrar(caja, { y: 24 }, { duration: 0.7 })]);
         await esperar(1.1);
-        decir('Una persona decide');
+        decir(t('Una persona decide'));
         await pulsar($('label', caja), 0.4);
         await esperar(0.7);
         soltar();
@@ -281,7 +281,7 @@
         let caja = $('.decision', app);
         ocultar(controles, existencias, caja);
         soltar();
-        decir('El sistema comprueba el pedido');
+        decir(t('El sistema comprueba el pedido'));
         await esperar(0.3);
         for (const control of controles) {
           await entrar(control, { scale: 0.8, y: 8 }, { duration: 0.4 });
@@ -291,12 +291,12 @@
           encuadrar($('.lineas', app), 1.12),
           entrar(existencias, { y: 8 }, { delay: stagger(0.12), duration: 0.4 }),
         ]);
-        decir('Faltan dos ratones');
+        decir(t('Faltan dos ratones'));
         await seguir(animate(falta, quieto() ? { opacity: [1, 1] } : { scale: [1, 1.7, 1, 1.45, 1] }, { duration: 1.1 }));
         await esperar(0.8);
         caja.style.opacity = 1;
         await Promise.all([encuadrar(caja, 1.28), entrar(caja, { y: 24 }, { duration: 0.7 })]);
-        decir('Tu equipo elige la salida');
+        decir(t('Tu equipo elige la salida'));
         await esperar(1.2);
         await pulsar($$('label', caja)[1], 0.4);
 
@@ -305,7 +305,7 @@
         caja = $('.decision', app);
         await Promise.all([esperar(0.7), sumar(antes, demoPedidos.total(), 0.7)]);
         soltar();
-        decir('El total se actualiza solo');
+        decir(t('El total se actualiza solo'));
         const fila = $('.marcada', app);
         await encuadrar($('.lineas', app), 1.12);
         await seguir(animate(fila, { backgroundColor: ['#cfe0ff', '#fff1d9'] }, { duration: 0.9 }));
@@ -325,17 +325,17 @@
         const historial = $$('.registro-demo li', app);
         ocultar(sello, titulo, destinos, respuesta, historial);
         soltar();
-        decir('Venta registrada y almacén avisado');
+        decir(t('Venta registrada y almacén avisado'));
         entrar(sello, { scale: 0.2 }, quieto() ? {} : { type: 'spring', stiffness: 320, damping: 15 });
         await entrar(titulo, { x: -14 }, { delay: 0.15 });
         if (!estrecho.matches) entrar(historial, { y: 10 }, { delay: stagger(0.35), duration: 0.45 });
         await entrar(destinos, { y: 18 }, { delay: stagger(0.4), duration: 0.55 });
         await esperar(0.9);
-        decir('La respuesta ya está escrita');
+        decir(t('La respuesta ya está escrita'));
         respuesta.style.opacity = 1;
         await Promise.all([encuadrar(respuesta, 1.15), entrar(respuesta, { y: 18 })]);
         await esperar(1.6);
-        decir('Y queda el historial');
+        decir(t('Y queda el historial'));
         if (estrecho.matches) {
           await cambiarVista('documento');
           await entrar(historial, { y: 10 }, { delay: stagger(0.15), duration: 0.4 });
@@ -343,7 +343,7 @@
         } else await encuadrar($('.registro-demo', app), 1.15);
         await esperar(1.6);
         await encuadrar(null);
-        await decir('Ahora pruébalo tú');
+        await decir(t('Ahora pruébalo tú'));
       },
     },
   ];
@@ -383,7 +383,7 @@
   function actualizar() {
     corriendo = auto && visible && !pausado && !terminado && !document.hidden;
     vivas.forEach((animacion) => (corriendo ? animacion.play() : animacion.pause()));
-    const [icono, texto] = terminado ? ['repetir', 'Ver otra vez'] : pausado ? ['seguir', 'Seguir'] : ['pausar', 'Pausar'];
+    const [icono, texto] = terminado ? ['repetir', t('Ver otra vez')] : pausado ? ['seguir', t('Seguir')] : ['pausar', t('Pausar')];
     $('use', boton).setAttribute('href', `#i-${icono}`);
     $('span', boton).textContent = texto;
     boton.hidden = !auto;

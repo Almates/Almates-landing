@@ -1,5 +1,9 @@
 'use strict';
 
+// Los textos de los scripts se escriben en español con t('…'). Las páginas en inglés cargan antes en.js,
+// que generar.py crea a partir de paginas/ingles.txt. {0}, {1}… se cambian por los valores.
+const t = (texto, ...valores) => (window.EN?.[texto] ?? texto).replace(/\{(\d)\}/g, (_, i) => valores[i]);
+
 // Cabecera de todas las páginas: menú del móvil y desplegable de Servicios. No depende de otros archivos.
 (() => {
   const mast = document.querySelector('.mast');
@@ -16,7 +20,7 @@
   function setMenu(open) {
     mast.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.setAttribute('aria-label', open ? t('Cerrar menú') : t('Abrir menú'));
   }
   function setPanel(open) {
     clearTimeout(timer);
@@ -75,6 +79,10 @@
       menu.focus();
     }
   });
+  // Al cambiar de idioma se conserva el apartado en el que se estaba.
+  document.querySelectorAll('[data-idioma]').forEach((link) =>
+    link.addEventListener('click', () => (link.hash = location.hash)),
+  );
   compact.addEventListener('change', () => {
     setPanel(false);
     setMenu(false);

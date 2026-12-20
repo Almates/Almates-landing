@@ -15,7 +15,7 @@
     frame: node.parentElement,
     speed: Number(node.dataset.velocidad),
   }));
-  const links = $$('#navigation > a, .nav-boton, .nav-contact').map((link) => ({
+  const links = $$('#navigation > a:not([data-idioma]), .nav-boton, .nav-contact').map((link) => ({
     link,
     target: $(link.dataset.seccion ?? link.hash),
   }));

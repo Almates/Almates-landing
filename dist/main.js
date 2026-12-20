@@ -10,12 +10,12 @@ copy.addEventListener('click', async () => {
   clearTimeout(clearStatus);
   try {
     await navigator.clipboard.writeText(email.textContent);
-    copyStatus.textContent = 'Correo copiado';
+    copyStatus.textContent = t('Correo copiado');
   } catch {
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.selectAllChildren(email);
-    copyStatus.textContent = 'Dirección seleccionada. Usa la opción Copiar.';
+    copyStatus.textContent = t('Dirección seleccionada. Usa la opción Copiar.');
   }
   clearStatus = setTimeout(() => {
     copyStatus.textContent = '';
@@ -23,7 +23,8 @@ copy.addEventListener('click', async () => {
 });
 
 // Dirección que recibe el formulario por POST, en JSON:
-// { tipo, tarea, programas: [], nombre, correo, empresa, telefono, privacidad }
+// { idioma, tipo, tarea, programas: [], nombre, correo, empresa, telefono, privacidad }
+// idioma es 'en' o 'es'. tipo y programas llegan siempre en español, en los dos idiomas.
 // privacidad es la fecha de la versión de la política que aceptó el visitante.
 // Cualquier respuesta 2xx cuenta como recibida. Mientras esté vacía no se envía nada y el cuadro lo dice.
 const ENVIO = '';
@@ -37,27 +38,27 @@ const received = $('.recibido');
 const types = $$('[name="tipo"]', brief);
 const tools = $$('[name="programa"]', brief);
 const hints = {
-  'una aplicación a medida': 'Los pedidos llegan por correo y los copiamos a mano en…',
-  'una integración entre sistemas': 'Los datos del CRM no llegan a facturación, así que cada viernes…',
-  'una automatización con IA': 'Cada mañana alguien lee los correos, los clasifica y contesta…',
-  'soporte para un sistema': 'Tenemos una aplicación hecha hace unos años y necesitamos…',
-  'otro tipo de proyecto': 'Cuéntanos qué tenéis hoy y qué os gustaría que pasara…',
+  'una aplicación a medida': t('Los pedidos llegan por correo y los copiamos a mano en…'),
+  'una integración entre sistemas': t('Los datos del CRM no llegan a facturación, así que cada viernes…'),
+  'una automatización con IA': t('Cada mañana alguien lee los correos, los clasifica y contesta…'),
+  'soporte para un sistema': t('Tenemos una aplicación hecha hace unos años y necesitamos…'),
+  'otro tipo de proyecto': t('Cuéntanos qué tienes hoy y qué te gustaría que pasara…'),
 };
 // Cada ejemplo rellena el cuadro entero: tipo de proyecto, texto y programas.
 const examples = [
   {
     type: 'una automatización con IA',
-    task: 'Los pedidos llegan por correo en PDF y los copiamos a mano en el ERP. Cada uno nos lleva unos minutos y a veces se cuela un error.',
+    task: t('Los pedidos llegan por correo en PDF y los copiamos a mano en el ERP. Cada uno nos lleva unos minutos y a veces se cuela un error.'),
     tools: ['correo', 'un ERP'],
   },
   {
     type: 'una automatización con IA',
-    task: 'Las reservas entran por WhatsApp y por correo. Las apuntamos en una hoja y contestamos una a una.',
+    task: t('Las reservas entran por WhatsApp y por correo. Las apuntamos en una hoja y contestamos una a una.'),
     tools: ['correo', 'Excel', 'WhatsApp'],
   },
   {
     type: 'una integración entre sistemas',
-    task: 'La tienda online y el almacén no comparten existencias. Las cuadramos cada día en una hoja.',
+    task: t('La tienda online y el almacén no comparten existencias. Las cuadramos cada día en una hoja.'),
     tools: ['Excel', 'una tienda online'],
   },
 ];
@@ -89,16 +90,17 @@ function chooseType(value) {
 // Devuelve lo primero que falta, en el orden en que se lee el cuadro.
 function problem() {
   const { nombre, correo, acepta } = brief.elements;
-  if (!summary.value.trim()) return [summary, 'Cuéntanos la tarea, aunque sea en una frase.'];
-  if (!nombre.value.trim()) return [nombre, 'Dinos cómo te llamas.'];
-  if (!correo.value.trim()) return [correo, 'Necesitamos un correo para responderte.'];
-  if (!correo.checkValidity()) return [correo, 'Revisa el correo: parece que falta algo.'];
-  if (!acepta.checked) return [acepta, 'Marca la casilla de privacidad para poder responderte.'];
+  if (!summary.value.trim()) return [summary, t('Cuéntanos la tarea, aunque sea en una frase.')];
+  if (!nombre.value.trim()) return [nombre, t('Dinos cómo te llamas.')];
+  if (!correo.value.trim()) return [correo, t('Necesitamos un correo para responderte.')];
+  if (!correo.checkValidity()) return [correo, t('Revisa el correo: parece que falta algo.')];
+  if (!acepta.checked) return [acepta, t('Marca la casilla de privacidad para poder responderte.')];
   return null;
 }
 function answers() {
   const text = (name) => brief.elements[name].value.trim();
   return {
+    idioma: document.documentElement.lang,
     tipo: types.find((input) => input.checked).value,
     tarea: summary.value.trim(),
     programas: tools.filter((input) => input.checked).map((input) => input.value),
@@ -111,17 +113,17 @@ function answers() {
 }
 function setSending(sending) {
   send.disabled = sending;
-  $('span', send).textContent = sending ? 'Enviando…' : 'Enviar a Almates';
+  $('span', send).textContent = sending ? t('Enviando…') : t('Enviar a Almates');
 }
 function showReceived({ nombre, correo, tarea }) {
-  $('h3', received).textContent = 'Recibido, ' + nombre + '.';
-  $('p', received).textContent = 'Lo leemos y te respondemos a ' + correo + '.';
+  $('h3', received).textContent = t('Recibido, {0}.', nombre);
+  $('p', received).textContent = t('Lo leemos y te respondemos a {0}.', correo);
   $('blockquote', received).textContent = tarea;
   brief.hidden = true;
   exampleBox.hidden = true;
   received.hidden = false;
   received.focus({ preventScroll: true });
-  if (received.getBoundingClientRect().top < mast.offsetHeight) $('#contacto').scrollIntoView();
+  if (received.getBoundingClientRect().top < mast.offsetHeight) $('#contact').scrollIntoView();
 }
 brief.addEventListener('input', (event) => {
   event.target.removeAttribute('aria-invalid');
@@ -144,12 +146,12 @@ brief.addEventListener('submit', async (event) => {
     return;
   }
   if (!ENVIO) {
-    showNote('El envío por la web aún no está activo. Escríbenos a ' + email.textContent + '.', true);
+    showNote(t('El envío por la web aún no está activo. Escríbenos a {0}.', email.textContent), true);
     return;
   }
   const data = answers();
   setSending(true);
-  showNote('Enviando tu mensaje…');
+  showNote(t('Enviando tu mensaje…'));
   try {
     const response = await fetch(ENVIO, {
       method: 'POST',
@@ -162,7 +164,7 @@ brief.addEventListener('submit', async (event) => {
     showNote(noteText);
   } catch {
     // Lo escrito se conserva para volver a intentarlo.
-    showNote('No hemos podido enviarlo. Prueba otra vez o escríbenos a ' + email.textContent + '.', true);
+    showNote(t('No hemos podido enviarlo. Prueba otra vez o escríbenos a {0}.', email.textContent), true);
   } finally {
     setSending(false);
   }
@@ -183,18 +185,18 @@ exampleButtons.forEach((button, i) =>
     tools.forEach((input) => (input.checked = example.tools.includes(input.value)));
     summary.removeAttribute('aria-invalid');
     chooseType(example.type);
-    showNote('Cámbialo con tus palabras antes de enviarlo.');
+    showNote(t('Cámbialo con tus palabras antes de enviarlo.'));
   }),
 );
 refresh();
 
-// Las páginas de servicio enlazan con ?tipo=… y el formulario se abre con ese tipo marcado.
+// Las páginas de servicio enlazan con ?type=… y el formulario se abre con ese tipo marcado.
 const asked = {
   software: 'una aplicación a medida',
-  integracion: 'una integración entre sistemas',
-  ia: 'una automatización con IA',
-  soporte: 'soporte para un sistema',
-}[new URLSearchParams(location.search).get('tipo')];
+  integration: 'una integración entre sistemas',
+  ai: 'una automatización con IA',
+  support: 'soporte para un sistema',
+}[new URLSearchParams(location.search).get('type')];
 if (asked) chooseType(asked);
 
 // Los enlaces con data-tipo dejan marcado el tipo de proyecto en el formulario.
