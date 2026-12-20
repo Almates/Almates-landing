@@ -3,38 +3,57 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>AlmaTech — Desarrollo de software a medida e integración de IA</title>
+    <title>Almates — Desarrollo de software a medida e integración de IA</title>
     <meta
       name="description"
-      content="En AlmaTech desarrollamos aplicaciones web a medida, conectamos tus sistemas y aplicamos inteligencia artificial a tareas concretas de tu negocio."
+      content="Creamos aplicaciones web a medida, conectamos tus sistemas e integramos IA para gestionar pedidos, facturas y solicitudes sin copiar datos a mano."
     />
-    <meta name="theme-color" content="#050915" />
-    <meta property="og:title" content="AlmaTech · Un solo equipo, de la interfaz a los datos." />
+    <meta name="theme-color" content="#0b1d39" />
+    <meta property="og:title" content="Almates · Un solo equipo, de la interfaz a los datos." />
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
       content="Desarrollo full-stack, backend e integración de IA para tu empresa."
     />
-    <meta property="og:image" content="assets/tarjeta-social.png" />
-    <meta property="og:image:alt" content="AlmaTech, un solo equipo, de la interfaz a los datos" />
+    <meta property="og:url" content="https://tecalmates.com/" />
+    <meta property="og:image" content="https://tecalmates.com/assets/tarjeta-social.png" />
+    <meta property="og:image:alt" content="Almates, un solo equipo, de la interfaz a los datos" />
+    <link rel="canonical" href="https://tecalmates.com/" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" href="assets/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="assets/icono-180.png" />
     <link rel="preload" as="font" type="font/woff2" href="tipografias/Manrope.woff2" crossorigin />
-    <link rel="preload" as="image" href="assets/luz.webp" media="(min-width:761px)" />
-    <link rel="preload" as="image" href="assets/luz-movil.webp" media="(max-width:760px)" />
-    <link rel="stylesheet" href="assets/almatech.css" />
+    <link rel="stylesheet" href="assets/almates.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="demo.css" />
-    <script src="scene.js" defer></script>
+    <script src="demo.js" defer></script>
     <script src="main.js" defer></script>
+    <script src="motion.js" defer></script>
   </head>
   <body>
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+      <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-copiar" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1" />
+      </symbol>
+      <symbol id="i-correo" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 5l10 8 10-8" /></symbol>
+      <symbol id="i-revision" viewBox="0 0 24 24">
+        <path d="M8 4H4v17h16V4h-4M8 2h8v5H8zM8 14l3 3 5-6" />
+      </symbol>
+      <symbol id="i-almacen" viewBox="0 0 24 24">
+        <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5" />
+      </symbol>
+      <symbol id="i-hecho" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></symbol>
+      <symbol id="i-publicar" viewBox="0 0 24 24"><path d="M3 21h18M12 16V3M5 10l7-7 7 7" /></symbol>
+    </svg>
+
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="mast">
       <div class="frame mast-inner">
-        <a class="brand" href="#inicio" aria-label="AlmaTech, inicio"
-          ><img src="assets/almatech.svg" width="184" height="30" alt="AlmaTech"
+        <a class="brand" href="#inicio" aria-label="Almates, inicio"
+          ><img src="assets/almates.svg" width="162" height="30" alt="Almates"
         /></a>
         <button
           class="menu-button"
@@ -46,932 +65,801 @@
         >
           <span></span><span></span>
         </button>
-
         <nav aria-label="Principal" id="navigation">
-          <a href="#ejemplo" class="nav-demo" hidden>Demo</a>
+          <a href="#demo" class="nav-demo" hidden>Demo</a>
           <a href="#servicios">Servicios</a>
+          <a href="#usos">Usos</a>
+          <a href="#proyectos">Proyectos</a>
           <a href="#proceso">Proceso</a>
         </nav>
-        <a class="nav-contact" href="#contacto"
-          >Contacto
-          <svg
-            viewBox="0 0 24 24"
-            width="17"
-            height="17"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 18 18 6M7 6h11v11" /></svg
-        ></a>
+        <a class="nav-contact" href="#contacto">Contacto</a>
       </div>
-      <div class="progress" aria-hidden="true"></div>
     </header>
+
     <main id="contenido">
+      <!-- Portada. Los tres niveles del edificio se mueven a distinta velocidad. -->
       <section class="hero" id="inicio" aria-labelledby="titular">
-        <div class="intro">
-          <div class="scenery" aria-hidden="true">
-            <div class="field"></div>
-            <canvas id="scene"></canvas>
+        <div class="edificio" aria-hidden="true">
+          <div class="nivel n1">
+            <div class="entrada">
+              <img src="assets/nivel-1.webp" width="1536" height="1024" alt="" />
+              <svg viewBox="0 0 1536 1024"><text transform="translate(1148 360) rotate(-46) skewX(-6)">Interfaz</text></svg>
+            </div>
           </div>
-          <div class="hero-copy">
-            <p class="eyebrow">Ingeniería de software</p>
-            <h1 id="titular">
-              <span>Un solo equipo,</span> <span>de la interfaz <br />a los datos.</span>
-            </h1>
-            <p class="lead">
-              Desarrollamos aplicaciones web a medida, conectamos tus sistemas e integramos IA en tu
-              operación.
-            </p>
-            <div class="hero-actions">
-              <a class="cta" href="#contacto"
-                >Hablemos de tu proyecto
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
-              ></a>
-              <a class="demo-link" href="#ejemplo" hidden
-                ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-                  <path d="M6 5q0-2 2-1l12 7q1.5 1 0 2L8 20q-2 1-2-1Z" fill="currentColor" /></svg
-                >Probar demo</a
-              >
+          <div class="nivel n2">
+            <div class="entrada">
+              <img src="assets/nivel-2.webp" width="1536" height="1024" alt="" />
+              <svg viewBox="0 0 1536 1024"><text transform="translate(1124 566) rotate(-40.4) skewX(-9)">Lógica</text></svg>
+            </div>
+          </div>
+          <div class="nivel n3">
+            <div class="entrada">
+              <img src="assets/nivel-3.webp" width="1536" height="1024" alt="" />
+              <svg viewBox="0 0 1536 1024"><text transform="translate(1178 846) rotate(-27.4) skewX(-9)">Datos</text></svg>
             </div>
           </div>
         </div>
-        <section class="example" id="ejemplo" aria-label="Demo interactiva de gestión de pedidos" hidden>
-          <div class="demo-panel">
-            <div class="demo-header">
-              <div class="app-name">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2 1 8l11 6 11-6ZM1 12l11 6 11-6M1 16l11 6 11-6" /></svg
-                ><b>Operaciones</b><span>/</span>Pedidos
-              </div>
-              <span class="live"><i aria-hidden="true"></i>Demo interactiva</span>
-              <div class="demo-tools">
-                <button
-                  type="button"
-                  class="reset-demo"
-                  aria-label="Reiniciar demo"
-                  title="Reiniciar demo"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="17"
-                    height="17"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 4v6h6M3.4 9.8A9 9 0 1 1 5 18" />
-                  </svg>
-                </button>
-                <button type="button" class="expand-demo" aria-label="Ampliar demo" title="Ampliar demo">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="17"
-                    height="17"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="17"
-                    height="17"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="workspace">
-              <div class="inbox">
-                <div class="panel-label">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="17"
-                    height="17"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 14 6 4h12l4 10v6H2zM2 14h6l2 3h4l2-3h6" />
-                  </svg>
-                  Bandeja de entrada
-                </div>
-                <button type="button" class="order" aria-pressed="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6" /></svg
-                  ><span><b>Pedido 1048</b><small>Teclado, monitor</small></span></button
-                ><button type="button" class="order" aria-pressed="false">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6" /></svg
-                  ><span><b>Pedido 1049</b><small>Ratón, auriculares</small></span></button
-                ><button type="button" class="order" aria-pressed="false">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6" /></svg
-                  ><span><b>Pedido 1050</b><small>Cámara, portátil</small></span>
-                </button>
-              </div>
-              <div class="demo-body">
-                <div class="sheet">
-                  <div class="sheet-top">
-                    <h2 id="demo-title" tabindex="-1">Orden de compra</h2>
-                    <label class="picker">
-                      <select id="document" aria-label="Elegir pedido de ejemplo">
-                        <option value="0">Pedido 1048</option>
-                        <option value="1">Pedido 1049</option>
-                        <option value="2">Pedido 1050</option>
-                      </select>
-                    </label>
-                  </div>
-                  <p id="demo-message"></p>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Artículo</th>
-                        <th scope="col" id="qty-label">Cantidad</th>
-                      </tr>
-                    </thead>
-                    <tbody id="items"></tbody>
-                  </table>
-                  <div class="scan-line" aria-hidden="true"></div>
-                </div>
-                <div class="demo-actions">
-                  <span class="file-name"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      width="18"
-                      height="18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M20 11 11 20a5.65 5.65 0 0 1-8-8L13 2a4.24 4.24 0 0 1 6 6L9 18a2.83 2.83 0 0 1-4-4l9-9"
-                      /></svg
-                    ><span>Pedido-1048.pdf</span></span
-                  >
-                  <button type="button" class="back" id="back" hidden>Volver</button>
-                  <button type="button" id="advance"></button>
-                </div>
-              </div>
-              <aside class="report" aria-label="Seguimiento de la demo">
-                <div class="stock">
-                  <div class="panel-label">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="17"
-                      height="17"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M2 7 12 2l10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5" />
-                    </svg>
-                    Inventario
-                  </div>
-                  <div class="stock-count"><b>16</b> uds. disponibles</div>
-                  <div class="chart-bars" aria-hidden="true"></div>
-                  <div class="stock-key">Stock total de los dos artículos</div>
-                </div>
-                <ol class="demo-steps" aria-label="Etapas de la demo">
-                  <li>Lectura con IA</li>
-                  <li>Revisión manual</li>
-                  <li>Reserva de stock</li>
-                </ol>
-              </aside>
-            </div>
-          </div>
-          <p class="demo-note">
-            Simulación con datos de ejemplo. <span>Elige un pedido y prueba la extracción.</span>
+        <div class="frame hero-copy">
+          <h1 id="titular">Un solo equipo, <span>de la interfaz</span> <span>a los datos.</span></h1>
+          <p class="lead">
+            Creamos aplicaciones a medida, conectamos tus sistemas e integramos IA
+            para que tu equipo deje de copiar datos a mano.
           </p>
-        </section>
-        <dialog class="theater" aria-label="Demo ampliada"></dialog>
+          <div class="hero-actions">
+            <a class="cta" href="#contacto"
+              >Cuéntanos tu proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg
+            ></a>
+            <a class="demo-link" href="#demo" hidden>Probar la demo</a>
+          </div>
+        </div>
       </section>
-      <section class="services" id="servicios" aria-labelledby="oferta">
-        <div class="frame showcase">
-          <div class="services-head">
-            <p class="eyebrow">Servicios</p>
-            <h2 id="oferta">
-              Un producto.<br />
-              Tres especialidades.
-            </h2>
-          </div>
-          <div class="service-list">
-            <article class="service">
-              <h3>
-                <button class="choose" type="button" aria-controls="muestra">
-                  <span>01</span>Desarrollo full-stack<svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 18 18 6M7 6h11v11" />
-                  </svg>
-                </button>
-              </h3>
-              <div class="detail">
-                <p>
-                  Desarrollamos portales, tiendas y herramientas internas. En el portal de la demo puedes
-                  revisar un pedido, corregir cantidades y confirmar la reserva.
-                </p>
-              </div>
-            </article>
-            <article class="service">
-              <h3>
-                <button class="choose" type="button" aria-controls="muestra">
-                  <span>02</span>Desarrollo backend<svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 18 18 6M7 6h11v11" />
-                  </svg>
-                </button>
-              </h3>
-              <div class="detail">
-                <p>
-                  Conectamos los sistemas que ya usas. Al confirmar el pedido, una API reserva las
-                  unidades en el almacén y actualiza el stock de la tienda.
-                </p>
-              </div>
-            </article>
-            <article class="service">
-              <h3>
-                <button class="choose" type="button" aria-controls="muestra">
-                  <span>03</span>Integración de IA<svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 18 18 6M7 6h11v11" />
-                  </svg>
-                </button>
-              </h3>
-              <div class="detail">
-                <p>
-                  Integramos modelos que leen documentos y clasifican solicitudes. Aquí, la IA identifica
-                  los artículos del pedido y tu equipo revisa las cantidades.
-                </p>
-              </div>
-            </article>
-          </div>
-          <div class="stack" id="muestra">
-            <div class="workbench">
-              <svg class="device" viewBox="0 0 600 570" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="edge">
-                    <stop stop-color="#94d2ff" />
-                    <stop offset=".5" stop-color="#346fff" />
-                    <stop offset=".68" stop-color="#8ebeff" />
-                    <stop offset="1" stop-color="#1849b0" />
-                  </linearGradient>
-                  <linearGradient id="glass" x1="0" x2=".85" y2="1">
-                    <stop stop-color="#061127" />
-                    <stop offset=".56" stop-color="#123775" />
-                    <stop offset="1" stop-color="#081730" />
-                  </linearGradient>
-                  <linearGradient id="powered" x1=".1" y1="1" x2=".76" y2=".2">
-                    <stop stop-color="#072359" />
-                    <stop offset=".32" stop-color="#185be9" />
-                    <stop offset=".84" stop-color="#386efd" />
-                    <stop offset="1" stop-color="#a4d3ff" />
-                  </linearGradient>
-                  <path
-                    id="plate"
-                    d="M150 150q-18-10 0-20L336 30q18-10 36 0L558 130q18 10 0 20L372 250q-18 10-36 0Z"
-                  />
-                  <path
-                    id="side"
-                    d="M141 140q0 6 9 10L336 250q18 10 36 0L558 150q9-5 9-10v19q0 6-9 10L372 269q-18 10-36 0L150 169q-9-5-9-10Z"
-                  />
-                  <pattern id="pins" width="16" height="9" patternUnits="userSpaceOnUse">
-                    <circle cx="8" cy="4.5" r="1" fill="white" />
-                    <circle r="1" fill="white" />
-                  </pattern>
-                </defs>
-                <g stroke="#467dcd" stroke-width="1" opacity=".65">
-                  <path stroke-dasharray="4 6" d="M141 140v342M354 26v373M567 140v342M354 250v305" />
-                  <path
-                    d="M0 70 354 260 600 128M0 94l354 190L600 152M0 184l354 190L600 242M0 208l354 190L600 266M0 298l354 190L600 356M0 322l354 190L600 380"
-                  />
-                </g>
-                <g transform="translate(0 238)">
-                  <g class="layer layer2">
-                    <use href="#side" fill="url(#glass)" stroke="url(#edge)" />
-                    <use href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5" />
-                    <use
-                      href="#plate"
-                      fill="url(#powered)"
-                      stroke="#b6ddff"
-                      stroke-width="1.8"
-                      class="power"
-                    />
-                    <use href="#plate" fill="url(#pins)" opacity=".24" />
-                    <use
-                      href="#plate"
-                      transform="translate(35.4 14) scale(.9)"
-                      stroke="#8ebeff"
-                      stroke-opacity=".6"
-                    />
-                    <g
-                      transform="matrix(1 .54 -1 .54 354 84)"
-                      stroke="#d7ebff"
-                      stroke-width="4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M45 8Q51 48 88 50 51 54 45 95 39 54 3 50 39 46 45 8ZM92 1q1 16 16 18-15 2-16 18-1-16-16-18 15-2 16-18Z"
-                      />
-                    </g>
-                    <path
-                      stroke="#a1dbff"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                      d="m510 186 8-4m6-3 8-4m6-3 8-4"
-                    />
-                  </g>
-                </g>
-                <g transform="translate(0 124)">
-                  <g class="layer layer1">
-                    <use href="#side" fill="url(#glass)" stroke="url(#edge)" />
-                    <use href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5" />
-                    <use
-                      href="#plate"
-                      fill="url(#powered)"
-                      stroke="#b6ddff"
-                      stroke-width="1.8"
-                      class="power"
-                    />
-                    <use href="#plate" fill="url(#pins)" opacity=".24" />
-                    <use
-                      href="#plate"
-                      transform="translate(35.4 14) scale(.9)"
-                      stroke="#8ebeff"
-                      stroke-opacity=".6"
-                    />
-                    <g
-                      transform="matrix(1 .54 -1 .54 354 84)"
-                      stroke="#d7ebff"
-                      stroke-width="4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <ellipse cx="52" cy="16" rx="48" ry="16" />
-                      <path
-                        d="M4 16v74a48 16 0 0 0 96 0V16M4 40a48 16 0 0 0 96 0M4 65a48 16 0 0 0 96 0"
-                      />
-                    </g>
-                    <path
-                      stroke="#a1dbff"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                      d="m510 186 8-4m6-3 8-4m6-3 8-4"
-                    />
-                  </g>
-                </g>
-                <g transform="translate(0 10)">
-                  <g class="layer layer0">
-                    <use href="#side" fill="url(#glass)" stroke="url(#edge)" />
-                    <use href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5" />
-                    <use
-                      href="#plate"
-                      fill="url(#powered)"
-                      stroke="#b6ddff"
-                      stroke-width="1.8"
-                      class="power"
-                    />
-                    <use href="#plate" fill="url(#pins)" opacity=".24" />
-                    <use
-                      href="#plate"
-                      transform="translate(35.4 14) scale(.9)"
-                      stroke="#8ebeff"
-                      stroke-opacity=".6"
-                    />
-                    <g
-                      transform="matrix(1 .54 -1 .54 354 84)"
-                      stroke="#d7ebff"
-                      stroke-width="4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect width="104" height="104" rx="8" />
-                      <path d="M0 25h104M23 25v79M11 12h1m8 0h1m8 0h1M40 45h46M40 62h29M40 79h39" />
-                    </g>
-                    <path
-                      stroke="#a1dbff"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                      d="m510 186 8-4m6-3 8-4m6-3 8-4"
-                    />
-                  </g>
-                </g>
-              </svg>
-              <div class="sample" aria-live="polite">
-                <div class="window-bar"><i aria-hidden="true"></i><span>Datos de la demo</span></div>
-                <div class="sample-panel dashboard">
-                  <strong>Portal de pedidos</strong>
-                  <div class="chart">
-                    <svg viewBox="0 0 360 114" fill="none" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="area" x2="0" y2="1">
-                          <stop stop-color="#397dff" stop-opacity=".36" />
-                          <stop offset="1" stop-color="#397dff" stop-opacity=".02" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M0 12H360M0 52H360M0 92H360" stroke="#d7e5f9" stroke-dasharray="3 3" />
-                      <path
-                        d="M0 92 38 69 76 76 121 47 164 65 209 32 254 46 306 15 350 23V114H0Z"
-                        fill="url(#area)"
-                      />
-                      <path
-                        d="M0 92 38 69 76 76 121 47 164 65 209 32 254 46 306 15 350 23"
-                        stroke="#174EDD"
-                        stroke-width="3"
-                        stroke-linejoin="round"
-                        pathLength="1"
-                        class="chart-path"
-                      />
-                      <circle cx="350" cy="23" r="5" fill="#174edd" stroke="white" stroke-width="2" />
-                    </svg>
+
+      <!-- Problema. Cuatro fuentes dispersas forman un solo registro al bajar. -->
+      <section class="problema" aria-labelledby="problema-titulo">
+        <div class="problema-pista">
+        <div class="problema-fijo">
+          <div class="frame problema-rejilla">
+            <div class="problema-texto">
+              <h2 id="problema-titulo">Un pedido no debería pasar por cuatro sitios.</h2>
+              <p class="antes-texto">
+                El cliente escribe un correo. Alguien abre el PDF, copia cada línea en una hoja y pregunta al
+                almacén si quedan unidades. Mientras tanto, la venta espera.
+              </p>
+              <p class="despues-texto">
+                Reunimos esos pasos en un solo sistema. Tu equipo abre el pedido, ve las existencias y lo
+                confirma.
+              </p>
+            </div>
+            <div class="mesa" aria-hidden="true">
+              <div class="registro">
+                <div class="registro-titulo"><b>Pedido 1048</b><span>Listo para confirmar</span></div>
+                <div class="pieza p1">
+                  <div class="cara origen">
+                    <small>Correo</small>
+                    <p>«Hola, adjunto el pedido de este mes. ¿Cuándo podría llegar?»</p>
                   </div>
-                  <div class="sample-row"><span>Pedido 1048</span><b>En revisión</b></div>
-                  <div class="sample-row"><span>Pedido 1047</span><b>Confirmado</b></div>
+                  <div class="cara destino"><small>Cliente</small><p>Oficina Norte</p></div>
                 </div>
-                <div class="sample-panel terminal" hidden>
-                  <strong>API de inventario</strong>
-                  <code><em>GET</em> /inventario/TEC-04</code>
-                  <pre><em>200 OK</em>
+                <div class="pieza p2">
+                  <div class="cara origen">
+                    <small>PDF adjunto</small>
+                    <p>8 × Teclado<br />3 × Monitor de 27"</p>
+                  </div>
+                  <div class="cara destino"><small>Artículos</small><p>8 teclados, 3 monitores</p></div>
+                </div>
+                <div class="pieza p3">
+                  <div class="cara origen">
+                    <small>Hoja de cálculo</small>
+                    <p class="celdas"><span>TEC-04</span><span>10</span><span>MON-27</span><span>¿6?</span></p>
+                  </div>
+                  <div class="cara destino"><small>Existencias</small><p>10 teclados, 6 monitores</p></div>
+                </div>
+                <div class="pieza p4">
+                  <div class="cara origen">
+                    <small>Llamada al almacén</small>
+                    <p>«¿Me confirmas si quedan monitores?»</p>
+                  </div>
+                  <div class="cara destino"><small>Reserva</small><p>Todas las unidades disponibles</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <p class="frame para-quien">
+          Trabajamos para equipos de producto y operaciones que gestionan pedidos, facturas o solicitudes entre
+          correos y sistemas aislados.
+        </p>
+      </section>
+
+      <!-- Demo. demo.js rellena la ventana con pedidos de ejemplo. -->
+      <section class="demo-seccion" id="demo" aria-labelledby="demo-titulo" hidden>
+        <div class="frame demo-intro">
+          <h2 id="demo-titulo">Llega un PDF por correo. Sale un pedido listo para servir.</h2>
+          <p>
+            Este es un ejemplo de lo que construimos, aquí para una distribuidora. La IA lee el documento, el
+            sistema comprueba precios y existencias, y una persona decide lo que no está claro. Pruébalo.
+          </p>
+        </div>
+        <div class="frame demo-hueco">
+          <div id="ejemplo">
+            <ol class="pasos" aria-label="Recorrido del pedido">
+              <li>
+                <button type="button" class="paso">
+                  <b>1. Llega el pedido</b><span>El cliente manda un PDF al correo de ventas.</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="paso">
+                  <b>2. La IA lo lee</b><span>Pasa el documento a datos y avisa si algo no está claro.</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="paso">
+                  <b>3. El sistema comprueba</b><span>Compara precios y existencias con tus programas.</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="paso">
+                  <b>4. Tu equipo aprueba</b><span>La venta se registra y el almacén recibe el aviso.</span>
+                </button>
+              </li>
+            </ol>
+            <div class="app" role="group" aria-label="Aplicación de pedidos de ejemplo">
+              <div class="app-barra">
+                <div class="app-migas"><span>Ventas</span><span aria-hidden="true">/</span><b></b></div>
+                <div class="app-ejemplo">Datos de ejemplo</div>
+              </div>
+              <div class="app-cuerpo">
+                <div class="app-cola">
+                  <h3>Pedidos de hoy</h3>
+                  <ul></ul>
+                </div>
+                <div class="app-vistas" role="group" aria-label="Vista">
+                  <button type="button" value="documento">Documento</button>
+                  <button type="button" value="pedido">Pedido</button>
+                </div>
+                <div class="app-visor" role="region" aria-label="Documento original"></div>
+                <div class="app-ficha" role="region" aria-label="Pedido en el sistema"></div>
+              </div>
+              <div class="app-pie">
+                <div class="app-resumen"></div>
+                <button type="button" class="app-volver">Atrás</button>
+                <button type="button" class="app-avanzar">
+                  <span></span><svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg>
+                </button>
+              </div>
+              <p class="app-aviso oculto" role="status"></p>
+            </div>
+            <p class="demo-nota">
+              Es una simulación: la lectura y las comprobaciones están preparadas de antemano. En tu proyecto usaría
+              tus documentos y tus programas. <a href="#contacto">Cuéntanos tu caso</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Servicios. Cada panel se apila sobre el anterior y deja su título a la vista. -->
+      <section class="servicios" id="servicios" aria-labelledby="oferta">
+        <div class="frame">
+          <div class="servicios-intro">
+            <h2 id="oferta">Tres servicios que encajan entre sí.</h2>
+            <p>Puedes empezar por uno y sumar los demás cuando el proyecto los necesite.</p>
+          </div>
+          <div class="pisos">
+            <article class="piso piso-claro">
+              <h3><img src="assets/full-stack.svg" width="32" height="32" alt="" />Desarrollo full-stack</h3>
+              <div class="piso-cuerpo">
+                <div class="piso-texto">
+                  <p>
+                    Tu equipo trabaja entre hojas y correos. Construimos la aplicación que reúne esa tarea, desde
+                    las pantallas hasta los datos.
+                  </p>
+                  <ul>
+                    <li>Portales para clientes y proveedores</li>
+                    <li>Tiendas online y sistemas internos de gestión</li>
+                    <li>Paneles de control e informes automáticos</li>
+                  </ul>
+                </div>
+                <div class="piso-muestra">
+                  <div class="ventana" data-velocidad="0.07">
+                    <div class="sample-panel dashboard">
+                      <strong>Portal de pedidos</strong>
+                      <div class="sample-row"><span>Pedido 1048</span><b>Recibido</b></div>
+                      <div class="sample-row"><span>Pedido 1047</span><b>Confirmado</b></div>
+                      <div class="sample-row"><span>Pedido 1046</span><b>Confirmado</b></div>
+                      <div class="sample-row"><span>Pedido 1045</span><b>Entregado</b></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="piso piso-cobalto">
+              <h3><img src="assets/backend.svg" width="32" height="32" alt="" />Desarrollo backend</h3>
+              <div class="piso-cuerpo">
+                <div class="piso-texto">
+                  <p>
+                    Tus programas no se comunican entre sí. Creamos las API y las bases de datos que llevan cada dato
+                    a donde hace falta.
+                  </p>
+                  <ul>
+                    <li>Conexión entre CRM, ERP, tienda y almacén</li>
+                    <li>Bases de datos y reglas de negocio</li>
+                    <li>API documentadas para otros equipos</li>
+                  </ul>
+                </div>
+                <div class="piso-muestra">
+                  <div class="ventana oscura" data-velocidad="0.07">
+                    <div class="sample-panel terminal">
+                      <strong>API de inventario</strong>
+                      <code><em>GET</em> /inventario/TEC-04</code>
+                      <pre><em>200 OK</em>
 {
   "articulo": <span>"Teclado"</span>,
   "disponibles": <span>10</span>,
-  "reservados": <span>8</span>
+  "reservados": <span>0</span>
 }</pre>
-                </div>
-                <div class="sample-panel scanner" hidden>
-                  <strong>Extracción de datos</strong>
-                  <div class="scan-doc">
-                    <span>Pedido-1048.pdf</span>
-                    <p>Necesitamos <b>8 teclados</b> y <b>3 monitores</b> para la oficina.</p>
+                    </div>
                   </div>
-                  <div class="sample-row"><span>TEC-04</span><b>8 unidades</b></div>
-                  <div class="sample-row"><span>MON-27</span><b>3 unidades</b></div>
                 </div>
               </div>
+            </article>
+            <article class="piso piso-cielo">
+              <h3><img src="assets/ia.svg" width="32" height="32" alt="" />Integración de IA</h3>
+              <div class="piso-cuerpo">
+                <div class="piso-texto">
+                  <p>
+                    Alguien lee documentos y copia sus datos. Usamos IA para extraerlos y definimos qué debe revisar
+                    una persona.
+                  </p>
+                  <ul>
+                    <li>Lectura de pedidos y facturas en PDF</li>
+                    <li>Clasificación de correos y solicitudes</li>
+                    <li>Revisión humana antes de guardar</li>
+                  </ul>
+                </div>
+                <div class="piso-muestra">
+                  <div class="ventana" data-velocidad="0.07">
+                    <div class="sample-panel scanner">
+                      <strong>Extracción de datos</strong>
+                      <div class="scan-doc">
+                        <span>Pedido-1048.pdf</span>
+                        <p>Necesitamos <b>8 teclados</b> y <b>3 monitores</b> para la oficina.</p>
+                      </div>
+                      <div class="sample-row"><span>TEC-04</span><b>8 unidades</b></div>
+                      <div class="sample-row"><span>MON-27</span><b>3 unidades</b></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Usos -->
+      <section class="usos" id="usos" aria-labelledby="usos-titulo">
+        <div class="frame">
+          <h2 id="usos-titulo">Tareas que podemos quitarte de encima.</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tarea</th>
+                <th scope="col">Cómo se hace a mano</th>
+                <th scope="col">Cómo queda con el sistema</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Reservas</th>
+                <td>Alguien deja la sala para leer el correo, apuntar la mesa y contestar.</td>
+                <td>La reserva se registra desde el propio correo y el cliente recibe respuesta.</td>
+              </tr>
+              <tr>
+                <th scope="row">Pedidos</th>
+                <td>Alguien copia cada línea del PDF y consulta el stock aparte.</td>
+                <td>La IA propone códigos y cantidades. Tu equipo los revisa y reserva las unidades.</td>
+              </tr>
+              <tr>
+                <th scope="row">Facturas</th>
+                <td>Se transcriben importes y fechas antes de pedir la aprobación.</td>
+                <td>Los datos llegan extraídos y una persona los comprueba antes de aprobar el pago.</td>
+              </tr>
+              <tr>
+                <th scope="row">Solicitudes</th>
+                <td>Una persona lee cada correo y decide a quién reenviarlo.</td>
+                <td>Cada solicitud se clasifica al entrar y llega al equipo que debe atenderla.</td>
+              </tr>
+              <tr>
+                <th scope="row">Tienda y almacén</th>
+                <td>Las existencias se actualizan en dos sitios y dejan de coincidir.</td>
+                <td>Al confirmar una venta, el stock cambia en la tienda y en el almacén.</td>
+              </tr>
+              <tr>
+                <th scope="row">Control interno</th>
+                <td>Cada área mantiene su propia versión de la hoja de cálculo.</td>
+                <td>Todas trabajan en la misma aplicación y ven el mismo dato.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="usos-cierre">
+            ¿Tu caso es otro? <a href="#contacto">Cuéntanos cómo lo resuelves hoy</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Proyectos. Sin JavaScript se leen los casos seguidos. main.js los convierte en pestañas. -->
+      <section class="proyectos" id="proyectos" aria-labelledby="proyectos-titulo">
+        <div class="frame">
+          <div class="servicios-intro">
+            <h2 id="proyectos-titulo">Sistemas que ya hemos construido.</h2>
+            <p>
+              Trabajo de personas de nuestro equipo desde 2021, contado por tipo de sistema. Las pantallas son
+              recreaciones con datos de ejemplo.
+            </p>
+          </div>
+          <div class="casos">
+            <div class="casos-lista">
+              <a href="#caso-correo">Atención al cliente por correo</a>
+              <a href="#caso-ia">Asistente documental con IA</a>
+              <a href="#caso-finanzas">Plataforma financiera multiempresa</a>
+              <a href="#caso-facturacion">Facturación y pagos</a>
+              <a href="#caso-marketplace">Marketplace</a>
+              <a href="#caso-salud">Gestión clínica</a>
+              <a href="#caso-galeria">Galería de arte online</a>
+            </div>
+            <div class="casos-hojas">
+              <article class="caso" id="caso-correo" aria-labelledby="caso-correo-titulo">
+                <div class="caso-plano plano-correo" aria-hidden="true"><div class="cap cap-correo">
+  <div class="cap-centro">
+    <div class="cap-titulo"><b>Correos de hoy</b><span>Clasificados al llegar</span></div>
+    <ul>
+      <li><b>Mesa para 6 el sábado a las 21:00</b><span>Reserva</span><em class="si">Confirmada</em></li>
+      <li><b>¿Abrís los lunes?</b><span>Consulta</span><em class="si">Respondida</em></li>
+      <li class="on"><b>La cena de ayer llegó fría</b><span>Queja</span><em>Por revisar</em></li>
+      <li><b>Nuevos precios de bebidas</b><span>Proveedor</span><em class="gris">Clasificado</em></li>
+    </ul>
+  </div>
+  <div class="cap-borrador"><b>Borrador para revisar</b><p>Hola, Laura:</p><p>Sentimos que la cena llegara fría. Queremos compensarte en tu próxima visita. ¿Qué día te vendría bien?</p><div><i>Enviar</i><span>Editar</span></div></div>
+</div></div>
+                <div class="caso-cabeza">
+                  <h3 id="caso-correo-titulo">Atención al cliente por correo</h3>
+                  <dl><div><dt>Año</dt><dd>2026</dd></div><div><dt>Nuestra parte</dt><dd>Automatización e IA</dd></div><div><dt>Estado</dt><dd>En uso en varios locales</dd></div></dl>
+                  <p>Para restaurantes, bares y cafeterías. Las reservas, las preguntas y las quejas llegan al mismo buzón mientras el equipo atiende la sala. El sistema ordena los correos, resuelve lo habitual y deja preparado lo que necesita una persona.</p>
+                </div>
+                <h4>Cómo funciona por dentro</h4>
+                <ol class="caso-flujo"><li><b>Buzón</b><span>Gmail u Outlook</span></li><li><b>Clasificación</b><span>Modelo de IA</span></li><li><b>Reglas del local</b><span>Flujos y código propio</span></li><li><b>Acción</b><span>Reserva, respuesta o aviso</span></li></ol>
+                <h4>Decisiones técnicas y qué aportan</h4>
+                <dl class="caso-claves"><div><dt>Lo habitual se responde solo</dt><dd>Las preguntas de siempre reciben respuesta en el momento, también con el local lleno o cerrado.</dd></div><div><dt>La reserva sale del propio correo</dt><dd>El sistema toma la fecha, la hora y los comensales, y la registra sin que nadie copie los datos.</dd></div><div><dt>Lo delicado pasa por una persona</dt><dd>Una queja llega con el borrador escrito. Alguien del equipo lo revisa y decide si se envía.</dd></div></dl>
+                <div class="caso-pie">
+                  <ul aria-label="Tecnologías"><li>Automatización por flujos</li><li>Código propio</li><li>Modelos de IA</li><li>Gmail</li><li>Outlook</li></ul>
+                  <a href="#contacto" data-tipo="una automatización con IA">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
+                </div>
+              </article>
+              <article class="caso" id="caso-ia" aria-labelledby="caso-ia-titulo">
+                <div class="caso-plano plano-ia" aria-hidden="true"><div class="cap cap-ia">
+  <div class="cap-lado"><b>Documentos</b><span class="on">Devoluciones.pdf</span><span>Manual de atención.docx</span><span>Tarifas.xlsx</span><span>Garantías.pdf</span><small>4 documentos listos</small></div>
+  <div class="cap-centro">
+    <p class="cap-pregunta">¿Cuántos días tiene un cliente para devolver un equipo defectuoso?</p>
+    <div class="cap-respuesta"><p>Tiene 30 días desde la entrega. Debe adjuntar la factura y una foto del defecto.</p>
+      <div><span>1 · Devoluciones.pdf, pág. 4</span><span>2 · Manual de atención, pág. 11</span></div></div>
+    <p class="cap-campo">Pregunta sobre tus documentos</p>
+  </div>
+  <div class="cap-fuente"><b>Fuente 1</b><small>Devoluciones.pdf, página 4</small><p>El plazo de devolución por defecto es de <mark>30 días naturales desde la entrega</mark>. La solicitud incluirá <mark>factura y fotografía</mark> del equipo.</p></div>
+</div></div>
+                <div class="caso-cabeza">
+                  <h3 id="caso-ia-titulo">Asistente documental con IA</h3>
+                  <dl><div><dt>Año</dt><dd>2025 y 2026</dd></div><div><dt>Nuestra parte</dt><dd>Backend, IA e interfaz</dd></div></dl>
+                  <p>La información de una organización estaba repartida en PDF, documentos de Office y tablas. El asistente la reúne y responde preguntas escritas con palabras normales, siempre con la fuente a la vista.</p>
+                </div>
+                <h4>Cómo funciona por dentro</h4>
+                <ol class="caso-flujo"><li><b>Documentos</b><span>PDF, Office y tablas</span></li><li><b>Lectura</b><span>Docling + Celery</span></li><li><b>Índice</b><span>PostgreSQL + pgvector</span></li><li><b>Agente</b><span>Pydantic AI</span></li><li><b>Respuesta</b><span>Con cita de la fuente</span></li></ol>
+                <h4>Decisiones técnicas y qué aportan</h4>
+                <dl class="caso-claves"><div><dt>Cada respuesta cita su fuente</dt><dd>Quien pregunta abre el documento original y comprueba el dato antes de usarlo.</dd></div><div><dt>El modelo de IA se puede cambiar</dt><dd>LiteLLM conecta varios proveedores. No dependes de uno solo, y los documentos sensibles pueden procesarse con modelos locales.</dd></div><div><dt>Cada consulta deja rastro</dt><dd>OpenTelemetry registra el tiempo, el consumo y los errores, así que se puede auditar por qué respondió lo que respondió.</dd></div></dl>
+                <div class="caso-pie">
+                  <ul aria-label="Tecnologías"><li>Python</li><li>FastAPI</li><li>Pydantic AI</li><li>LiteLLM</li><li>Gemini</li><li>PostgreSQL</li><li>pgvector</li><li>Docling</li><li>Celery</li><li>Redis</li><li>OpenTelemetry</li><li>React</li></ul>
+                  <a href="#contacto" data-tipo="una automatización con IA">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
+                </div>
+              </article>
+              <article class="caso" id="caso-finanzas" aria-labelledby="caso-finanzas-titulo">
+                <div class="caso-plano plano-finanzas" aria-hidden="true"><div class="cap cap-finanzas">
+  <div class="cap-lado"><b>Organización</b><span class="on">Organización A</span><span>Organización B</span><span>Organización C</span><small>Cada una ve solo sus datos</small></div>
+  <div class="cap-centro">
+    <div class="cap-titulo"><b>Movimientos</b><span>Organización A</span></div>
+    <table><tr><th>Concepto</th><th>Estado</th><th>Importe</th></tr>
+      <tr><td>Cobro de servicios</td><td><em class="si">Conciliado</em></td><td>4.280,00</td></tr>
+      <tr><td>Pago a proveedor</td><td><em class="si">Conciliado</em></td><td>−1.150,00</td></tr>
+      <tr><td>Cuota mensual</td><td><em>Pendiente</em></td><td>620,00</td></tr>
+      <tr><td>Traspaso entre cuentas</td><td><em class="si">Conciliado</em></td><td>2.000,00</td></tr></table>
+  </div>
+</div></div>
+                <div class="caso-cabeza">
+                  <h3 id="caso-finanzas-titulo">Plataforma financiera multiempresa</h3>
+                  <dl><div><dt>Nuestra parte</dt><dd>Backend</dd></div></dl>
+                  <p>Varias organizaciones gestionan sus finanzas en la misma plataforma. Cada una entra en su propio espacio y trabaja solo con su información.</p>
+                </div>
+                <h4>Cómo funciona por dentro</h4>
+                <ol class="caso-flujo"><li><b>Organizaciones</b><span>Un acceso para cada una</span></li><li><b>Una aplicación</b><span>Python + Django</span></li><li><b>Reglas de negocio</b><span>Comunes para todas</span></li><li><b>Datos</b><span>Separados por organización</span></li></ol>
+                <h4>Decisiones técnicas y qué aportan</h4>
+                <dl class="caso-claves"><div><dt>Una sola plataforma que mantener</dt><dd>Cada mejora se desarrolla y se publica una vez, y llega a todas las organizaciones.</dd></div><div><dt>Datos separados desde el diseño</dt><dd>La separación forma parte de la arquitectura multi-tenant. No se añadió después.</dd></div><div><dt>Preparada para crecer</dt><dd>Sumar una organización no obliga a instalar y cuidar otra copia del sistema.</dd></div></dl>
+                <div class="caso-pie">
+                  <ul aria-label="Tecnologías"><li>Python</li><li>Django</li><li>Multi-tenant</li></ul>
+                  <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
+                </div>
+              </article>
+              <article class="caso" id="caso-facturacion" aria-labelledby="caso-facturacion-titulo">
+                <div class="caso-plano plano-facturacion" aria-hidden="true"><div class="cap cap-facturas">
+  <div class="cap-centro">
+    <div class="cap-titulo"><b>Facturas</b><span>Clientes · Productos · Pagos</span></div>
+    <table><tr><th>Número</th><th>Estado</th><th>Importe</th></tr>
+      <tr class="on"><td>F-0318</td><td><em class="si">Pagada</em></td><td>1.936,00 €</td></tr>
+      <tr><td>F-0317</td><td><em>Pendiente</em></td><td>484,00 €</td></tr>
+      <tr><td>F-0316</td><td><em class="si">Pagada</em></td><td>2.420,00 €</td></tr>
+      <tr><td>F-0315</td><td><em class="si">Pagada</em></td><td>726,00 €</td></tr></table>
+  </div>
+  <div class="cap-eventos"><b>Factura F-0318</b><ol><li><code>factura.emitida</code>Se registra la venta</li><li><code>pago.recibido</code>Se marca como pagada</li><li><code>cliente.actualizado</code>Cambia su saldo</li></ol></div>
+</div></div>
+                <div class="caso-cabeza">
+                  <h3 id="caso-facturacion-titulo">Facturación y pagos</h3>
+                  <dl><div><dt>Año</dt><dd>2025</dd></div><div><dt>Nuestra parte</dt><dd>Backend y datos</dd></div></dl>
+                  <p>Clientes, productos, facturas y pagos en un mismo sistema, con un registro de cada operación. Cuando algo cambia en un módulo, los demás se enteran sin que nadie los avise.</p>
+                </div>
+                <h4>Cómo funciona por dentro</h4>
+                <ol class="caso-flujo"><li><b>Operación</b><span>Factura, pago o alta</span></li><li><b>API</b><span>Node.js + Express</span></li><li><b>Registro</b><span>PostgreSQL</span></li><li><b>Evento</b><span>Kafka</span></li><li><b>Otros procesos</b><span>Se actualizan solos</span></li></ol>
+                <h4>Decisiones técnicas y qué aportan</h4>
+                <dl class="caso-claves"><div><dt>Trazabilidad de cada operación</dt><dd>Ante una duda sobre un pago, el historial muestra qué ocurrió y en qué orden.</dd></div><div><dt>Módulos conectados por eventos</dt><dd>Kafka comunica los procesos administrativos sin bloquearlos. Si uno va lento, los demás siguen trabajando.</dd></div><div><dt>Pruebas sobre la API y los datos</dt><dd>Las pruebas de integración comprueban que lo que se factura es lo que se guarda, también después de cada cambio.</dd></div></dl>
+                <div class="caso-pie">
+                  <ul aria-label="Tecnologías"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Firebase</li><li>Kafka</li></ul>
+                  <a href="#contacto" data-tipo="una integración entre sistemas">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
+                </div>
+              </article>
+              <article class="caso" id="caso-marketplace" aria-labelledby="caso-marketplace-titulo">
+                <div class="caso-plano plano-marketplace" aria-hidden="true"><div class="cap cap-mercado">
+  <div class="cap-centro">
+    <p class="cap-campo">Buscar en el catálogo</p>
+    <div class="cap-productos">
+      <div><i><svg viewBox="0 0 64 48"><path fill="#174edd" d="M14 20h36v20H14z"/><path fill="#0b1d39" d="M10 14h44v8H10z"/></svg></i><b>Caja de archivo</b><span>12,50 €</span></div>
+      <div><i><svg viewBox="0 0 64 48"><circle cx="32" cy="24" r="16" fill="#0b1d39"/><circle cx="32" cy="24" r="7" fill="#8ebeff"/></svg></i><b>Altavoz portátil</b><span>39,00 €</span></div>
+      <div><i><svg viewBox="0 0 64 48"><path fill="#174edd" d="M22 8h20l6 14H16z"/><path fill="#0b1d39" d="M30 22h4v16h-4zM22 38h20v4H22z"/></svg></i><b>Lámpara de mesa</b><span>46,00 €</span></div>
+      <div><i><svg viewBox="0 0 64 48"><path fill="#0b1d39" d="M12 10h40v24H12z"/><path fill="#8ebeff" d="M16 14h32v16H16z"/><path fill="#174edd" d="M8 36h48v4H8z"/></svg></i><b>Portátil 14"</b><span>689,00 €</span></div>
+      <div><i><svg viewBox="0 0 64 48"><path fill="#174edd" d="M18 14h24v26H18z"/><path fill="none" stroke="#0b1d39" stroke-width="4" d="M42 20h8v12h-8"/></svg></i><b>Taza térmica</b><span>14,90 €</span></div>
+      <div><i><svg viewBox="0 0 64 48"><path fill="#8ebeff" d="M16 8h32v34H16z"/><path fill="#0b1d39" d="M16 8h6v34h-6z"/></svg></i><b>Cuaderno A5</b><span>7,20 €</span></div>
+    </div>
+  </div>
+  <div class="cap-eventos"><b>Compra confirmada</b><ol><li>Pedido guardado</li><li>Aviso al vendedor en cola</li><li>Correo al comprador en cola</li></ol><small>El comprador ya puede seguir navegando.</small></div>
+</div></div>
+                <div class="caso-cabeza">
+                  <h3 id="caso-marketplace-titulo">Marketplace</h3>
+                  <dl><div><dt>Año</dt><dd>2024</dd></div><div><dt>Nuestra parte</dt><dd>Desarrollo full-stack</dd></div></dl>
+                  <p>Catálogo, cuentas de usuario, compras y panel de administración en una plataforma. La tienda y la gestión trabajan con los mismos datos.</p>
+                </div>
+                <h4>Cómo funciona por dentro</h4>
+                <ol class="caso-flujo"><li><b>Catálogo</b><span>React + GraphQL</span></li><li><b>Consultas frecuentes</b><span>Caché en Redis</span></li><li><b>Compra</b><span>API REST en Express</span></li><li><b>Tareas</b><span>Cola en RabbitMQ</span></li></ol>
+                <h4>Decisiones técnicas y qué aportan</h4>
+                <dl class="caso-claves"><div><dt>Un catálogo que pide solo lo que muestra</dt><dd>Con GraphQL cada pantalla recibe los datos justos, y Redis guarda las consultas que más se repiten.</dd></div><div><dt>La compra no espera a lo secundario</dt><dd>RabbitMQ deja en cola las tareas asociadas para que el comprador termine sin esperarlas.</dd></div><div><dt>El recorrido de compra, probado entero</dt><dd>Las pruebas automáticas hacen el camino de un cliente, desde el acceso hasta la compra.</dd></div></dl>
+                <div class="caso-pie">
+                  <ul aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>Express</li><li>GraphQL</li><li>Redis</li><li>RabbitMQ</li><li>Firebase</li></ul>
+                  <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
+                </div>
+              </article>
+              <article class="caso" id="caso-salud" aria-labelledby="caso-salud-titulo">
+                <div class="caso-plano plano-salud" aria-hidden="true"><div class="cap cap-salud">
+  <div class="cap-centro">
+    <div class="cap-titulo"><b>Registro de constantes</b><span>Paciente de ejemplo</span></div>
+    <div class="cap-form">
+      <div><small>Frecuencia cardiaca</small><p>78 lpm</p></div>
+      <div><small>Tensión arterial</small><p>118 / 76</p></div>
+      <div class="mal"><small>Temperatura</small><p>365 °C</p><span>Revisa el valor. ¿Querías escribir 36,5?</span></div>
+      <div><small>Saturación de oxígeno</small><p>98 %</p></div>
+    </div>
+  </div>
+  <div class="cap-eventos"><b>Permisos de enfermería</b><ul><li class="si">Registrar constantes</li><li class="si">Consultar el historial</li><li class="no">Cambiar el tratamiento</li></ul></div>
+</div></div>
+                <div class="caso-cabeza">
+                  <h3 id="caso-salud-titulo">Gestión clínica</h3>
+                  <dl><div><dt>Año</dt><dd>2023</dd></div><div><dt>Nuestra parte</dt><dd>Desarrollo full-stack</dd></div></dl>
+                  <p>Registro de información clínica para personas sin perfil técnico. Los formularios avisan de los errores en el momento y cada usuario llega hasta donde su permiso le deja.</p>
+                </div>
+                <h4>Cómo funciona por dentro</h4>
+                <ol class="caso-flujo"><li><b>Formulario</b><span>React</span></li><li><b>Validación</b><span>Antes de guardar</span></li><li><b>Permisos</b><span>API en Node.js</span></li><li><b>Historial</b><span>SQL + Firebase</span></li></ol>
+                <h4>Decisiones técnicas y qué aportan</h4>
+                <dl class="caso-claves"><div><dt>El error se corrige al escribirlo</dt><dd>Las validaciones detienen un dato incoherente antes de que llegue al historial.</dd></div><div><dt>Permisos comprobados con pruebas</dt><dd>Las pruebas de integración verifican quién puede ver y modificar cada información.</dd></div><div><dt>Pensado para quien lo usa a diario</dt><dd>Flujos cortos y mensajes claros para personal que no tiene por qué saber de informática.</dd></div></dl>
+                <div class="caso-pie">
+                  <ul aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>Firebase</li><li>SQL</li></ul>
+                  <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
+                </div>
+              </article>
+              <article class="caso" id="caso-galeria" aria-labelledby="caso-galeria-titulo">
+                <div class="caso-plano plano-galeria" aria-hidden="true"><div class="cap cap-galeria">
+  <div class="cap-titulo"><b>Obras disponibles</b><span>Pintura · Obra gráfica · Escultura</span></div>
+  <div class="cap-obras">
+    <div><svg viewBox="0 0 120 150"><path fill="#f1f5fa" d="M0 0h120v150H0z"/><path fill="#174edd" d="M8 150 76 0h22L30 150z"/><path fill="#8ebeff" d="M50 150 118 0h22L72 150z"/></svg><b>Diagonal I</b><span>Acrílico, 100 × 80 cm</span></div>
+    <div><svg viewBox="0 0 120 150"><path fill="#0b1d39" d="M0 0h120v150H0z"/><path fill="#8ebeff" d="M-20 150 48 0h24L4 150z"/><path fill="#174edd" d="M20 150 88 0h24L44 150z"/><path fill="#fff" d="M60 150 128 0h24L84 150z"/></svg><b>Nocturno</b><span>Óleo, 120 × 96 cm</span></div>
+    <div><svg viewBox="0 0 120 150"><path fill="#8ebeff" d="M0 0h120v150H0z"/><circle cx="60" cy="66" r="34" fill="#fff"/><path fill="#0b1d39" d="M0 104h120v46H0z"/></svg><b>Horizonte</b><span>Serigrafía, 50 × 40 cm</span></div>
+  </div>
+</div></div>
+                <div class="caso-cabeza">
+                  <h3 id="caso-galeria-titulo">Galería de arte online</h3>
+                  <dl><div><dt>Nuestra parte</dt><dd>Frontend</dd></div></dl>
+                  <p>Toda la parte visible de una plataforma concebida como galería de arte. Construimos la capa con la que el visitante recorre la colección.</p>
+                </div>
+                <h4>Cómo funciona por dentro</h4>
+                <ol class="caso-flujo"><li><b>Plataforma</b><span>Datos de la colección</span></li><li><b>Componentes</b><span>Angular + TypeScript</span></li><li><b>Galería</b><span>En el navegador</span></li></ol>
+                <h4>Decisiones técnicas y qué aportan</h4>
+                <dl class="caso-claves"><div><dt>Interfaz separada de los datos</dt><dd>El diseño puede evolucionar sin tocar la gestión de la colección.</dd></div><div><dt>Construida por componentes</dt><dd>Cada pieza se reutiliza, así que una sección nueva mantiene el mismo aspecto.</dd></div><div><dt>Código tipado</dt><dd>TypeScript detecta muchos errores antes de publicar un cambio.</dd></div></dl>
+                <div class="caso-pie">
+                  <ul aria-label="Tecnologías"><li>Angular</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li></ul>
+                  <a href="#contacto" data-tipo="una aplicación a medida">Necesito algo parecido<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a>
+                </div>
+              </article>
             </div>
           </div>
         </div>
       </section>
-      <section class="process" id="proceso" aria-labelledby="metodo">
-        <div class="frame">
-          <div class="process-head reveal">
+
+      <!-- Tecnologías -->
+      <section class="tecnologias" id="tecnologias" aria-labelledby="tecnologias-titulo">
+        <div class="frame tecnologias-rejilla">
+          <div>
+            <h2 id="tecnologias-titulo">Tecnología elegida para tu proyecto.</h2>
+            <p>
+              No hace falta que sepas cuál necesitas. La decidimos contigo según los sistemas que ya usas y lo
+              que tu equipo pueda mantener.
+            </p>
+          </div>
+          <dl>
+            <div><dt>Interfaz</dt><dd>React, Next.js, Angular, TypeScript y Tailwind CSS</dd></div>
+            <div><dt>Lógica</dt><dd>Python con Django y FastAPI, Node.js con Express, PHP con Symfony</dd></div>
+            <div><dt>Datos</dt><dd>PostgreSQL, MySQL, Firebase y Redis</dd></div>
+            <div><dt>Integraciones</dt><dd>API REST y GraphQL, Kafka y RabbitMQ, Gmail y Outlook</dd></div>
+            <div><dt>Inteligencia artificial</dt><dd>Gemini y modelos locales, búsqueda en documentos con cita de la fuente</dd></div>
+            <div><dt>Operación</dt><dd>Linux, Nginx y DigitalOcean, con Prometheus y Grafana para vigilar el servicio</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Proceso -->
+      <section class="proceso" id="proceso" aria-labelledby="metodo">
+        <div class="frame proceso-rejilla">
+          <div class="proceso-lado">
+            <h2 id="metodo">De la primera reunión al sistema en marcha.</h2>
+            <div class="canvas" data-fase="0" aria-hidden="true">
+              <div class="flow">
+                <div><svg class="i"><use href="#i-correo" /></svg>Correo</div>
+                <div><svg class="i"><use href="#i-revision" /></svg>Revisión</div>
+                <div><svg class="i"><use href="#i-almacen" /></svg>Almacén</div>
+              </div>
+              <div class="draft">
+                <i></i><i></i><i></i><i></i>
+                <div class="sketch"><b></b><span></span><span></span><span></span></div>
+              </div>
+              <div class="checks">
+                <div><svg class="i"><use href="#i-hecho" /></svg>Documento leído</div>
+                <div><svg class="i"><use href="#i-hecho" /></svg>Inventario verificado</div>
+                <div><svg class="i"><use href="#i-hecho" /></svg>Pedido registrado</div>
+              </div>
+              <div class="deploy"><svg class="i"><use href="#i-publicar" /></svg></div>
+            </div>
+          </div>
+          <ol class="fases">
+            <li>
+              <h3>Análisis</h3>
+              <p>
+                Vemos cómo trabaja tu equipo y dónde se atasca. Si los pedidos llegan por correo, medimos
+                cuánto tarda cada uno en pasar al almacén.
+              </p>
+              <dl>
+                <div><dt>Recibes</dt><dd>Mapa del proceso, alcance, presupuesto y plazos</dd></div>
+                <div><dt>Necesitamos</dt><dd>Ejemplos reales y alguien que conozca la tarea</dd></div>
+              </dl>
+            </li>
+            <li>
+              <h3>Prototipo</h3>
+              <p>
+                Diseñamos una primera versión navegable. Tu equipo revisa las pantallas y decide qué hacer si
+                falta stock o llega un pedido incompleto.
+              </p>
+              <dl>
+                <div><dt>Recibes</dt><dd>Prototipo interactivo con las pantallas acordadas</dd></div>
+                <div><dt>Necesitamos</dt><dd>Que lo prueben quienes harán el trabajo</dd></div>
+              </dl>
+            </li>
+            <li>
+              <h3>Desarrollo</h3>
+              <p>
+                Conectamos la aplicación a tus sistemas y probamos cada regla con casos reales. Puedes revisar
+                los avances y pedir ajustes en cada entrega.
+              </p>
+              <dl>
+                <div><dt>Recibes</dt><dd>Versiones funcionales y pruebas</dd></div>
+                <div><dt>Necesitamos</dt><dd>Acceso a los sistemas y tu opinión en cada entrega</dd></div>
+              </dl>
+            </li>
+            <li>
+              <h3>Lanzamiento</h3>
+              <p>
+                Publicamos la aplicación, formamos a las personas que van a usarla y revisamos que los primeros
+                pedidos se registren correctamente.
+              </p>
+              <dl>
+                <div><dt>Recibes</dt><dd>Aplicación, documentación y formación</dd></div>
+                <div><dt>Necesitamos</dt><dd>Un rato de tu equipo para la formación</dd></div>
+              </dl>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Garantías -->
+      <section class="garantias" aria-labelledby="garantias-titulo">
+        <div class="trama" aria-hidden="true">
+          <i data-velocidad="-0.1"></i><i data-velocidad="0.16"></i><i data-velocidad="0.42"></i>
+        </div>
+        <div class="frame garantias-rejilla">
+          <h2 id="garantias-titulo">La IA propone.<br />Tu equipo decide.</h2>
+          <div class="garantias-lista">
             <div>
-              <p class="eyebrow">Proceso</p>
-              <h2 id="metodo">Cómo trabajamos.</h2>
+              <h3>Revisión antes de guardar</h3>
+              <p>Una persona valida los datos que extrae la IA antes de que lleguen a tus sistemas.</p>
             </div>
-            <div class="phase-controls" hidden>
-              <button class="prev" aria-label="Etapa anterior">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 12H4m7-7-7 7 7 7" />
-                </svg></button
-              ><button class="next" aria-label="Etapa siguiente">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 12h16m-7-7 7 7-7 7" />
-                </svg>
-              </button>
+            <div>
+              <h3>Sobre lo que ya usas</h3>
+              <p>Conectamos tu tienda, tu almacén y tu correo para que sigan siendo tus herramientas.</p>
             </div>
-          </div>
-          <div class="rail" hidden>
-            <button aria-controls="phase0" type="button"><span>01</span>Análisis</button
-            ><button aria-controls="phase1" type="button"><span>02</span>Prototipo</button
-            ><button aria-controls="phase2" type="button"><span>03</span>Desarrollo</button
-            ><button aria-controls="phase3" type="button"><span>04</span>Lanzamiento</button>
-          </div>
-          <div class="story" aria-live="polite">
-            <article id="phase0" class="phase">
-              <div class="phase-text">
-                <h3>Seguimos una tarea real.</h3>
-                <p>
-                  Vemos cómo trabaja tu equipo y dónde se atasca. Si los pedidos llegan por correo,
-                  medimos cuánto tarda cada uno en pasar al almacén.
-                </p>
-                <strong
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
-                  </svg>
-                  Mapa del proceso y objetivos</strong
-                >
-              </div>
-              <div class="canvas">
-                <div class="flow" aria-hidden="true">
-                  <div>
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="34"
-                      height="34"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M2 4h20v16H2zM2 5l10 8 10-8" /></svg
-                    >Correo
-                  </div>
-                  <div>
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="34"
-                      height="34"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M8 4H4v17h16V4h-4M8 2h8v5H8zM8 14l3 3 5-6" /></svg
-                    >Revisión
-                  </div>
-                  <div>
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="34"
-                      height="34"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M2 7 12 2l10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5" /></svg
-                    >Almacén
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article id="phase1" class="phase">
-              <div class="phase-text">
-                <h3>Probamos el recorrido.</h3>
-                <p>
-                  Diseñamos una primera versión navegable. Tu equipo revisa las pantallas y decide qué
-                  hacer si falta stock o llega un pedido incompleto.
-                </p>
-                <strong
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
-                  </svg>
-                  Prototipo interactivo y alcance</strong
-                >
-              </div>
-              <div class="canvas">
-                <div class="draft" aria-hidden="true">
-                  <i></i><i></i><i></i><i></i>
-                  <div class="sketch"><b></b><span></span><span></span><span></span></div>
-                </div>
-              </div>
-            </article>
-            <article id="phase2" class="phase">
-              <div class="phase-text">
-                <h3>Construimos por entregas.</h3>
-                <p>
-                  Conectamos la aplicación a tus sistemas y probamos cada regla con casos reales. Puedes
-                  revisar los avances y pedir ajustes en cada entrega.
-                </p>
-                <strong
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
-                  </svg>
-                  Versiones funcionales y pruebas</strong
-                >
-              </div>
-              <div class="canvas">
-                <div class="checks" aria-hidden="true">
-                  <div>
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="20"
-                      height="20"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12l5 5 9-10" />
-                    </svg>
-                    Documento leído
-                  </div>
-                  <div>
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="20"
-                      height="20"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12l5 5 9-10" />
-                    </svg>
-                    Inventario verificado
-                  </div>
-                  <div>
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="20"
-                      height="20"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12l5 5 9-10" />
-                    </svg>
-                    Pedido registrado
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article id="phase3" class="phase">
-              <div class="phase-text">
-                <h3>Ponemos el sistema en marcha.</h3>
-                <p>
-                  Publicamos la aplicación, formamos a las personas que van a usarla y revisamos que los
-                  primeros pedidos se registren correctamente.
-                </p>
-                <strong
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m12 2 10 6-10 6L2 8zm-10 10 10 6 10-6M2 16l10 6 10-6" />
-                  </svg>
-                  Aplicación, documentación y soporte</strong
-                >
-              </div>
-              <div class="canvas">
-                <div class="deploy" aria-hidden="true">
-                  <i></i><i></i><i></i
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="46"
-                    height="46"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 21h18M12 16V3M5 10l7-7 7 7" />
-                  </svg>
-                </div>
-              </div>
-            </article>
+            <div>
+              <h3>Avances que puedes probar</h3>
+              <p>Cada entrega es una versión funcional que tu equipo usa con casos reales.</p>
+            </div>
+            <div>
+              <h3>Un cierre ordenado</h3>
+              <p>Al terminar tienes la aplicación, su documentación y un equipo que sabe usarla.</p>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- Preguntas -->
+      <section class="preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+        <div class="frame preguntas-rejilla">
+          <h2 id="preguntas-titulo">Preguntas antes de empezar.</h2>
+          <div>
+            <details open>
+              <summary>¿Tengo que cambiar los programas que ya uso?</summary>
+              <p>
+                De entrada, no. Primero comprobamos si tienen una API o una forma de importar y exportar datos.
+                Si alguno impide resolver la tarea, te lo explicamos antes de proponer un cambio.
+              </p>
+            </details>
+            <details>
+              <summary>¿Qué ocurre si la IA se equivoca?</summary>
+              <p>
+                Diseñamos el sistema contando con ello. Acordamos contigo qué datos debe revisar una persona, y
+                esos datos no se guardan hasta que alguien los confirma.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cuánto cuesta un proyecto?</summary>
+              <p>
+                Depende de las pantallas, los sistemas que haya que conectar y las reglas de cada tarea. Lo
+                concretamos después del análisis, cuando el alcance está claro.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cuánto tiempo lleva?</summary>
+              <p>
+                También depende del alcance. Recomendamos empezar por una sola tarea, ponerla en marcha y
+                ampliar a partir de ahí.
+              </p>
+            </details>
+            <details>
+              <summary>¿Qué necesito para la primera conversación?</summary>
+              <p>
+                Un ejemplo real de la tarea, como un pedido o una factura, y alguien que pueda contarnos cómo se
+                resuelve hoy.
+              </p>
+            </details>
+            <details>
+              <summary>¿Qué pasa después del lanzamiento?</summary>
+              <p>
+                Formamos a las personas que van a usar la aplicación y revisamos contigo los primeros casos
+                reales. El soporte posterior se acuerda según lo que necesite tu equipo.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto. El borrador de la derecha se escribe con las respuestas. -->
       <section class="contact" id="contacto" aria-labelledby="contact-title">
-        <div class="contact-art" aria-hidden="true"></div>
         <div class="frame">
-          <div class="contact-copy reveal">
-            <p class="eyebrow">Contacto</p>
-            <h2 id="contact-title">Hablemos de<br />tu proyecto.</h2>
-            <div class="email">
-              <a href="mailto:almatech@tecalmates.com?subject=Proyecto%20con%20AlmaTech"
-                >almatech@tecalmates.com</a
-              >
-              <button type="button" class="copy" aria-label="Copiar correo" title="Copiar correo" hidden>
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  fill="none"
-                  aria-hidden="true"
+          <div class="contact-cabeza">
+            <h2 id="contact-title">¿Qué tarea te quita más tiempo?</h2>
+            <div>
+              <p>Responde a tres preguntas y te dejamos el correo escrito. También puedes escribirnos directamente.</p>
+              <div class="email">
+                <a href="mailto:almatech@tecalmates.com?subject=Proyecto%20con%20Almates"
+                  >almatech@tecalmates.com</a
                 >
-                  <rect x="8" y="8" width="13" height="13" rx="2" />
-                  <path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1" />
-                </svg>
-              </button>
-              <span class="copy-status" role="status"></span>
+                <button type="button" class="copy" aria-label="Copiar correo" title="Copiar correo" hidden>
+                  <svg class="i" aria-hidden="true"><use href="#i-copiar" /></svg>
+                </button>
+                <span class="copy-status" role="status"></span>
+              </div>
             </div>
           </div>
-          <form class="brief reveal" hidden>
-            <label for="type">¿Qué quieres construir?</label>
-            <select id="type">
-              <option>Una aplicación a medida</option>
-              <option>Una integración entre sistemas</option>
-              <option>Una automatización con IA</option>
-              <option>Otro proyecto</option>
-            </select>
-            <label for="summary">Cuéntanos tu idea</label>
-            <textarea
-              id="summary"
-              rows="3"
-              placeholder="Hoy hacemos este proceso a mano y queremos…"
-              maxlength="1000"
-              required
-            ></textarea>
-            <button class="cta" type="submit">
-              Preparar correo
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M7 5h12v12" />
-              </svg>
-            </button>
-            <small>Se abrirá un borrador en tu aplicación de correo.</small>
+          <form class="brief" hidden>
+            <div class="preguntas-form">
+              <fieldset>
+                <legend>¿Qué quieres construir?</legend>
+                <div class="opciones">
+                  <label><input type="radio" name="tipo" value="una aplicación a medida" checked /><span>Aplicación a medida</span></label>
+                  <label><input type="radio" name="tipo" value="una integración entre sistemas" /><span>Integración entre sistemas</span></label>
+                  <label><input type="radio" name="tipo" value="una automatización con IA" /><span>Automatización con IA</span></label>
+                  <label><input type="radio" name="tipo" value="otro tipo de proyecto" /><span>Otro proyecto</span></label>
+                </div>
+              </fieldset>
+              <div class="campo">
+                <label for="summary">¿Cómo se hace hoy esa tarea?</label>
+                <textarea
+                  id="summary"
+                  rows="3"
+                  placeholder="Los pedidos llegan por correo y los copiamos a mano en…"
+                  maxlength="1000"
+                  required
+                ></textarea>
+              </div>
+              <fieldset>
+                <legend>¿Con qué trabajas? <span>Opcional</span></legend>
+                <div class="opciones fichas">
+                  <label><input type="checkbox" name="programa" value="correo" /><span>Correo</span></label>
+                  <label><input type="checkbox" name="programa" value="Excel" /><span>Excel</span></label>
+                  <label><input type="checkbox" name="programa" value="WhatsApp" /><span>WhatsApp</span></label>
+                  <label><input type="checkbox" name="programa" value="una tienda online" /><span>Tienda online</span></label>
+                  <label><input type="checkbox" name="programa" value="un ERP" /><span>ERP</span></label>
+                  <label><input type="checkbox" name="programa" value="un programa propio" /><span>Programa propio</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="carta">
+              <dl>
+                <div><dt>Para</dt><dd>almatech@tecalmates.com</dd></div>
+                <div><dt>Asunto</dt><dd id="carta-asunto"></dd></div>
+              </dl>
+              <div class="carta-texto">
+                <p>Hola, Almates:</p>
+                <p>Queremos construir <mark id="carta-tipo"></mark>.</p>
+                <p id="carta-tarea"></p>
+                <p id="carta-programas" hidden></p>
+              </div>
+              <div class="carta-acciones">
+                <button class="cta" type="submit">
+                  Abrir en mi correo <svg class="i" aria-hidden="true"><use href="#i-diagonal" /></svg>
+                </button>
+                <button class="copiar-carta" type="button">Copiar texto</button>
+              </div>
+              <p class="carta-nota" role="status">Nada se envía hasta que tú lo decidas.</p>
+            </div>
           </form>
         </div>
       </section>
     </main>
+
     <footer>
       <div class="frame foot">
-        <a href="#inicio" aria-label="AlmaTech, volver al inicio"
-          ><img src="assets/almatech.svg" width="148" height="24" alt="AlmaTech"
-        /></a>
-        <a href="#inicio"
-          >Volver al inicio
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 20V4M5 11l7-7 7 7" /></svg
-        ></a>
+        <div class="foot-marca">
+          <a href="#inicio" aria-label="Almates, volver al inicio"
+            ><img src="assets/almates.svg" width="130" height="24" alt="Almates"
+          /></a>
+          <p>Un solo equipo, de la interfaz a los datos.</p>
+        </div>
+        <nav aria-label="Pie de página">
+          <a href="#servicios">Servicios</a>
+          <a href="#usos">Usos</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+        <a class="foot-correo" href="mailto:almatech@tecalmates.com">almatech@tecalmates.com</a>
       </div>
     </footer>
   </body>
