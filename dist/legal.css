@@ -1,7 +1,4 @@
 /* Páginas legales y página 404. */
-.pagina .mast {
-  background: var(--ink);
-}
 .pagina {
   display: flex;
   flex-direction: column;
@@ -154,11 +151,6 @@
   .pagina .mast,
   .legal-indice,
   .pagina footer {
-    display: none;
-  }
-}
-@media (max-width: 960px) {
-  .pagina .mast nav {
     display: none;
   }
 }

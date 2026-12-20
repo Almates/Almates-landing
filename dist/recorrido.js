@@ -191,24 +191,22 @@
       dura: 8,
       async rodar() {
         demoPedidos.poner(0);
-        const pedido = $('.app-cola [aria-pressed="true"]', app);
         const correo = $('.correo', app);
         const hoja = $('.hoja', app);
         const vacia = $('.vacia', app);
         const huecos = $$('.vacia i', app);
-        ocultar(pedido, correo, hoja, vacia, huecos);
+        ocultar(correo, hoja, vacia, huecos);
         await esperar(0.3);
-        decir('Entra un correo con un pedido en PDF');
-        entrar(pedido, { x: -24 });
+        decir('Entra un pedido por correo');
         await entrar(correo, { y: -18 });
         await entrar(hoja, { y: 70, rotate: 2.5 }, { duration: 0.9 });
         await esperar(1.5);
         await cambiarVista('pedido');
-        decir('Hoy, alguien lo copiaría a mano línea por línea');
+        decir('Hoy, alguien lo copia a mano');
         await entrar(vacia);
         await entrar(huecos, { scaleX: 0.2 }, { delay: stagger(0.12), duration: 0.45 });
         await esperar(1.3);
-        decir('Con el sistema, basta un clic');
+        decir('Con el sistema, un clic');
         await pulsar(avanzar, 0.8);
       },
     },
@@ -226,7 +224,7 @@
         ocultar(destino, caja);
         sumar(0, 0, 0);
         soltar();
-        decir('La IA lee el documento y lo pasa al pedido');
+        decir('La IA lee el documento');
         await cambiarVista('documento');
 
         const marco = hoja.getBoundingClientRect();
@@ -251,7 +249,7 @@
           ...origen.map(async (fila, i) => {
             await esperar((bajos[i] / fin) * lectura);
             fila.classList.add('leida');
-            const celda = fila.children[1];
+            const celda = fila.children[0];
             await volar(celda, destino[i], celda.textContent);
             await entrar(destino[i], { y: 6 }, { duration: 0.35 });
           }),
@@ -259,13 +257,13 @@
 
         const duda = $('.marcada', app)?.dataset.linea;
         origen[duda].classList.add('duda');
-        decir('Una línea no trae código. La IA propone y pregunta');
+        decir('Si algo no está claro, pregunta');
         await esperar(1.3);
         await cambiarVista('pedido');
         caja.style.opacity = 1;
         await Promise.all([encuadrar(caja, 1.28), entrar(caja, { y: 24 }, { duration: 0.7 })]);
         await esperar(1.1);
-        decir('Una persona confirma el modelo');
+        decir('Una persona decide');
         await pulsar($('label', caja), 0.4);
         await esperar(0.7);
         soltar();
@@ -283,7 +281,7 @@
         let caja = $('.decision', app);
         ocultar(controles, existencias, caja);
         soltar();
-        decir('El sistema compara cliente, tarifa y almacén');
+        decir('El sistema comprueba el pedido');
         await esperar(0.3);
         for (const control of controles) {
           await entrar(control, { scale: 0.8, y: 8 }, { duration: 0.4 });
@@ -293,12 +291,12 @@
           encuadrar($('.lineas', app), 1.12),
           entrar(existencias, { y: 8 }, { delay: stagger(0.12), duration: 0.4 }),
         ]);
-        decir('Piden 14 ratones y solo quedan 12');
+        decir('Faltan dos ratones');
         await seguir(animate(falta, quieto() ? { opacity: [1, 1] } : { scale: [1, 1.7, 1, 1.45, 1] }, { duration: 1.1 }));
         await esperar(0.8);
         caja.style.opacity = 1;
         await Promise.all([encuadrar(caja, 1.28), entrar(caja, { y: 24 }, { duration: 0.7 })]);
-        decir('Propone dos salidas y tu equipo elige');
+        decir('Tu equipo elige la salida');
         await esperar(1.2);
         await pulsar($$('label', caja)[1], 0.4);
 
@@ -307,7 +305,7 @@
         caja = $('.decision', app);
         await Promise.all([esperar(0.7), sumar(antes, demoPedidos.total(), 0.7)]);
         soltar();
-        decir('El pedido y el total se actualizan al momento');
+        decir('El total se actualiza solo');
         const fila = $('.marcada', app);
         await encuadrar($('.lineas', app), 1.12);
         await seguir(animate(fila, { backgroundColor: ['#cfe0ff', '#fff1d9'] }, { duration: 0.9 }));
@@ -321,25 +319,23 @@
       async rodar() {
         demoPedidos.poner(3, { control: 1 });
         const sello = $('.hecho-titulo > .i', app);
-        const titulo = $('.hecho-titulo > div', app);
+        const titulo = $('.hecho-titulo > h3', app);
         const destinos = $$('.destinos li', app);
         const respuesta = $('.respuesta', app);
-        const parrafos = $$('.respuesta p', app);
         const historial = $$('.registro-demo li', app);
-        ocultar(sello, titulo, destinos, respuesta, parrafos, historial);
+        ocultar(sello, titulo, destinos, respuesta, historial);
         soltar();
-        decir('La venta se registra y el almacén reserva las unidades');
+        decir('Venta registrada y almacén avisado');
         entrar(sello, { scale: 0.2 }, quieto() ? {} : { type: 'spring', stiffness: 320, damping: 15 });
         await entrar(titulo, { x: -14 }, { delay: 0.15 });
         if (!estrecho.matches) entrar(historial, { y: 10 }, { delay: stagger(0.35), duration: 0.45 });
         await entrar(destinos, { y: 18 }, { delay: stagger(0.4), duration: 0.55 });
         await esperar(0.9);
-        decir('La respuesta al cliente ya está escrita');
+        decir('La respuesta ya está escrita');
         respuesta.style.opacity = 1;
         await Promise.all([encuadrar(respuesta, 1.15), entrar(respuesta, { y: 18 })]);
-        await entrar(parrafos, { y: 8 }, { delay: stagger(0.35), duration: 0.5 });
         await esperar(1.6);
-        decir('Y queda escrito quién hizo cada cosa');
+        decir('Y queda el historial');
         if (estrecho.matches) {
           await cambiarVista('documento');
           await entrar(historial, { y: 10 }, { delay: stagger(0.15), duration: 0.4 });
@@ -347,7 +343,7 @@
         } else await encuadrar($('.registro-demo', app), 1.15);
         await esperar(1.6);
         await encuadrar(null);
-        await decir('Ahora te toca a ti: pulsa «Probarlo tú»');
+        await decir('Ahora pruébalo tú');
       },
     },
   ];

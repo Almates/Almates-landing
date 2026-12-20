@@ -1,16 +1,12 @@
 /* Páginas de servicio. Reutiliza de styles.css las pantallas, los recorridos y las preguntas. */
-.pagina .mast {
-  background: var(--ink);
-}
 .sprite {
   position: absolute;
 }
 .at-button .i,
-.relacionado-texto .i,
 .cierre .i {
   transition: transform 0.3s var(--out);
 }
-:is(.at-button, .relacionado-texto a, .cierre a):hover .i {
+:is(.at-button, .cierre a):hover .i {
   transform: translateX(3px);
 }
 
@@ -215,14 +211,67 @@
   font-size: 1.03rem;
   line-height: 1.6;
 }
-.relacionado-texto a {
-  display: inline-flex;
+.relacionados article {
+  scroll-margin-top: 1rem;
+}
+.relacionados details {
+  grid-column: 1 / -1;
+}
+.relacionados summary {
+  display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
+  width: fit-content;
   min-height: 2.75rem;
-  margin-top: 0.6rem;
-  color: var(--sky);
   font-weight: 700;
+  color: var(--sky);
+  cursor: pointer;
+  list-style: none;
+}
+.relacionados summary::-webkit-details-marker {
+  display: none;
+}
+.relacionados summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.relacionados details[open] summary::after {
+  margin-top: 0.25rem;
+  rotate: 225deg;
+}
+.caso-claves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: 1rem;
+}
+.caso-claves dt {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.caso-claves dd {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+.relacionados details > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.6rem;
+}
+.relacionados details li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.25rem;
+  background: #ffffff1a;
+  font: 500 0.82rem/1.5 var(--at-mono);
 }
 .relacionados :focus-visible {
   outline-color: var(--sky);
@@ -275,13 +324,11 @@
 }
 
 @media (max-width: 960px) {
-  .pagina .mast nav {
-    display: none;
-  }
   .entrada-texto,
   .senales-rejilla,
   .comparar-cabeza,
-  .relacionados article {
+  .relacionados article,
+  .caso-claves {
     grid-template-columns: minmax(0, 1fr);
   }
   .senales h2 {

@@ -214,14 +214,15 @@ def cabeza(titulo, descripcion, ruta, indexable, raiz='', estilo='legal.css', ma
     <link rel="preload" as="font" type="font/woff2" href="{raiz}tipografias/Manrope.woff2" crossorigin />
     <link rel="stylesheet" href="{raiz}assets/almates.css" />
     <link rel="stylesheet" href="{raiz}styles.css" />
-    <link rel="stylesheet" href="{raiz}{estilo}" />{mas}{analitica}
+    <link rel="stylesheet" href="{raiz}{estilo}" />
+    <script src="{raiz}menu.js" defer></script>{mas}{analitica}
   </head>
   <body class="pagina">
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="mast">
       <div class="frame mast-inner">
         <a class="brand" href="{raiz or './'}" aria-label="Almates, inicio"><img src="{raiz}assets/almates.svg" width="162" height="30" alt="" /></a>
-        <nav aria-label="Servicios">{servicios(ruta, raiz)}</nav>
+        {menu(ruta, raiz)}
         <a class="nav-contact" href="{raiz or './'}#contacto">Contacto</a>
       </div>
     </header>
@@ -232,6 +233,39 @@ def servicios(actual='', raiz=''):
     return ''.join(
         f'<a href="{raiz}{x["archivo"]}"' + (' aria-current="page"' if x['archivo'] == actual else '') + f'>{x["enlace"]}</a>'
         for x in SERVICIOS)
+
+
+def menu(actual='', raiz=''):
+    """Botón del móvil y navegación. En la portada, «raiz» es «#» y los apartados van sin ruta."""
+    portada = raiz == '#'
+    inicio = '' if portada else (raiz or './')
+    ruta = '' if portada else raiz
+    columnas = (
+        ('Servicios', servicios(actual, ruta) + f'<a href="{inicio}#soporte">Soporte y mantenimiento</a>'),
+        ('Sistemas', ''.join(
+            f'<a href="{ruta}{next(x["archivo"] for x in SERVICIOS if ide in x["casos"])}#{ide}">{nombre}</a>'
+            for ide, nombre in re.findall(r'<article id="([^"]+)">\s*<h3>(.*?)</h3>', SISTEMAS))),
+        ('Conócenos', f'<a href="{inicio}#proceso">Cómo trabajamos</a><a href="{inicio}#tecnologias">Tecnologías</a>'
+                      f'<a href="{inicio}#preguntas">Preguntas frecuentes</a>'),
+    )
+    panel = ''.join(
+        f'\n                <div role="group" aria-labelledby="menu-{n}"><p id="menu-{n}">{titulo}</p>{enlaces}</div>'
+        for n, (titulo, enlaces) in enumerate(columnas, 1))
+    dentro = any(x['archivo'] == actual for x in SERVICIOS)
+    return f'''<button class="menu-button" type="button" aria-label="Abrir menú" aria-controls="navigation" aria-expanded="false" hidden><span></span><span></span></button>
+        <nav aria-label="Principal" id="navigation">
+          <a href="{inicio}#demo"{' class="nav-demo" hidden' if portada else ''}>Demo</a>
+          <div class="nav-grupo">
+            <button class="nav-boton" type="button" data-seccion="#servicios" aria-expanded="false" aria-controls="menu-servicios"{' aria-current="true"' if dentro else ''}>Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button>
+            <div class="desplegable" id="menu-servicios">
+              <div class="frame desplegable-columnas">{panel}
+              </div>
+            </div>
+          </div>
+          <a href="{inicio}#usos">Usos</a>
+          <a href="{inicio}#proyectos">Proyectos</a>
+          <a href="{inicio}#proceso">Proceso</a>
+        </nav>'''
 
 
 def seccion(actual='', raiz=''):
@@ -272,22 +306,34 @@ def escribir(nombre, texto):
 
 # ---------------------------------------------------------------- Servicios
 INDICE = (DIST / 'index.html').read_text('utf8')
+SISTEMAS = (Path(__file__).parent / 'sistemas.html').read_text('utf8')
 SIMBOLOS = re.search(r'<svg width="0" height="0" class="sprite".*?</svg>\s*(?=\n)', INDICE, re.S)[0]
 FLECHA = '<svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg>'
 
 
 def caso(ide):
-    """Pantalla, título, resumen y recorrido de un caso, tal como están en la portada."""
-    inicio = INDICE.index(f'<div class="caso" id="{ide}"')
-    trozo = INDICE[inicio:INDICE.index('<div class="caso-pie">', inicio)]
-    cabeza_caso = trozo[trozo.index('<div class="caso-cabeza">'):]
+    """Las piezas de un sistema, tal como están en sistemas.html."""
+    trozo = re.search(rf'<article id="{ide}">(.*?)</article>', SISTEMAS, re.S)[1]
     return dict(
         id=ide,
-        plano=trozo[trozo.index('<div class="caso-plano'):trozo.index('<div class="caso-cabeza">')].strip(),
-        titulo=re.search(r'<h3[^>]*>(.*?)</h3>', cabeza_caso, re.S)[1],
-        resumen=re.search(r'</dl>\s*<p>(.*?)</p>', cabeza_caso, re.S)[1],
-        flujo=re.search(r'<ol class="caso-flujo">.*?</ol>', cabeza_caso, re.S)[0],
+        titulo=re.search(r'<h3>(.*?)</h3>', trozo, re.S)[1],
+        resumen=re.search(r'<p>(.*?)</p>', trozo, re.S)[1],
+        plano=trozo[trozo.index('<div class="caso-plano'):trozo.index('<ol class="caso-flujo">')].strip(),
+        flujo=re.search(r'<ol class="caso-flujo">.*?</ol>', trozo, re.S)[0],
+        claves=re.search(r'<dl class="caso-claves">.*?</dl>', trozo, re.S)[0],
+        tecnologias=re.search(r'<ul aria-label="Tecnologías">.*?</ul>', trozo, re.S)[0],
     )
+
+
+def tarjetas():
+    """Tarjetas de la portada: un trozo de pantalla y el enlace a la página del servicio."""
+    return ''.join(f'''
+            <a class="sistema sistema-{x['tipo']}" href="{x['archivo']}">
+              <h3>{x['enlace']}</h3>
+              <p>{x['tarjeta']}</p>
+              {FLECHA}
+              <div class="sistema-pantalla" aria-hidden="true">{re.sub(r'^<div[^>]*>|</div>$', '', caso(x['pantalla'])['plano'])}</div>
+            </a>''' for x in SERVICIOS) + '\n          '
 
 
 def pagina_servicio(x):
@@ -323,10 +369,10 @@ def pagina_servicio(x):
              + ''.join(f'<tr><th scope="row">{f[0]}</th>'
                        + ''.join(f'<td data-titulo="{titulos[i]}">{c}</td>' for i, c in enumerate(f[1:], 1)) + '</tr>' for f in filas)
              + '</tbody>')
-    casos = ''.join(f'''<article>
-              <div class="relacionado-texto"><h3>{c['titulo']}</h3><p>{c['resumen']}</p>
-                <a href="./#{c['id']}">Ver el proyecto {FLECHA}</a></div>
+    casos = ''.join(f'''<article id="{c['id']}">
+              <div class="relacionado-texto"><h3>{c['titulo']}</h3><p>{c['resumen']}</p></div>
               {c['flujo']}
+              <details><summary>Cómo lo resolvimos</summary>{c['claves']}{c['tecnologias']}</details>
             </article>''' for c in map(caso, x['casos']))
     preguntas = ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>'
                         for i, (q, a) in enumerate(x['preguntas']))
@@ -429,11 +475,13 @@ escribir('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {WEB}/sitemap.xml\n
 escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
          + ''.join(f'  <url><loc>{WEB}/{r}</loc><lastmod>{FECHA.isoformat()}</lastmod></url>\n' for r in indexables) + '</urlset>\n')
 
-# Portada: analítica, versión de la política que acepta el formulario y enlaces del pie.
+# Portada: analítica, versión de la política que acepta el formulario, menú y enlaces del pie.
 portada = (DIST / 'index.html').read_text('utf8')
 for patron, nuevo in (
     (r'<!-- analítica -->.*?<!-- /analítica -->', f'<!-- analítica -->{ETIQUETA}<!-- /analítica -->'),
     (r'(id="acepta"[^>]*value=")[^"]*', rf'\g<1>{FECHA.isoformat()}'),
+    (r'<button\s+class="menu-button".*?</nav>', menu(raiz='#')),
+    (r'(<div class="sistemas">).*?(</div>\s*<p class="sistemas-nota">)', lambda m: m[1] + tarjetas() + m[2]),
     (r'(<nav aria-label="Pie de página">).*?(</nav>)', rf'\g<1>{seccion(raiz="#")}\g<2>'),
     (r'(<nav aria-label="Textos legales">).*?(</nav>)', rf'\g<1>{legales()}\g<2>'),
     (r'© \d{4} Almates', f'© {FECHA.year} Almates'),

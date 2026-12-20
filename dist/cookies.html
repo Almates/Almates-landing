@@ -15,13 +15,30 @@
     <link rel="stylesheet" href="assets/almates.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="legal.css" />
+    <script src="menu.js" defer></script>
   </head>
   <body class="pagina">
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="mast">
       <div class="frame mast-inner">
         <a class="brand" href="./" aria-label="Almates, inicio"><img src="assets/almates.svg" width="162" height="30" alt="" /></a>
-        <nav aria-label="Servicios"><a href="software-a-medida.html">Software a medida</a><a href="integracion-de-sistemas.html">Integración de sistemas</a><a href="automatizacion-con-ia.html">Automatización con IA</a></nav>
+        <button class="menu-button" type="button" aria-label="Abrir menú" aria-controls="navigation" aria-expanded="false" hidden><span></span><span></span></button>
+        <nav aria-label="Principal" id="navigation">
+          <a href="./#demo">Demo</a>
+          <div class="nav-grupo">
+            <button class="nav-boton" type="button" data-seccion="#servicios" aria-expanded="false" aria-controls="menu-servicios">Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button>
+            <div class="desplegable" id="menu-servicios">
+              <div class="frame desplegable-columnas">
+                <div role="group" aria-labelledby="menu-1"><p id="menu-1">Servicios</p><a href="software-a-medida.html">Software a medida</a><a href="integracion-de-sistemas.html">Integración de sistemas</a><a href="automatizacion-con-ia.html">Automatización con IA</a><a href="./#soporte">Soporte y mantenimiento</a></div>
+                <div role="group" aria-labelledby="menu-2"><p id="menu-2">Sistemas</p><a href="automatizacion-con-ia.html#caso-correo">Atención al cliente por correo</a><a href="automatizacion-con-ia.html#caso-ia">Asistente documental con IA</a><a href="software-a-medida.html#caso-finanzas">Plataforma financiera multiempresa</a><a href="integracion-de-sistemas.html#caso-facturacion">Facturación y pagos</a><a href="software-a-medida.html#caso-marketplace">Marketplace</a><a href="software-a-medida.html#caso-salud">Gestión clínica</a><a href="software-a-medida.html#caso-galeria">Galería de arte online</a></div>
+                <div role="group" aria-labelledby="menu-3"><p id="menu-3">Conócenos</p><a href="./#proceso">Cómo trabajamos</a><a href="./#tecnologias">Tecnologías</a><a href="./#preguntas">Preguntas frecuentes</a></div>
+              </div>
+            </div>
+          </div>
+          <a href="./#usos">Usos</a>
+          <a href="./#proyectos">Proyectos</a>
+          <a href="./#proceso">Proceso</a>
+        </nav>
         <a class="nav-contact" href="./#contacto">Contacto</a>
       </div>
     </header>

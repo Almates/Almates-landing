@@ -4,13 +4,7 @@
 // Cada cuadro lee primero todas las posiciones y después escribe los estilos.
 (() => {
   const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
-  const ease = (t) => t * t * (3 - 2 * t);
-  const wide = matchMedia('(min-width: 961px) and (min-height: 620px)');
 
-  const problem = $('.problema');
-  const track = $('.problema-pista');
-  const pinned = $('.problema-fijo');
-  const table = $('.mesa');
   const phaseList = $('.fases');
   const phases = $$('li', phaseList);
   const art = $('.canvas');
@@ -21,7 +15,10 @@
     frame: node.parentElement,
     speed: Number(node.dataset.velocidad),
   }));
-  const links = $$('#navigation a, .nav-contact').map((link) => ({ link, target: $(link.hash) }));
+  const links = $$('#navigation > a, .nav-boton, .nav-contact').map((link) => ({
+    link,
+    target: $(link.dataset.seccion ?? link.hash),
+  }));
 
   let pending = false;
 
@@ -31,9 +28,6 @@
     const y = Math.max(0, scrollY);
 
     // Lecturas
-    const trackBox = track.getBoundingClientRect();
-    const tableTop = table.getBoundingClientRect().top;
-    const pinnedHeight = pinned.offsetHeight;
     const listBox = phaseList.getBoundingClientRect();
     const phaseTops = phases.map((phase) => phase.getBoundingClientRect().top);
     const demoTop = demoSlot.getBoundingClientRect().top;
@@ -58,19 +52,6 @@
 
     if (reduceMotion.matches) return;
 
-    // Las cuatro piezas llegan a su sitio una tras otra.
-    if (trackBox.top < h && trackBox.bottom > 0) {
-      const progress = wide.matches
-        ? clamp(-trackBox.top / Math.max(1, trackBox.height - pinnedHeight))
-        : clamp((h * 0.6 - tableTop) / (h * 0.55));
-      for (let i = 0; i < 4; i++) {
-        const t = ease(clamp((progress - 0.08 - i * 0.09) / 0.36));
-        problem.style.setProperty('--t' + (i + 1), t.toFixed(4));
-      }
-      problem.style.setProperty('--fin', ease(clamp((progress - 0.64) / 0.14)).toFixed(4));
-      problem.classList.toggle('resuelto', progress > 0.42);
-    }
-
     if (demoTop < h && demoTop > -h) {
       const t = clamp((h - demoTop) / (h * 0.75));
       demoPanel.style.setProperty('--tilt', ((1 - t) * 13).toFixed(2) + 'deg');
@@ -92,10 +73,9 @@
   }
 
   function reset() {
-    for (const node of [problem, demoPanel, ...floating.map((f) => f.node)]) {
+    for (const node of [demoPanel, ...floating.map((f) => f.node)]) {
       node.removeAttribute('style');
     }
-    problem.classList.toggle('resuelto', reduceMotion.matches);
     schedule();
   }
 
@@ -104,7 +84,6 @@
   window.addEventListener('pageshow', schedule);
   new ResizeObserver(schedule).observe(document.body);
   reduceMotion.addEventListener('change', reset);
-  wide.addEventListener('change', reset);
   reset();
 })();
 

@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="assets/almates.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="servicio.css" />
+    <script src="menu.js" defer></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Almates" />
     <meta property="og:locale" content="es_LA" />
@@ -34,7 +35,23 @@
     <header class="mast">
       <div class="frame mast-inner">
         <a class="brand" href="./" aria-label="Almates, inicio"><img src="assets/almates.svg" width="162" height="30" alt="" /></a>
-        <nav aria-label="Servicios"><a href="software-a-medida.html">Software a medida</a><a href="integracion-de-sistemas.html" aria-current="page">Integración de sistemas</a><a href="automatizacion-con-ia.html">Automatización con IA</a></nav>
+        <button class="menu-button" type="button" aria-label="Abrir menú" aria-controls="navigation" aria-expanded="false" hidden><span></span><span></span></button>
+        <nav aria-label="Principal" id="navigation">
+          <a href="./#demo">Demo</a>
+          <div class="nav-grupo">
+            <button class="nav-boton" type="button" data-seccion="#servicios" aria-expanded="false" aria-controls="menu-servicios" aria-current="true">Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button>
+            <div class="desplegable" id="menu-servicios">
+              <div class="frame desplegable-columnas">
+                <div role="group" aria-labelledby="menu-1"><p id="menu-1">Servicios</p><a href="software-a-medida.html">Software a medida</a><a href="integracion-de-sistemas.html" aria-current="page">Integración de sistemas</a><a href="automatizacion-con-ia.html">Automatización con IA</a><a href="./#soporte">Soporte y mantenimiento</a></div>
+                <div role="group" aria-labelledby="menu-2"><p id="menu-2">Sistemas</p><a href="automatizacion-con-ia.html#caso-correo">Atención al cliente por correo</a><a href="automatizacion-con-ia.html#caso-ia">Asistente documental con IA</a><a href="software-a-medida.html#caso-finanzas">Plataforma financiera multiempresa</a><a href="integracion-de-sistemas.html#caso-facturacion">Facturación y pagos</a><a href="software-a-medida.html#caso-marketplace">Marketplace</a><a href="software-a-medida.html#caso-salud">Gestión clínica</a><a href="software-a-medida.html#caso-galeria">Galería de arte online</a></div>
+                <div role="group" aria-labelledby="menu-3"><p id="menu-3">Conócenos</p><a href="./#proceso">Cómo trabajamos</a><a href="./#tecnologias">Tecnologías</a><a href="./#preguntas">Preguntas frecuentes</a></div>
+              </div>
+            </div>
+          </div>
+          <a href="./#usos">Usos</a>
+          <a href="./#proyectos">Proyectos</a>
+          <a href="./#proceso">Proceso</a>
+        </nav>
         <a class="nav-contact" href="./#contacto">Contacto</a>
       </div>
     </header>
@@ -108,14 +125,14 @@
       <section class="relacionados">
         <div class="frame">
           <h2>Proyectos en los que ya lo hemos hecho.</h2>
-          <div><article>
-              <div class="relacionado-texto"><h3>Facturación y pagos</h3><p>Clientes, productos, facturas y pagos en un mismo sistema, con un registro de cada operación. Cuando algo cambia en un módulo, los demás se enteran sin que nadie los avise.</p>
-                <a href="./#caso-facturacion">Ver el proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a></div>
+          <div><article id="caso-facturacion">
+              <div class="relacionado-texto"><h3>Facturación y pagos</h3><p>Clientes, productos, facturas y pagos en un mismo sistema, con un registro de cada operación. Cuando algo cambia en un módulo, los demás se enteran sin que nadie los avise.</p></div>
               <ol class="caso-flujo"><li><b>Operación</b><span>Factura, pago o alta</span></li><li><b>API</b><span>Node.js + Express</span></li><li><b>Registro</b><span>PostgreSQL</span></li><li><b>Evento</b><span>Kafka</span></li><li><b>Otros procesos</b><span>Se actualizan solos</span></li></ol>
-            </article><article>
-              <div class="relacionado-texto"><h3>Marketplace</h3><p>Catálogo, cuentas de usuario, compras y panel de administración en una plataforma. La tienda y la gestión trabajan con los mismos datos.</p>
-                <a href="./#caso-marketplace">Ver el proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a></div>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>Trazabilidad de cada operación</dt><dd>Ante una duda sobre un pago, el historial muestra qué ocurrió y en qué orden.</dd></div><div><dt>Módulos conectados por eventos</dt><dd>Kafka comunica los procesos administrativos sin bloquearlos. Si uno va lento, los demás siguen trabajando.</dd></div><div><dt>Pruebas sobre la API y los datos</dt><dd>Las pruebas de integración comprueban que lo que se factura es lo que se guarda, también después de cada cambio.</dd></div></dl><ul aria-label="Tecnologías"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Firebase</li><li>Kafka</li></ul></details>
+            </article><article id="caso-marketplace">
+              <div class="relacionado-texto"><h3>Marketplace</h3><p>Catálogo, cuentas de usuario, compras y panel de administración en una plataforma. La tienda y la gestión trabajan con los mismos datos.</p></div>
               <ol class="caso-flujo"><li><b>Catálogo</b><span>React + GraphQL</span></li><li><b>Consultas frecuentes</b><span>Caché en Redis</span></li><li><b>Compra</b><span>API REST en Express</span></li><li><b>Tareas</b><span>Cola en RabbitMQ</span></li></ol>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>Un catálogo que pide solo lo que muestra</dt><dd>Con GraphQL cada pantalla recibe los datos justos, y Redis guarda las consultas que más se repiten.</dd></div><div><dt>La compra no espera a lo secundario</dt><dd>RabbitMQ deja en cola las tareas asociadas para que el comprador termine sin esperarlas.</dd></div><div><dt>El recorrido de compra, probado entero</dt><dd>Las pruebas automáticas hacen el camino de un cliente, desde el acceso hasta la compra.</dd></div></dl><ul aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>Express</li><li>GraphQL</li><li>Redis</li><li>RabbitMQ</li><li>Firebase</li></ul></details>
             </article></div>
         </div>
       </section>

@@ -1,33 +1,6 @@
 'use strict';
 
-// Menú, correo y formulario. Usa los atajos $, $$ y mast definidos en demo.js.
-const menu = $('.menu-button');
-const compact = matchMedia('(max-width: 960px)');
-document.documentElement.classList.add('js');
-menu.hidden = false;
-
-function setMenu(open) {
-  mast.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-}
-menu.addEventListener('click', () => setMenu(!mast.classList.contains('open')));
-mast.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
-});
-for (const type of ['pointerdown', 'focusin']) {
-  document.addEventListener(type, (event) => {
-    if (mast.classList.contains('open') && !mast.contains(event.target)) setMenu(false);
-  });
-}
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && mast.classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-compact.addEventListener('change', () => setMenu(false));
-
+// Correo y formulario. Usa los atajos $, $$ y mast definidos en demo.js.
 const copy = $('.copy');
 const email = $('.email a');
 const copyStatus = $('.copy-status');
@@ -67,6 +40,7 @@ const hints = {
   'una aplicación a medida': 'Los pedidos llegan por correo y los copiamos a mano en…',
   'una integración entre sistemas': 'Los datos del CRM no llegan a facturación, así que cada viernes…',
   'una automatización con IA': 'Cada mañana alguien lee los correos, los clasifica y contesta…',
+  'soporte para un sistema': 'Tenemos una aplicación hecha hace unos años y necesitamos…',
   'otro tipo de proyecto': 'Cuéntanos qué tenéis hoy y qué os gustaría que pasara…',
 };
 // Cada ejemplo rellena el cuadro entero: tipo de proyecto, texto y programas.
@@ -214,63 +188,16 @@ exampleButtons.forEach((button, i) =>
 );
 refresh();
 
-// Los casos se leen seguidos sin JavaScript. Aquí el índice pasa a ser un grupo de pestañas.
-const caseList = $('.casos-lista');
-const caseTabs = $$('a', caseList);
-const cases = caseTabs.map((tab) => $(tab.hash));
-function openCase(index, animate = true) {
-  caseTabs.forEach((tab, i) => {
-    tab.setAttribute('aria-selected', String(i === index));
-    tab.tabIndex = i === index ? 0 : -1;
-    cases[i].hidden = i !== index;
-    cases[i].classList.toggle('entra-caso', animate && i === index && !reduceMotion.matches);
-  });
-  const tab = caseTabs[index];
-  caseList.scrollTo({ left: tab.offsetLeft - (caseList.clientWidth - tab.offsetWidth) / 2 });
-  // Si ya se había bajado por el caso anterior, el nuevo se muestra desde el principio.
-  if (animate && cases[index].getBoundingClientRect().top < mast.offsetHeight) cases[index].scrollIntoView();
-}
-caseList.setAttribute('role', 'tablist');
-caseList.setAttribute('aria-label', 'Tipos de sistema');
-caseTabs.forEach((tab, i) => {
-  tab.setAttribute('role', 'tab');
-  tab.id = 'pestana-' + cases[i].id;
-  tab.setAttribute('aria-controls', cases[i].id);
-  cases[i].setAttribute('role', 'tabpanel');
-  cases[i].setAttribute('aria-labelledby', tab.id);
-  tab.addEventListener('click', (event) => {
-    event.preventDefault();
-    openCase(i);
-  });
-});
-caseList.addEventListener('keydown', (event) => {
-  const current = caseTabs.indexOf(event.target);
-  const last = caseTabs.length - 1;
-  const next = {
-    ArrowDown: current === last ? 0 : current + 1,
-    ArrowRight: current === last ? 0 : current + 1,
-    ArrowUp: current === 0 ? last : current - 1,
-    ArrowLeft: current === 0 ? last : current - 1,
-    Home: 0,
-    End: last,
-  }[event.key];
-  if (event.key === ' ') event.preventDefault();
-  if (next === undefined) return;
-  event.preventDefault();
-  openCase(next);
-  caseTabs[next].focus({ preventScroll: true });
-});
-openCase(Math.max(0, caseTabs.findIndex((tab) => tab.hash === location.hash)), false);
-
 // Las páginas de servicio enlazan con ?tipo=… y el formulario se abre con ese tipo marcado.
 const asked = {
   software: 'una aplicación a medida',
   integracion: 'una integración entre sistemas',
   ia: 'una automatización con IA',
+  soporte: 'soporte para un sistema',
 }[new URLSearchParams(location.search).get('tipo')];
 if (asked) chooseType(asked);
 
-// «Necesito algo parecido» deja marcado el tipo de proyecto en el formulario.
+// Los enlaces con data-tipo dejan marcado el tipo de proyecto en el formulario.
 $$('[data-tipo]').forEach((link) =>
   link.addEventListener('click', () => {
     if (!received.hidden) $('button', received).click();

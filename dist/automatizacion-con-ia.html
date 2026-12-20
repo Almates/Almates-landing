@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="assets/almates.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="servicio.css" />
+    <script src="menu.js" defer></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Almates" />
     <meta property="og:locale" content="es_LA" />
@@ -34,7 +35,23 @@
     <header class="mast">
       <div class="frame mast-inner">
         <a class="brand" href="./" aria-label="Almates, inicio"><img src="assets/almates.svg" width="162" height="30" alt="" /></a>
-        <nav aria-label="Servicios"><a href="software-a-medida.html">Software a medida</a><a href="integracion-de-sistemas.html">Integración de sistemas</a><a href="automatizacion-con-ia.html" aria-current="page">Automatización con IA</a></nav>
+        <button class="menu-button" type="button" aria-label="Abrir menú" aria-controls="navigation" aria-expanded="false" hidden><span></span><span></span></button>
+        <nav aria-label="Principal" id="navigation">
+          <a href="./#demo">Demo</a>
+          <div class="nav-grupo">
+            <button class="nav-boton" type="button" data-seccion="#servicios" aria-expanded="false" aria-controls="menu-servicios" aria-current="true">Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button>
+            <div class="desplegable" id="menu-servicios">
+              <div class="frame desplegable-columnas">
+                <div role="group" aria-labelledby="menu-1"><p id="menu-1">Servicios</p><a href="software-a-medida.html">Software a medida</a><a href="integracion-de-sistemas.html">Integración de sistemas</a><a href="automatizacion-con-ia.html" aria-current="page">Automatización con IA</a><a href="./#soporte">Soporte y mantenimiento</a></div>
+                <div role="group" aria-labelledby="menu-2"><p id="menu-2">Sistemas</p><a href="automatizacion-con-ia.html#caso-correo">Atención al cliente por correo</a><a href="automatizacion-con-ia.html#caso-ia">Asistente documental con IA</a><a href="software-a-medida.html#caso-finanzas">Plataforma financiera multiempresa</a><a href="integracion-de-sistemas.html#caso-facturacion">Facturación y pagos</a><a href="software-a-medida.html#caso-marketplace">Marketplace</a><a href="software-a-medida.html#caso-salud">Gestión clínica</a><a href="software-a-medida.html#caso-galeria">Galería de arte online</a></div>
+                <div role="group" aria-labelledby="menu-3"><p id="menu-3">Conócenos</p><a href="./#proceso">Cómo trabajamos</a><a href="./#tecnologias">Tecnologías</a><a href="./#preguntas">Preguntas frecuentes</a></div>
+              </div>
+            </div>
+          </div>
+          <a href="./#usos">Usos</a>
+          <a href="./#proyectos">Proyectos</a>
+          <a href="./#proceso">Proceso</a>
+        </nav>
         <a class="nav-contact" href="./#contacto">Contacto</a>
       </div>
     </header>
@@ -109,14 +126,14 @@
       <section class="relacionados">
         <div class="frame">
           <h2>Proyectos en los que ya lo hemos hecho.</h2>
-          <div><article>
-              <div class="relacionado-texto"><h3>Atención al cliente por correo</h3><p>Para restaurantes, bares y cafeterías. Las reservas, las preguntas y las quejas llegan al mismo buzón mientras el equipo atiende la sala. El sistema ordena los correos, resuelve lo habitual y deja preparado lo que necesita una persona.</p>
-                <a href="./#caso-correo">Ver el proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a></div>
+          <div><article id="caso-correo">
+              <div class="relacionado-texto"><h3>Atención al cliente por correo</h3><p>Para restaurantes, bares y cafeterías. Las reservas, las preguntas y las quejas llegan al mismo buzón mientras el equipo atiende la sala. El sistema ordena los correos, resuelve lo habitual y deja preparado lo que necesita una persona.</p></div>
               <ol class="caso-flujo"><li><b>Buzón</b><span>Gmail u Outlook</span></li><li><b>Clasificación</b><span>Modelo de IA</span></li><li><b>Reglas del local</b><span>Flujos y código propio</span></li><li><b>Acción</b><span>Reserva, respuesta o aviso</span></li></ol>
-            </article><article>
-              <div class="relacionado-texto"><h3>Asistente documental con IA</h3><p>La información de una organización estaba repartida en PDF, documentos de Office y tablas. El asistente la reúne y responde preguntas escritas con palabras normales, siempre con la fuente a la vista.</p>
-                <a href="./#caso-ia">Ver el proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a></div>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>Lo habitual se responde solo</dt><dd>Las preguntas de siempre reciben respuesta en el momento, también con el local lleno o cerrado.</dd></div><div><dt>La reserva sale del propio correo</dt><dd>El sistema toma la fecha, la hora y los comensales, y la registra sin que nadie copie los datos.</dd></div><div><dt>Lo delicado pasa por una persona</dt><dd>Una queja llega con el borrador escrito. Alguien del equipo lo revisa y decide si se envía.</dd></div></dl><ul aria-label="Tecnologías"><li>Automatización por flujos</li><li>Código propio</li><li>Modelos de IA</li><li>Gmail</li><li>Outlook</li></ul></details>
+            </article><article id="caso-ia">
+              <div class="relacionado-texto"><h3>Asistente documental con IA</h3><p>La información de una organización suele estar repartida en PDF, documentos de Office y tablas. El asistente la reúne y responde preguntas escritas con palabras normales, siempre con la fuente a la vista.</p></div>
               <ol class="caso-flujo"><li><b>Documentos</b><span>PDF, Office y tablas</span></li><li><b>Lectura</b><span>Docling + Celery</span></li><li><b>Índice</b><span>PostgreSQL + pgvector</span></li><li><b>Agente</b><span>Pydantic AI</span></li><li><b>Respuesta</b><span>Con cita de la fuente</span></li></ol>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>Cada respuesta cita su fuente</dt><dd>Quien pregunta abre el documento original y comprueba el dato antes de usarlo.</dd></div><div><dt>El modelo de IA se puede cambiar</dt><dd>LiteLLM conecta varios proveedores. No dependes de uno solo, y los documentos sensibles pueden procesarse con modelos locales.</dd></div><div><dt>Cada consulta deja rastro</dt><dd>OpenTelemetry registra el tiempo, el consumo y los errores, así que se puede auditar por qué respondió lo que respondió.</dd></div></dl><ul aria-label="Tecnologías"><li>Python</li><li>FastAPI</li><li>Pydantic AI</li><li>LiteLLM</li><li>Gemini</li><li>PostgreSQL</li><li>pgvector</li><li>Docling</li><li>Celery</li><li>Redis</li><li>OpenTelemetry</li><li>React</li></ul></details>
             </article></div>
         </div>
       </section>

@@ -1,7 +1,8 @@
 """Textos de las tres páginas de servicio. Los usa generar.py.
 
-Cada lista se puede ampliar sin tocar nada más. Los casos se nombran por su id de dist/index.html
-(«caso-correo», «caso-ia»…): la pantalla, el resumen y el recorrido se copian de ahí al generar.
+Cada lista se puede ampliar sin tocar nada más. Los casos se nombran por su id de sistemas.html
+(«caso-correo», «caso-ia»…): la pantalla, el resumen, el recorrido y los detalles se copian de ahí al generar.
+«pantalla» y «tarjeta» son lo que enseña la tarjeta de ese servicio en la portada.
 """
 
 COSTE = ('Depende de las pantallas, los sistemas que haya que conectar y las reglas de cada tarea. '
@@ -41,7 +42,8 @@ SERVICIOS = [
             ('Cambios', 'Los decide el fabricante.', 'Los decides tú.'),
             ('Coste', 'Suele ser una cuota por usuario.', 'Es una inversión inicial, más el soporte que acordemos.'),
         ],
-        casos=['caso-marketplace', 'caso-finanzas', 'caso-salud'],
+        casos=['caso-marketplace', 'caso-finanzas', 'caso-salud', 'caso-galeria'],
+        tarjeta='Marketplace, finanzas, salud y galería de arte',
         preguntas=[
             ('¿Cuánto cuesta desarrollar software a medida?', COSTE),
             ('¿Puedo empezar por una parte?', 'Sí, y es lo que recomendamos. Se empieza por una sola tarea, se pone en marcha y se amplía a partir de ahí.'),
@@ -84,6 +86,7 @@ SERVICIOS = [
             ('No permite ninguna de las dos', 'Te explicamos las opciones antes de proponer un cambio.', 'Decides con la información completa.'),
         ],
         casos=['caso-facturacion', 'caso-marketplace'],
+        tarjeta='Facturación, pagos y tiendas conectadas',
         preguntas=[
             ('¿Tengo que cambiar los programas que ya uso?', 'De entrada, no. Primero comprobamos si tienen una API o una forma de importar y exportar datos.'),
             ('¿Qué ocurre si un programa deja de responder?', 'Se diseña contando con ello. Los datos esperan en una cola y los demás procesos siguen trabajando. Después queda un registro de lo que pasó y en qué orden.'),
@@ -127,6 +130,7 @@ SERVICIOS = [
             ('Consulta interna', 'Responde y cita el documento.', 'Abre la fuente y comprueba el dato.'),
         ],
         casos=['caso-correo', 'caso-ia'],
+        tarjeta='Correos que se ordenan solos y documentos que responden',
         preguntas=[
             ('¿Qué ocurre si la IA se equivoca?', 'Diseñamos el sistema contando con ello. Los datos que deban revisarse no se guardan hasta que una persona los confirma.'),
             ('¿Qué pasa con los datos de mis clientes?', 'Depende del modelo que se use, y lo decidimos contigo. Revisamos las condiciones de cada proveedor. Si los documentos son sensibles, hay modelos que funcionan en servidores propios.'),

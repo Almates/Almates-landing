@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="assets/almates.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="servicio.css" />
+    <script src="menu.js" defer></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Almates" />
     <meta property="og:locale" content="es_LA" />
@@ -34,7 +35,23 @@
     <header class="mast">
       <div class="frame mast-inner">
         <a class="brand" href="./" aria-label="Almates, inicio"><img src="assets/almates.svg" width="162" height="30" alt="" /></a>
-        <nav aria-label="Servicios"><a href="software-a-medida.html" aria-current="page">Software a medida</a><a href="integracion-de-sistemas.html">Integración de sistemas</a><a href="automatizacion-con-ia.html">Automatización con IA</a></nav>
+        <button class="menu-button" type="button" aria-label="Abrir menú" aria-controls="navigation" aria-expanded="false" hidden><span></span><span></span></button>
+        <nav aria-label="Principal" id="navigation">
+          <a href="./#demo">Demo</a>
+          <div class="nav-grupo">
+            <button class="nav-boton" type="button" data-seccion="#servicios" aria-expanded="false" aria-controls="menu-servicios" aria-current="true">Servicios<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button>
+            <div class="desplegable" id="menu-servicios">
+              <div class="frame desplegable-columnas">
+                <div role="group" aria-labelledby="menu-1"><p id="menu-1">Servicios</p><a href="software-a-medida.html" aria-current="page">Software a medida</a><a href="integracion-de-sistemas.html">Integración de sistemas</a><a href="automatizacion-con-ia.html">Automatización con IA</a><a href="./#soporte">Soporte y mantenimiento</a></div>
+                <div role="group" aria-labelledby="menu-2"><p id="menu-2">Sistemas</p><a href="automatizacion-con-ia.html#caso-correo">Atención al cliente por correo</a><a href="automatizacion-con-ia.html#caso-ia">Asistente documental con IA</a><a href="software-a-medida.html#caso-finanzas">Plataforma financiera multiempresa</a><a href="integracion-de-sistemas.html#caso-facturacion">Facturación y pagos</a><a href="software-a-medida.html#caso-marketplace">Marketplace</a><a href="software-a-medida.html#caso-salud">Gestión clínica</a><a href="software-a-medida.html#caso-galeria">Galería de arte online</a></div>
+                <div role="group" aria-labelledby="menu-3"><p id="menu-3">Conócenos</p><a href="./#proceso">Cómo trabajamos</a><a href="./#tecnologias">Tecnologías</a><a href="./#preguntas">Preguntas frecuentes</a></div>
+              </div>
+            </div>
+          </div>
+          <a href="./#usos">Usos</a>
+          <a href="./#proyectos">Proyectos</a>
+          <a href="./#proceso">Proceso</a>
+        </nav>
         <a class="nav-contact" href="./#contacto">Contacto</a>
       </div>
     </header>
@@ -111,18 +128,22 @@
       <section class="relacionados">
         <div class="frame">
           <h2>Proyectos en los que ya lo hemos hecho.</h2>
-          <div><article>
-              <div class="relacionado-texto"><h3>Marketplace</h3><p>Catálogo, cuentas de usuario, compras y panel de administración en una plataforma. La tienda y la gestión trabajan con los mismos datos.</p>
-                <a href="./#caso-marketplace">Ver el proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a></div>
+          <div><article id="caso-marketplace">
+              <div class="relacionado-texto"><h3>Marketplace</h3><p>Catálogo, cuentas de usuario, compras y panel de administración en una plataforma. La tienda y la gestión trabajan con los mismos datos.</p></div>
               <ol class="caso-flujo"><li><b>Catálogo</b><span>React + GraphQL</span></li><li><b>Consultas frecuentes</b><span>Caché en Redis</span></li><li><b>Compra</b><span>API REST en Express</span></li><li><b>Tareas</b><span>Cola en RabbitMQ</span></li></ol>
-            </article><article>
-              <div class="relacionado-texto"><h3>Plataforma financiera multiempresa</h3><p>Varias organizaciones gestionan sus finanzas en la misma plataforma. Cada una entra en su propio espacio y trabaja solo con su información.</p>
-                <a href="./#caso-finanzas">Ver el proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a></div>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>Un catálogo que pide solo lo que muestra</dt><dd>Con GraphQL cada pantalla recibe los datos justos, y Redis guarda las consultas que más se repiten.</dd></div><div><dt>La compra no espera a lo secundario</dt><dd>RabbitMQ deja en cola las tareas asociadas para que el comprador termine sin esperarlas.</dd></div><div><dt>El recorrido de compra, probado entero</dt><dd>Las pruebas automáticas hacen el camino de un cliente, desde el acceso hasta la compra.</dd></div></dl><ul aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>Express</li><li>GraphQL</li><li>Redis</li><li>RabbitMQ</li><li>Firebase</li></ul></details>
+            </article><article id="caso-finanzas">
+              <div class="relacionado-texto"><h3>Plataforma financiera multiempresa</h3><p>Varias organizaciones gestionan sus finanzas en la misma plataforma. Cada una entra en su propio espacio y trabaja solo con su información.</p></div>
               <ol class="caso-flujo"><li><b>Organizaciones</b><span>Un acceso para cada una</span></li><li><b>Una aplicación</b><span>Python + Django</span></li><li><b>Reglas de negocio</b><span>Comunes para todas</span></li><li><b>Datos</b><span>Separados por organización</span></li></ol>
-            </article><article>
-              <div class="relacionado-texto"><h3>Gestión clínica</h3><p>Registro de información clínica para personas sin perfil técnico. Los formularios avisan de los errores en el momento y cada usuario llega hasta donde su permiso le deja.</p>
-                <a href="./#caso-salud">Ver el proyecto <svg class="i" aria-hidden="true"><use href="#i-derecha" /></svg></a></div>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>Una sola plataforma que mantener</dt><dd>Cada mejora se desarrolla y se publica una vez, y llega a todas las organizaciones.</dd></div><div><dt>Datos separados desde el diseño</dt><dd>La separación forma parte de la arquitectura multi-tenant. No se añadió después.</dd></div><div><dt>Preparada para crecer</dt><dd>Sumar una organización no obliga a instalar y cuidar otra copia del sistema.</dd></div></dl><ul aria-label="Tecnologías"><li>Python</li><li>Django</li><li>Multi-tenant</li></ul></details>
+            </article><article id="caso-salud">
+              <div class="relacionado-texto"><h3>Gestión clínica</h3><p>Registro de información clínica para personas sin perfil técnico. Los formularios avisan de los errores en el momento y cada usuario llega hasta donde su permiso le deja.</p></div>
               <ol class="caso-flujo"><li><b>Formulario</b><span>React</span></li><li><b>Validación</b><span>Antes de guardar</span></li><li><b>Permisos</b><span>API en Node.js</span></li><li><b>Historial</b><span>SQL + Firebase</span></li></ol>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>El error se corrige al escribirlo</dt><dd>Las validaciones detienen un dato incoherente antes de que llegue al historial.</dd></div><div><dt>Permisos comprobados con pruebas</dt><dd>Las pruebas de integración verifican quién puede ver y modificar cada información.</dd></div><div><dt>Pensado para quien lo usa a diario</dt><dd>Flujos cortos y mensajes claros para personal que no tiene por qué saber de informática.</dd></div></dl><ul aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>Firebase</li><li>SQL</li></ul></details>
+            </article><article id="caso-galeria">
+              <div class="relacionado-texto"><h3>Galería de arte online</h3><p>Toda la parte visible de una plataforma concebida como galería de arte. Construimos la capa con la que el visitante recorre la colección.</p></div>
+              <ol class="caso-flujo"><li><b>Plataforma</b><span>Datos de la colección</span></li><li><b>Componentes</b><span>Angular + TypeScript</span></li><li><b>Galería</b><span>En el navegador</span></li></ol>
+              <details><summary>Cómo lo resolvimos</summary><dl class="caso-claves"><div><dt>Interfaz separada de los datos</dt><dd>El diseño puede evolucionar sin tocar la gestión de la colección.</dd></div><div><dt>Construida por componentes</dt><dd>Cada pieza se reutiliza, así que una sección nueva mantiene el mismo aspecto.</dd></div><div><dt>Código tipado</dt><dd>TypeScript detecta muchos errores antes de publicar un cambio.</dd></div></dl><ul aria-label="Tecnologías"><li>Angular</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li></ul></details>
             </article></div>
         </div>
       </section>

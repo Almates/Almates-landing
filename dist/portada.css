@@ -23,39 +23,32 @@
   width: 100%;
   height: 100%;
 }
-/* Cabecera clara mientras está sobre la portada. */
+/* Cabecera clara mientras está sobre la portada. Los dos logos se cruzan al mismo ritmo que los colores. */
+.mast .brand {
+  display: grid;
+}
+.mast .brand img {
+  grid-area: 1 / 1;
+}
 .en-claro {
-  display: none;
+  opacity: var(--m-claro);
 }
-.js .mast:not(.scrolled, .open) {
-  color: var(--ink);
-}
-.js .mast:not(.scrolled, .open) .en-claro {
-  display: block;
-}
-.js .mast:not(.scrolled, .open) .en-oscuro {
-  display: none;
-}
-.js .mast:not(.scrolled, .open) nav a {
-  color: var(--ink);
-  background-image: linear-gradient(var(--blue), var(--blue));
-}
-.js .mast:not(.scrolled, .open) .nav-contact {
-  background: var(--ink);
-  color: white;
-}
-.js .mast:not(.scrolled, .open) .nav-contact:hover {
-  background: var(--blue);
-}
-.js .mast:not(.scrolled, .open) .menu-button span {
-  background: var(--ink);
-}
-.js .mast:not(.scrolled, .open) :focus-visible {
-  outline-color: var(--blue);
+.en-oscuro {
+  opacity: calc(1 - var(--m-claro));
 }
 /* Sin JavaScript la cabecera no cambia al bajar, así que va siempre en oscuro. */
-html:not(.js) .mast {
-  background: var(--ink);
+.js .mast:not(.scrolled, .open) {
+  --m-fondo: #fff0;
+  --m-panel: white;
+  --m-tinta: var(--ink);
+  --m-suave: var(--ink);
+  --m-acento: var(--blue);
+  --m-boton: var(--ink);
+  --m-boton-tinta: white;
+  --m-claro: 1;
+}
+.js .mast.desplegado:not(.scrolled, .open) {
+  --m-fondo: white;
 }
 .hero-copy {
   padding-top: calc(var(--bar) + clamp(2.2rem, 6vh, 4.5rem));
