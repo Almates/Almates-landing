@@ -14,9 +14,9 @@ const TIPOS = {
 };
 
 async function leer(ruta) {
-  let archivo = join(raiz, normalize(decodeURIComponent(ruta)));
-  if (archivo !== raiz && !archivo.startsWith(raiz + sep)) return null;
   try {
+    let archivo = join(raiz, normalize(decodeURIComponent(ruta)));
+    if (archivo !== raiz && !archivo.startsWith(raiz + sep)) return null;
     if ((await stat(archivo)).isDirectory()) archivo = join(archivo, 'index.html');
     return { archivo, datos: await readFile(archivo) };
   } catch {

@@ -2,15 +2,13 @@
 // Uso: node scripts/textos.mjs "<selector>" [ruta en español, por defecto /es/]
 // Necesita npm run servir:antes en marcha. Imprime JSON: [{ "es": "…", "en": "…" }, …]
 import { chromium } from 'playwright';
+import { fallar, PARES, rutaPublicada } from './argumentos.mjs';
 
-const [selector, rutaEs = '/es/'] = process.argv.slice(2);
+const [selector, rutaArgumento = '/es/'] = process.argv.slice(2);
 if (!selector) { console.error('Uso: node scripts/textos.mjs "<selector>" [ruta en español]'); process.exit(2); }
+const rutaEs = rutaPublicada(rutaArgumento);
+if (!PARES[rutaEs]) fallar(`${rutaEs} no tiene pareja inglesa conocida: usa una ruta en español (${Object.keys(PARES).join(' ')}).`);
 
-const PARES = {
-  '/es/': '/', '/es/software-a-medida.html': '/custom-software.html',
-  '/es/integracion-de-sistemas.html': '/system-integration.html', '/es/automatizacion-con-ia.html': '/ai-automation.html',
-  '/es/privacidad.html': '/privacy.html', '/es/terminos.html': '/terms.html', '/es/cookies.html': '/cookies.html',
-};
 const BASE = 'http://127.0.0.1:4175';
 
 function extraer(sel) {
@@ -40,7 +38,7 @@ const leer = async (ruta) => {
   return pagina.evaluate(extraer, selector);
 };
 const es = await leer(rutaEs);
-const en = await leer(PARES[rutaEs] ?? rutaEs);
+const en = await leer(PARES[rutaEs]);
 await navegador.close();
 
 if (!es || !en) { console.error(`No existe ${selector} en ${rutaEs}`); process.exit(1); }

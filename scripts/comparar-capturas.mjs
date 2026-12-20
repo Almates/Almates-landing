@@ -6,22 +6,32 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
+import { fallar, RUTAS, rutaPublicada } from './argumentos.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const SALIDA = `${RAIZ}comparacion`;
 const ANTES = 'http://127.0.0.1:4175';
 const DESPUES = 'http://127.0.0.1:4177';
-const PAGINAS = ['/', '/custom-software.html', '/system-integration.html', '/ai-automation.html', '/privacy.html',
-  '/terms.html', '/cookies.html', '/404.html', '/es/', '/es/software-a-medida.html', '/es/integracion-de-sistemas.html',
-  '/es/automatizacion-con-ia.html', '/es/privacidad.html', '/es/terminos.html', '/es/cookies.html'];
 const ANCHOS = [375, 768, 1280, 1440];
 const TOLERANCIA = 0.005;
 // La aurora es WebGL y cambia en cada fotograma: no se compara.
 const OCULTAR = '.aurora canvas, [data-aurora] canvas { visibility: hidden !important; }';
 
-const opcion = (nombre) => { const i = process.argv.indexOf(`--${nombre}`); return i > 0 ? process.argv[i + 1] : undefined; };
-const paginas = opcion('pagina') ? [opcion('pagina')] : PAGINAS;
-const anchos = opcion('ancho') ? [Number(opcion('ancho'))] : ANCHOS;
+const CON_VALOR = ['pagina', 'ancho', 'seccion'];
+function opcion(nombre) {
+  const i = process.argv.indexOf(`--${nombre}`);
+  if (i < 0) return undefined;
+  const valor = process.argv[i + 1];
+  if (valor === undefined || valor.startsWith('--')) fallar(`--${nombre} necesita un valor.`);
+  return valor;
+}
+for (const a of process.argv.slice(2)) {
+  if (a.startsWith('--') && !CON_VALOR.includes(a.slice(2))) fallar(`Opción desconocida: ${a}`);
+}
+const paginas = opcion('pagina') !== undefined ? [rutaPublicada(opcion('pagina'))] : RUTAS;
+const anchoArg = opcion('ancho');
+if (anchoArg !== undefined && !/^[1-9]\d*$/.test(anchoArg)) fallar('--ancho debe ser un entero positivo.');
+const anchos = anchoArg !== undefined ? [Number(anchoArg)] : ANCHOS;
 const seccion = opcion('seccion');
 
 const navegador = await chromium.launch();
@@ -30,7 +40,22 @@ const contexto = await navegador.newContext({ reducedMotion: 'reduce', deviceSca
 async function capturar(base, ruta, ancho) {
   const pagina = await contexto.newPage();
   await pagina.setViewportSize({ width: ancho, height: 900 });
-  await pagina.goto(base + ruta, { waitUntil: 'networkidle' });
+  let respuesta;
+  try {
+    respuesta = await pagina.goto(base + ruta, { waitUntil: 'networkidle' });
+  } catch (error) {
+    await pagina.close();
+    if (/ERR_CONNECTION_REFUSED|ECONNREFUSED/.test(String(error))) {
+      console.error('No responde un servidor. Arranca npm run servir:antes y servir:despues');
+      await navegador.close();
+      process.exit(2);
+    }
+    throw error;
+  }
+  if (!respuesta.ok() && ruta !== '/404.html') {
+    await pagina.close();
+    return null;
+  }
   await pagina.evaluate(() => document.fonts.ready);
   await pagina.addStyleTag({ content: OCULTAR });
   const imagen = seccion
@@ -52,6 +77,11 @@ for (const ruta of paginas) {
   for (const ancho of anchos) {
     const a = await capturar(ANTES, ruta, ancho);
     const b = await capturar(DESPUES, ruta, ancho);
+    if (!a || !b) {
+      const donde = !a && !b ? 'ninguna de las dos webs' : !a ? ANTES : DESPUES;
+      filas.push({ nombre: `${ruta}-${ancho}`, proporcion: 0, tamano: ` la página no existe en ${donde}`, falla: true });
+      continue;
+    }
     const w = Math.min(a.width, b.width);
     const h = Math.min(a.height, b.height);
     const diferencia = new PNG({ width: w, height: h });
