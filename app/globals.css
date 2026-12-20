@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@source not "../dist";
+@source not "../paginas";
+@source not "../docs";
+@source not "../design";
