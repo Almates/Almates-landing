@@ -1,5 +1,9 @@
 // Comprueba que el export de Next deja en out/ los mismos archivos que publica la web estática.
 import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 
 const PAGINAS = {
   en: ['index.html', 'custom-software.html', 'system-integration.html', 'ai-automation.html',
@@ -12,13 +16,13 @@ const OTROS = ['sitemap.xml', 'robots.txt'];
 const fallos = [];
 for (const [idioma, archivos] of Object.entries(PAGINAS)) {
   for (const archivo of archivos) {
-    const ruta = `out/${archivo}`;
-    if (!existsSync(ruta)) { fallos.push(`Falta ${ruta}`); continue; }
-    if (!readFileSync(ruta, 'utf8').includes(`<html lang="${idioma}"`)) fallos.push(`${ruta} no tiene <html lang="${idioma}">`);
+    const ruta = join(RAIZ, 'out', archivo);
+    if (!existsSync(ruta)) { fallos.push(`Falta out/${archivo}`); continue; }
+    if (!readFileSync(ruta, 'utf8').includes(`<html lang="${idioma}"`)) fallos.push(`out/${archivo} no tiene <html lang="${idioma}">`);
   }
 }
-for (const archivo of OTROS) if (!existsSync(`out/${archivo}`)) fallos.push(`Falta out/${archivo}`);
-if (existsSync('out/es.html')) fallos.push('Sobra out/es.html: tendría que ser out/es/index.html');
+for (const archivo of OTROS) if (!existsSync(join(RAIZ, 'out', archivo))) fallos.push(`Falta out/${archivo}`);
+if (existsSync(join(RAIZ, 'out', 'es.html'))) fallos.push('Sobra out/es.html: tendría que ser out/es/index.html');
 
 if (fallos.length) {
   console.error(fallos.join('\n'));
