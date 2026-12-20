@@ -3,3 +3,123 @@
 @source not "../paginas";
 @source not "../docs";
 @source not "../design";
+
+@theme {
+  --color-marino: #0b1d39;
+  --color-cobalto: #174edd;
+  --color-cielo: #8ebeff;
+  --color-pizarra: #465b73;
+  --color-nube: #f1f5fa;
+  --color-linea: #d3dde9;
+  --color-suave: #d3def0;
+  --color-verde: #0a6b52;
+  --color-ambar: #c86f06;
+  --color-ambar-claro: #fff1d9;
+
+  --font-sans: var(--fuente-manrope), Arial, sans-serif;
+  --font-mono: var(--fuente-mono), Consolas, monospace;
+
+  --radius-marca: 0.5rem;
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    --line-dark: rgba(174, 200, 255, 0.2);
+    --bar: 4.5rem;
+    --gutter: clamp(1.35rem, 5.5vw, 6rem);
+    --band: clamp(4.5rem, 8.5vw, 8.5rem);
+    --at-h1: 700 4rem/4.375rem var(--font-sans);
+    --at-h2: 700 2.5rem/3rem var(--font-sans);
+    --at-h3: 600 1.5rem/2rem var(--font-sans);
+    --at-body: 400 1.125rem/1.75rem var(--font-sans);
+    --at-button: 700 1rem/1.5rem var(--font-sans);
+    --at-label: 500 0.8125rem/1.125rem var(--font-mono);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--bar);
+  }
+  @media (max-width: 47.99rem) {
+    :root {
+      --at-h1: 700 2.5rem/2.875rem var(--font-sans);
+      --at-h2: 700 2rem/2.375rem var(--font-sans);
+      --at-h3: 600 1.375rem/1.875rem var(--font-sans);
+      --at-body: 400 1rem/1.625rem var(--font-sans);
+      --at-label: 500 0.75rem/1rem var(--font-mono);
+    }
+  }
+
+  /* Portado de dist/styles.css (lo que preflight de Tailwind no hace igual). */
+  body {
+    font: var(--at-body);
+    color: var(--color-marino);
+    background: white;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-cielo);
+    color: var(--color-marino);
+  }
+  svg {
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cobalto);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  footer :focus-visible {
+    outline-color: var(--color-cielo);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(2.1rem, 4.2vw, 3.9rem);
+    line-height: 1.08;
+  }
+}
+
+/* Ancho de contenido de la web (antes .frame en dist/styles.css). */
+@utility frame {
+  width: min(100% - 2 * var(--gutter), 80rem);
+  margin-inline: auto;
+}
+
+@utility texto-h1 { font: var(--at-h1); letter-spacing: -0.04em; }
+@utility texto-h2 { font: var(--at-h2); letter-spacing: -0.04em; }
+@utility texto-h3 { font: var(--at-h3); }
+@utility texto-cuerpo { font: var(--at-body); }
+@utility texto-etiqueta { font: var(--at-label); text-transform: uppercase; }
+
+@layer components {
+  /* Icono del sprite (componente ui/icono.tsx). Regla .i de dist/styles.css. */
+  .i {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* Contenedor del sprite de símbolos (components/sprite.tsx). */
+  .sprite {
+    position: absolute;
+  }
+}
