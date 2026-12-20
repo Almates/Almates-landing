@@ -1,0 +1,40 @@
+import type { Metadata } from 'next';
+import { alternativas, type Idioma, type Pagina, url, WEB } from './rutas';
+
+interface Opciones {
+  pagina: Pagina;
+  idioma: Idioma;
+  titulo: string;
+  descripcion: string;
+  ogTitulo: string;
+  ogDescripcion: string;
+  ogAlt?: string;
+  indexable?: boolean;
+}
+
+export function metadatos({ pagina, idioma, titulo, descripcion, ogTitulo, ogDescripcion, ogAlt, indexable = true }: Opciones): Metadata {
+  const imagen = idioma === 'es' ? '/assets/tarjeta-social-es.png' : '/assets/tarjeta-social.png';
+  return {
+    metadataBase: new URL(WEB),
+    title: { absolute: titulo },
+    description: descripcion,
+    ...(indexable
+      ? { alternates: { canonical: url(pagina, idioma), languages: alternativas(pagina) } }
+      : { robots: { index: false } }),
+    openGraph: {
+      type: 'website',
+      siteName: 'Almates',
+      locale: idioma === 'en' ? 'en_US' : 'es_LA',
+      alternateLocale: idioma === 'en' ? 'es_LA' : 'en_US',
+      title: ogTitulo,
+      description: ogDescripcion,
+      url: url(pagina, idioma),
+      images: [{ url: imagen, width: 1200, height: 630, ...(ogAlt && { alt: ogAlt }) }],
+    },
+    twitter: { card: 'summary_large_image' },
+    icons: {
+      icon: [{ url: '/assets/favicon.svg', type: 'image/svg+xml' }, { url: '/assets/favicon.ico', sizes: 'any' }],
+      apple: '/assets/icono-180.png',
+    },
+  };
+}
