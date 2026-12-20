@@ -7,14 +7,6 @@
   const ease = (t) => t * t * (3 - 2 * t);
   const wide = matchMedia('(min-width: 961px) and (min-height: 620px)');
 
-  const hero = $('.hero');
-  const copy = $('.hero-copy');
-  // El nivel del fondo acompaña a la pantalla. El del frente sube casi a la velocidad de la página.
-  const levels = $$('.nivel').map((node, i) => ({
-    node,
-    scroll: [0.3, 0.17, 0.04][i],
-    reach: [5, 11, 20][i],
-  }));
   const problem = $('.problema');
   const track = $('.problema-pista');
   const pinned = $('.problema-fijo');
@@ -31,7 +23,6 @@
   }));
   const links = $$('#navigation a, .nav-contact').map((link) => ({ link, target: $(link.hash) }));
 
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   let pending = false;
 
   function paint() {
@@ -40,7 +31,6 @@
     const y = Math.max(0, scrollY);
 
     // Lecturas
-    const heroHeight = hero.offsetHeight;
     const trackBox = track.getBoundingClientRect();
     const tableTop = table.getBoundingClientRect().top;
     const pinnedHeight = pinned.offsetHeight;
@@ -67,18 +57,6 @@
     if (art.dataset.fase !== String(phase)) art.dataset.fase = phase;
 
     if (reduceMotion.matches) return;
-
-    if (y < heroHeight) {
-      pointer.x += (pointer.tx - pointer.x) * 0.08;
-      pointer.y += (pointer.ty - pointer.y) * 0.08;
-      for (const { node, scroll, reach } of levels) {
-        const x = -pointer.x * reach;
-        const down = y * scroll - pointer.y * reach * 0.6;
-        node.style.transform = `translate3d(${x.toFixed(2)}px, ${down.toFixed(2)}px, 0)`;
-      }
-      if (wide.matches) copy.style.transform = `translate3d(0, ${(y * 0.16).toFixed(2)}px, 0)`;
-      if (Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.004) schedule();
-    }
 
     // Las cuatro piezas llegan a su sitio una tras otra.
     if (trackBox.top < h && trackBox.bottom > 0) {
@@ -114,7 +92,7 @@
   }
 
   function reset() {
-    for (const node of [copy, problem, demoPanel, ...levels.map((l) => l.node), ...floating.map((f) => f.node)]) {
+    for (const node of [problem, demoPanel, ...floating.map((f) => f.node)]) {
       node.removeAttribute('style');
     }
     problem.classList.toggle('resuelto', reduceMotion.matches);
@@ -127,11 +105,36 @@
   new ResizeObserver(schedule).observe(document.body);
   reduceMotion.addEventListener('change', reset);
   wide.addEventListener('change', reset);
-  hero.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch' || reduceMotion.matches) return;
-    pointer.tx = event.clientX / innerWidth - 0.5;
-    pointer.ty = event.clientY / innerHeight - 0.5;
-    schedule();
-  });
   reset();
+})();
+
+// El panel de tecnologías se monta del centro hacia fuera la primera vez que se ve.
+(() => {
+  const honeycomb = $('.panal ul');
+  const cells = $$('li', honeycomb);
+  if (!window.Motion || reduceMotion.matches) return;
+  cells.forEach((cell) => (cell.style.opacity = 0));
+  const show = () => cells.forEach((cell) => cell.removeAttribute('style'));
+  reduceMotion.addEventListener('change', show);
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (reduceMotion.matches) return;
+      const box = honeycomb.getBoundingClientRect();
+      const places = cells.map((cell) => {
+        const { left, top, width, height } = cell.getBoundingClientRect();
+        return { x: left + width / 2 - box.left - box.width / 2, y: top + height / 2 - box.top - box.height / 2 };
+      });
+      cells.forEach((cell, i) => {
+        const { x, y } = places[i];
+        Motion.animate(
+          cell,
+          { opacity: [0, 1], x: [x * 0.22, 0], y: [y * 0.22, 0], scale: [0.6, 1] },
+          { type: 'spring', stiffness: 130, damping: 17, delay: (Math.hypot(x, y) / box.width) * 0.9 },
+        );
+      });
+    },
+    { threshold: 0.3 },
+  ).observe(honeycomb);
 })();

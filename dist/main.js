@@ -49,68 +49,167 @@ copy.addEventListener('click', async () => {
   }, 3500);
 });
 
-// El borrador se redacta con las respuestas. La página no envía nada.
+// Dirección que recibe el formulario por POST, en JSON:
+// { tipo, tarea, programas: [], nombre, correo, empresa, telefono }
+// Cualquier respuesta 2xx cuenta como recibida. Mientras esté vacía no se envía nada y el cuadro lo dice.
+const ENVIO = '';
+
 const brief = $('.brief');
 const summary = $('#summary');
-const note = $('.carta-nota');
+const note = $('.brief-nota');
 const noteText = note.textContent;
+const send = $('.cta', brief);
+const received = $('.recibido');
+const types = $$('[name="tipo"]', brief);
+const tools = $$('[name="programa"]', brief);
+const hints = {
+  'una aplicación a medida': 'Los pedidos llegan por correo y los copiamos a mano en…',
+  'una integración entre sistemas': 'Los datos del CRM no llegan a facturación, así que cada viernes…',
+  'una automatización con IA': 'Cada mañana alguien lee los correos, los clasifica y contesta…',
+  'otro tipo de proyecto': 'Cuéntanos qué tenéis hoy y qué os gustaría que pasara…',
+};
+// Cada ejemplo rellena el cuadro entero: tipo de proyecto, texto y programas.
+const examples = [
+  {
+    type: 'una automatización con IA',
+    task: 'Los pedidos llegan por correo en PDF y los copiamos a mano en el ERP. Cada uno nos lleva unos minutos y a veces se cuela un error.',
+    tools: ['correo', 'un ERP'],
+  },
+  {
+    type: 'una automatización con IA',
+    task: 'Las reservas entran por WhatsApp y por correo. Las apuntamos en una hoja y contestamos una a una.',
+    tools: ['correo', 'Excel', 'WhatsApp'],
+  },
+  {
+    type: 'una integración entre sistemas',
+    task: 'La tienda online y el almacén no comparten existencias. Las cuadramos cada día en una hoja.',
+    tools: ['Excel', 'una tienda online'],
+  },
+];
+const exampleBox = $('.ejemplos');
+const exampleButtons = $$('button', exampleBox);
 brief.hidden = false;
+exampleBox.hidden = false;
 
-function draft() {
-  const type = $('[name="tipo"]:checked').value;
-  const tools = $$('[name="programa"]:checked').map((input) => input.value);
+function showNote(text, missing = false) {
+  note.textContent = text;
+  note.classList.toggle('falta', missing);
+}
+function refresh() {
+  summary.placeholder = hints[types.find((input) => input.checked).value];
+  // El cuadro crece con el texto también donde no existe field-sizing.
+  if (!CSS.supports('field-sizing', 'content')) {
+    summary.style.height = 'auto';
+    summary.style.height = summary.scrollHeight + 'px';
+  }
+  const current = examples.findIndex(({ task }) => task === summary.value);
+  exampleButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+  // Los ejemplos se apartan en cuanto alguien escribe lo suyo, para no borrárselo.
+  exampleBox.hidden = current < 0 && summary.value.trim() !== '';
+}
+function chooseType(value) {
+  types.find((input) => input.value === value).checked = true;
+  refresh();
+}
+// Devuelve lo primero que falta, en el orden en que se lee el cuadro.
+function problem() {
+  const { nombre, correo } = brief.elements;
+  if (!summary.value.trim()) return [summary, 'Cuéntanos la tarea, aunque sea en una frase.'];
+  if (!nombre.value.trim()) return [nombre, 'Dinos cómo te llamas.'];
+  if (!correo.value.trim()) return [correo, 'Necesitamos un correo para responderte.'];
+  if (!correo.checkValidity()) return [correo, 'Revisa el correo: parece que falta algo.'];
+  return null;
+}
+function answers() {
+  const text = (name) => brief.elements[name].value.trim();
   return {
-    type,
-    subject: 'Proyecto con Almates: ' + type,
-    task: summary.value.trim(),
-    tools: tools.length
-      ? 'Hoy trabajamos con ' + new Intl.ListFormat('es', { type: 'conjunction' }).format(tools) + '.'
-      : '',
+    tipo: types.find((input) => input.checked).value,
+    tarea: summary.value.trim(),
+    programas: tools.filter((input) => input.checked).map((input) => input.value),
+    nombre: text('nombre'),
+    correo: text('correo'),
+    empresa: text('empresa'),
+    telefono: text('telefono'),
   };
 }
-function showDraft() {
-  const { type, subject, task, tools } = draft();
-  $('#carta-asunto').textContent = subject;
-  $('#carta-tipo').textContent = type;
-  $('#carta-tarea').textContent = task || 'Aquí aparecerá la tarea que describas.';
-  $('#carta-tarea').classList.toggle('vacio', !task);
-  $('#carta-programas').textContent = tools;
-  $('#carta-programas').hidden = !tools;
+function setSending(sending) {
+  send.disabled = sending;
+  $('span', send).textContent = sending ? 'Enviando…' : 'Enviar a Almates';
 }
-function bodyText() {
-  const { type, task, tools } = draft();
-  return ['Hola, Almates:', 'Queremos construir ' + type + '.', task, tools].filter(Boolean);
+function showReceived({ nombre, correo, tarea }) {
+  $('h3', received).textContent = 'Recibido, ' + nombre + '.';
+  $('p', received).textContent = 'Lo leemos y te respondemos a ' + correo + '.';
+  $('blockquote', received).textContent = tarea;
+  brief.hidden = true;
+  exampleBox.hidden = true;
+  received.hidden = false;
+  received.focus({ preventScroll: true });
+  if (received.getBoundingClientRect().top < mast.offsetHeight) $('#contacto').scrollIntoView();
 }
-function validTask() {
-  if (summary.value.trim()) return true;
-  summary.value = '';
-  summary.reportValidity();
-  return false;
-}
-brief.addEventListener('input', showDraft);
-brief.addEventListener('submit', (event) => {
+brief.addEventListener('input', (event) => {
+  event.target.removeAttribute('aria-invalid');
+  showNote(noteText);
+  refresh();
+});
+// Todo el cuadro se comporta como una hoja: un clic en un hueco lleva al texto.
+brief.addEventListener('click', (event) => {
+  if (event.target === brief) summary.focus();
+});
+brief.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!validTask()) return;
-  const subject = encodeURIComponent(draft().subject);
-  const message = encodeURIComponent(bodyText().join('\r\n\r\n'));
-  location.href = 'mailto:' + email.textContent + '?subject=' + subject + '&body=' + message;
-});
-let clearNote;
-$('.copiar-carta').addEventListener('click', async () => {
-  if (!validTask()) return;
-  clearTimeout(clearNote);
-  try {
-    await navigator.clipboard.writeText(bodyText().join('\n\n'));
-    note.textContent = 'Texto copiado. Pégalo en un correo para ' + email.textContent + '.';
-  } catch {
-    getSelection().selectAllChildren($('.carta-texto'));
-    note.textContent = 'Texto seleccionado. Usa la opción Copiar.';
+  if (send.disabled) return;
+  $$('[aria-invalid]', brief).forEach((field) => field.removeAttribute('aria-invalid'));
+  const missing = problem();
+  if (missing) {
+    missing[0].setAttribute('aria-invalid', 'true');
+    missing[0].focus();
+    showNote(missing[1], true);
+    return;
   }
-  clearNote = setTimeout(() => {
-    note.textContent = noteText;
-  }, 6000);
+  if (!ENVIO) {
+    showNote('El envío por la web aún no está activo. Escríbenos a ' + email.textContent + '.', true);
+    return;
+  }
+  const data = answers();
+  setSending(true);
+  showNote('Enviando tu mensaje…');
+  try {
+    const response = await fetch(ENVIO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error('Respuesta ' + response.status);
+    showReceived(data);
+    showNote(noteText);
+  } catch {
+    // Lo escrito se conserva para volver a intentarlo.
+    showNote('No hemos podido enviarlo. Prueba otra vez o escríbenos a ' + email.textContent + '.', true);
+  } finally {
+    setSending(false);
+  }
 });
-showDraft();
+$('button', received).addEventListener('click', () => {
+  // Se vacía la tarea y se conservan los datos de contacto.
+  summary.value = '';
+  tools.forEach((input) => (input.checked = false));
+  received.hidden = true;
+  brief.hidden = false;
+  refresh();
+  summary.focus();
+});
+exampleButtons.forEach((button, i) =>
+  button.addEventListener('click', () => {
+    const example = examples[i];
+    summary.value = example.task;
+    tools.forEach((input) => (input.checked = example.tools.includes(input.value)));
+    summary.removeAttribute('aria-invalid');
+    chooseType(example.type);
+    showNote('Cámbialo con tus palabras antes de enviarlo.');
+  }),
+);
+refresh();
 
 // Los casos se leen seguidos sin JavaScript. Aquí el índice pasa a ser un grupo de pestañas.
 const caseList = $('.casos-lista');
@@ -163,7 +262,9 @@ openCase(Math.max(0, caseTabs.findIndex((tab) => tab.hash === location.hash)), f
 // «Necesito algo parecido» deja marcado el tipo de proyecto en el formulario.
 $$('[data-tipo]').forEach((link) =>
   link.addEventListener('click', () => {
-    $$('[name="tipo"]').find((input) => input.value === link.dataset.tipo).checked = true;
-    showDraft();
+    if (!received.hidden) $('button', received).click();
+    chooseType(link.dataset.tipo);
   }),
 );
+
+encenderAurora($('.contact'), { desde: '.contact-cabeza', hasta: '.contact-cabeza', segundos: 46 });

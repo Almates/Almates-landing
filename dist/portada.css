@@ -1,0 +1,259 @@
+/* Portada: aurora de hilos finos sobre blanco, titular centrado y ventana con volumen. */
+.hero {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+  isolation: isolate;
+  padding-bottom: 6.5rem;
+  background: white;
+  color: var(--ink);
+}
+/* Sin WebGL quedan estos velos de color. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(34% 30% at 4% 52%, #8ebeff52, transparent),
+    radial-gradient(32% 30% at 98% 34%, #a99bf83d, transparent), white;
+}
+.aurora canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Cabecera clara mientras está sobre la portada. */
+.en-claro {
+  display: none;
+}
+.js .mast:not(.scrolled, .open) {
+  color: var(--ink);
+}
+.js .mast:not(.scrolled, .open) .en-claro {
+  display: block;
+}
+.js .mast:not(.scrolled, .open) .en-oscuro {
+  display: none;
+}
+.js .mast:not(.scrolled, .open) nav a {
+  color: var(--ink);
+  background-image: linear-gradient(var(--blue), var(--blue));
+}
+.js .mast:not(.scrolled, .open) .nav-contact {
+  background: var(--ink);
+  color: white;
+}
+.js .mast:not(.scrolled, .open) .nav-contact:hover {
+  background: var(--blue);
+}
+.js .mast:not(.scrolled, .open) .menu-button span {
+  background: var(--ink);
+}
+.js .mast:not(.scrolled, .open) :focus-visible {
+  outline-color: var(--blue);
+}
+/* Sin JavaScript la cabecera no cambia al bajar, así que va siempre en oscuro. */
+html:not(.js) .mast {
+  background: var(--ink);
+}
+.hero-copy {
+  padding-top: calc(var(--bar) + clamp(2.2rem, 6vh, 4.5rem));
+  text-align: center;
+}
+h1 {
+  font-size: clamp(2.5rem, min(6vw, 10.4vh), 6rem);
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+h1 span {
+  white-space: nowrap;
+}
+.lead {
+  max-width: 33em;
+  margin: 1.5rem auto 0;
+  color: var(--slate);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.8rem;
+}
+.cta,
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.35rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: 0.375rem;
+  font: var(--at-button);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.cta {
+  background: var(--blue);
+  color: white;
+}
+.cta:hover {
+  background: var(--ink);
+}
+.cta .i {
+  transition: transform 0.3s var(--out);
+}
+.cta:hover .i {
+  transform: translateX(3px);
+}
+.demo-link {
+  border: 1px solid #b9c7da;
+  background: #ffffffd9;
+}
+.demo-link:hover {
+  border-color: var(--ink);
+  background: white;
+}
+
+/* Ventana. --ex la endereza, --px y --py la giran con el puntero y --a separa las piezas. */
+.volumen {
+  --bien: #0a6b52;
+  --bien-fondo: #e2f5ee;
+  --ojo: #8a4b00;
+  --ojo-fondo: #fff1d9;
+  width: min(100% - 2 * var(--gutter), 68rem);
+  margin: clamp(2.6rem, 6.5vh, 4.4rem) auto 0;
+  perspective: 1900px;
+  perspective-origin: 50% 10%;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+}
+.losa {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc((19 + var(--ex, 0) - 5 * var(--py, 0)) * 1deg))
+    rotateY(calc((-13 + 7 * var(--px, 0)) * 1deg)) rotateZ(3.5deg);
+}
+.suelo {
+  position: absolute;
+  inset: 6% 3% -5%;
+  border-radius: 2rem;
+  background: #17367a;
+  opacity: 0.34;
+  filter: blur(52px);
+  transform: translate3d(0, 60px, -120px);
+}
+.canto {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.9rem;
+  background: #9fb6d8;
+  transform: translateZ(calc(var(--capa) * -2px));
+}
+.losa .app {
+  transform: none;
+  box-shadow: none;
+}
+.losa .app-pie {
+  position: static;
+}
+.losa .app-visor {
+  background: #dfe8f4;
+}
+.losa :is(.app-visor, .app-ficha) {
+  min-height: 0;
+}
+.losa .app-cuerpo {
+  min-height: 33rem;
+}
+.losa .pieza {
+  position: absolute;
+  overflow: visible;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: translate3d(calc(var(--dx) * var(--a, 1)), calc(var(--dy) * var(--a, 1)), calc(var(--z) * var(--a, 1)));
+}
+.losa .pieza.app-cola {
+  padding: 0;
+  border: 0;
+}
+.losa .pieza > * {
+  width: 100%;
+  margin: 0;
+  box-shadow:
+    0 0 0 1px #0b1d3912,
+    0 50px 60px -18px #061a4273,
+    0 18px 26px -10px #061a4240;
+}
+.losa .pieza > button {
+  border-radius: 0.6rem;
+  background: white;
+}
+.losa .pieza > .hoja {
+  border-radius: 0.4rem;
+}
+/* Las tres comprobaciones en una línea, aunque la última salga de la pantalla. */
+.losa .pieza > .controles {
+  flex-wrap: nowrap;
+  box-shadow: none;
+  border: 0;
+}
+.losa .pieza .controles li {
+  white-space: nowrap;
+  box-shadow: 0 20px 24px -10px #061a4266;
+}
+/* Hueco que deja en la pantalla la pieza que sale. */
+.hueco {
+  visibility: hidden;
+}
+/* Espera a la animación de entrada. Si portada.js fallara, la ventana aparece igualmente. */
+.js .volumen:not(.lista) {
+  opacity: 0;
+  animation: mostrar 0.4s 2.5s forwards;
+}
+@keyframes mostrar {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .losa .app-cuerpo {
+    min-height: 0;
+  }
+}
+@media (max-width: 820px) {
+  .hero {
+    padding-bottom: 3.5rem;
+  }
+  h1 {
+    font-size: clamp(2.45rem, 11.4vw, 5rem);
+  }
+  .losa {
+    transform: rotateX(calc((12 + var(--ex, 0)) * 1deg)) rotateY(-9deg) rotateZ(2deg);
+  }
+  .losa .pieza > .controles {
+    flex-wrap: wrap;
+  }
+  .losa :is(.app-cola:not(.pieza), .app-pie) {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .hero-actions > * {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .volumen:not(.lista) {
+    opacity: 1;
+  }
+}

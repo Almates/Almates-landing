@@ -6,7 +6,8 @@ const mast = $('.mast');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Demo de pedidos con datos de ejemplo. No carga archivos, no llama a ningún servicio y no guarda nada.
-(() => {
+// Devuelve lo que recorrido.js necesita para mover la aplicación por su cuenta.
+const demoPedidos = (() => {
   // Cada pedido tiene como mucho una duda de lectura y una incidencia de comprobación.
   // Las opciones describen lo que cambia en la línea si la persona las elige.
   const pedidos = [
@@ -356,7 +357,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   // En pantallas pequeñas solo se ve el texto del paso actual, así que cada botón lleva su nombre.
   pasos.forEach((paso, i) => {
     paso.setAttribute('aria-label', $$('b, span', paso).map((parte) => parte.textContent).join('. '));
-    paso.addEventListener('click', () => ir(i));
+    paso.addEventListener('click', () => (control.alPulsarPaso ?? ir)(i));
   });
   vistas.forEach((boton) => boton.addEventListener('click', () => verVista(boton.value)));
   cola.addEventListener('click', (event) => {
@@ -380,9 +381,29 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   app.addEventListener('pointerover', enlazar);
   app.addEventListener('pointerleave', enlazar);
 
+  const control = {
+    alPulsarPaso: null,
+    euros,
+    verVista,
+    total: () => calcular().total,
+    etapa: () => estado[actual].etapa,
+    // Coloca el pedido 1052 en una etapa, sin animación ni desplazamiento.
+    poner(etapa, decisiones = {}) {
+      actual = 0;
+      Object.assign(estado[0], { lectura: 0, control: 0 }, decisiones, { etapa });
+      verVista(etapa ? 'pedido' : 'documento');
+      pintar();
+    },
+    elegir(clave, opcion) {
+      estado[actual][clave] = opcion;
+      pintar();
+    },
+  };
+
   $('#demo').hidden = false;
   $('.demo-link').hidden = false;
   $('.nav-demo').hidden = false;
   verVista('documento');
   pintar();
+  return control;
 })();
