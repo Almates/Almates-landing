@@ -989,3 +989,11 @@
     transform-origin: center;
   }
 }
+
+/* Aviso «Recibido» del contacto (components/portada/contacto-cliente.tsx, @keyframes recibir de dist/styles.css). */
+@keyframes recibir {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+}

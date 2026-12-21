@@ -244,10 +244,12 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
   useEffect(() => {
     if (!lista || !mostrado || alFragmento.current) return;
     alFragmento.current = true;
-    const seccion = raiz.current?.closest('section');
+    // La demo nace oculta y al mostrarse empuja hacia abajo todo lo que sigue (servicios, contacto…): el navegador ya
+    // había ido al fragmento con la demo plegada, así que se vuelve al destino, sea cual sea.
     const id = decodeURIComponent(location.hash.slice(1));
     const destino = id ? document.getElementById(id) : null;
-    if (seccion && destino && seccion.contains(destino)) destino.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // Se espera al cuadro siguiente: al mostrarse, la demo aún acaba de ajustar su alto y el destino se mueve.
+    if (destino) requestAnimationFrame(() => destino.scrollIntoView({ block: 'start', behavior: 'instant' }));
   }, [lista, mostrado]);
 
   const { modelo: m, version, entra } = pintura;
