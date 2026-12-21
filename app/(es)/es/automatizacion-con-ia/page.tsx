@@ -1,8 +1,9 @@
-import { MarcoPagina } from '@/components/marco-pagina';
+import { PaginaServicio, metadatosServicio } from '@/components/servicio/pagina-servicio';
+import { VIEWPORT_OSCURO } from '@/lib/metadatos';
+
+export const metadata = metadatosServicio('automatizacion', 'es');
+export const viewport = VIEWPORT_OSCURO;
+
 export default function Pagina() {
-  return (
-    <MarcoPagina idioma="es" pagina="automatizacion">
-      <main id="contenido">/es/automatizacion-con-ia.html</main>
-    </MarcoPagina>
-  );
+  return <PaginaServicio idioma="es" servicio="automatizacion" />;
 }

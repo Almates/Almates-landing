@@ -1,15 +1,16 @@
 import { Icono } from '@/components/ui/icono';
 import { enlaces } from '@/content/enlaces';
 import { proyectos } from '@/content/proyectos';
+import { PANTALLAS } from '@/content/servicios';
 import { PLANOS } from '@/components/sistemas';
 import { ruta, type Idioma } from '@/lib/rutas';
 
-// Las tres tarjetas, con la página del servicio, el sistema que enseñan y su color (.sistema, .sistema-integration y
+// Las tres tarjetas, con la página del servicio (la pantalla sale de PANTALLAS) y su color (.sistema, .sistema-integration y
 // .sistema-ai de dist/styles.css).
 const TARJETAS = [
-  { pagina: 'software', pantalla: 'marketplace', clases: 'bg-[#c4dcff] text-marino' },
-  { pagina: 'integracion', pantalla: 'billing', clases: 'bg-cobalto text-white' },
-  { pagina: 'automatizacion', pantalla: 'email-support', clases: 'bg-cielo text-marino' },
+  { pagina: 'software', clases: 'bg-[#c4dcff] text-marino' },
+  { pagina: 'integracion', clases: 'bg-cobalto text-white' },
+  { pagina: 'automatizacion', clases: 'bg-cielo text-marino' },
 ] as const;
 
 /** Proyectos: tres tarjetas con un trozo de pantalla recreada que asoma por abajo. */
@@ -22,7 +23,7 @@ export function Proyectos({ idioma }: { idioma: Idioma }) {
         <h2 id="proyectos-titulo">{textos.titulo}</h2>
         <div className="mt-[clamp(2rem,4vw,3.25rem)] grid grid-cols-[repeat(3,minmax(0,1fr))] gap-5 text-left max-[900px]:grid-cols-[minmax(0,1fr)]">
           {TARJETAS.map((tarjeta, i) => {
-            const Plano = PLANOS[tarjeta.pantalla];
+            const Plano = PLANOS[PANTALLAS[tarjeta.pagina]];
             return (
               <a
                 className={`sistema group relative flex h-96 flex-col overflow-hidden rounded-[0.9rem] pt-7 pl-7 focus-visible:outline-cielo max-[900px]:h-64 ${tarjeta.clases}`}
