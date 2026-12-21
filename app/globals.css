@@ -2,8 +2,6 @@
 @import "./hero.css";
 @import "./proyectos.css";
 @import "./usos.css";
-@source not "../dist";
-@source not "../paginas";
 @source not "../docs";
 @source not "../design";
 
@@ -32,7 +30,7 @@
 
 /* Servicios de la portada (components/portada/servicios.tsx): los cuatro paneles se apilan pegajosos solo con ventana
    alta y sin movimiento reducido. Es la media query `(min-width: 961px) and (min-height: 810px) and
-   (prefers-reduced-motion: no-preference)` de dist/styles.css. */
+   (prefers-reduced-motion: no-preference)`. */
 @custom-variant apilado (@media (min-width: 961px) and (min-height: 810px) and (prefers-reduced-motion: no-preference));
 
 /* Variables de color de la cabecera (components/menu/menu-cliente.tsx). Registradas para poder animarlas
@@ -93,7 +91,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: var(--bar);
   }
-  /* La cabecera es más baja en móvil (antes en el bloque de 960px de dist/styles.css). */
+  /* La cabecera es más baja en móvil (bloque de 960px). */
   @media (max-width: 960px) {
     :root {
       --bar: 4rem;
@@ -109,7 +107,7 @@
     }
   }
 
-  /* Portado de dist/styles.css (lo que preflight de Tailwind no hace igual). */
+  /* Ajustes que el preflight de Tailwind no hace igual. */
   body {
     font: var(--at-body);
     color: var(--color-marino);
@@ -155,7 +153,7 @@
   }
 }
 
-/* Ancho de contenido de la web (antes .frame en dist/styles.css). */
+/* Ancho de contenido de la web. */
 @utility frame {
   width: min(100% - 2 * var(--gutter), 80rem);
   margin-inline: auto;
@@ -167,7 +165,7 @@
 @utility texto-cuerpo { font: var(--at-body); }
 @utility texto-etiqueta { font: var(--at-label); text-transform: uppercase; }
 
-/* Texto solo para lectores de pantalla (antes .oculto en dist/demo.css). */
+/* Texto solo para lectores de pantalla. */
 @utility oculto {
   position: absolute;
   width: 1px;
@@ -178,7 +176,7 @@
 }
 
 @layer components {
-  /* Icono del sprite (componente ui/icono.tsx). Regla .i de dist/styles.css. */
+  /* Icono del sprite (componente ui/icono.tsx).  */
   .i {
     width: 1.25rem;
     height: 1.25rem;
@@ -207,7 +205,7 @@
   }
 }
 
-/* Quien lo pide no ve transiciones ni animaciones (dist/styles.css). */
+/* Quien lo pide no ve transiciones ni animaciones. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -219,11 +217,11 @@
 }
 
 /* Pantallas de sistemas (components/sistemas/*.tsx). Dibujos de interfaz recreados con datos de ejemplo, no maquetación de la web:
-   por su tamaño van como reglas y no como utilidades (excepción aceptada a la regla 3 del plan). Copia de dist/styles.css,
+   por su tamaño van como reglas y no como utilidades (excepción aceptada a la regla 3 del plan).
    con los colores y la fuente mono de @theme. Lo propio de cada contexto (.sistema-pantalla en la portada, .entrada en las
    páginas de servicio) se escribe en el componente que lo usa. */
 @layer components {
-  /* Tarjetas de proyectos (components/portada/proyectos.tsx): como en dist/styles.css, `.sistema p` alcanza también a los
+  /* Tarjetas de proyectos (components/portada/proyectos.tsx): `.sistema p` alcanza también a los
      párrafos de las pantallas y va antes que las reglas de .cap-*, que ganan donde definen lo mismo. */
   .sistema p {
     min-height: 3em;
@@ -555,7 +553,7 @@
   }
 }
 
-/* Panal de logos de Tecnologías (components/portada/tecnologias.tsx, dist/styles.css). --paso es la distancia entre centros.
+/* Panal de logos de Tecnologías (components/portada/tecnologias.tsx). --paso es la distancia entre centros.
    Los logos van en blanco y negro y recuperan su color con el cursor; «silueta» deja en negro liso los de un solo tono y
    «matices» conserva los grises. Los hexágonos son pseudoelementos con SVG en línea, por eso no van como utilidades. */
 @layer components {
@@ -651,7 +649,7 @@
 }
 
 @layer components {
-  /* Escenas de Proceso (components/portada/proceso/escenas.tsx, dist/proceso.css). Ilustración: las clases l-* y k-*
+  /* Escenas de Proceso (components/portada/proceso/escenas.tsx). Ilustración: las clases l-* y k-*
      pintan el dibujo y las lee este CSS, no Tailwind. */
   .lamina text {
     fill: var(--color-marino);
@@ -874,7 +872,7 @@
   }
 }
 
-/* Aviso «Recibido» del contacto (components/portada/contacto-cliente.tsx, @keyframes recibir de dist/styles.css). */
+/* Aviso «Recibido» del contacto (components/portada/contacto-cliente.tsx, @keyframes recibir). */
 @keyframes recibir {
   from {
     opacity: 0;

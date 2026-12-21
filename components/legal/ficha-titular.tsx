@@ -39,7 +39,7 @@ const textos: Bilingue<Textos> = {
 
 const FILA = 'grid grid-cols-[11rem_1fr] gap-x-4 gap-y-[0.1rem] border-b border-linea py-[0.7rem] max-[560px]:grid-cols-[minmax(0,1fr)]';
 
-/** Quién está detrás de la web (`TITULAR` de paginas/generar.py). Un dato vacío sale como «Pendiente: …». */
+/** Quién está detrás de la web. Un dato vacío sale como «Pendiente: …». */
 export function FichaTitular({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma];
   const filas: { etiqueta: string; valor: ReactNode }[] = [

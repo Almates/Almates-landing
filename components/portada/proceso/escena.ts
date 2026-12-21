@@ -20,7 +20,7 @@ function conOrigen(nodo: SVGElement, pistas: Pistas): Pistas {
 }
 
 /**
- * Reproduce el guion sobre el SVG mientras `activa` sea true (dist/proceso.js). La primera vez crea las animaciones;
+ * Reproduce el guion sobre el SVG mientras `activa` sea true. La primera vez crea las animaciones;
  * al pararse las pausa y al volver empiezan desde 0. Al desmontar las detiene.
  */
 export function useEscena(svg: React.RefObject<SVGSVGElement | null>, guion: Guion, activa: boolean): number {

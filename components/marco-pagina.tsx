@@ -14,7 +14,7 @@ export function MarcoPagina({
 }: {
   idioma: Idioma;
   pagina: PaginaMarco;
-  /** Páginas cortas (legales y 404): el pie queda abajo del todo aunque el contenido no llene la ventana (`.pagina` de dist/legal.css). */
+  /** Páginas cortas (legales y 404): el pie queda abajo del todo aunque el contenido no llene la ventana. */
   pegarPie?: boolean;
   children: ReactNode;
 }) {

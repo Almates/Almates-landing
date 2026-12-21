@@ -11,7 +11,7 @@ const Fase = createContext<{ fase: number; ponerLista: (lista: HTMLOListElement 
 });
 
 /**
- * Fase activa de Proceso (la parte de dist/motion.js que mira la lista de fases). La fase es la última cuyo título
+ * Fase activa de Proceso. La fase es la última cuyo título
  * ha pasado la mitad de la ventana, y `--avance` (la línea azul de la lista) va de 0 a 1 según esa misma marca.
  * Comparte los cuadros de scroll: mide la lista antes de escribir el avance y la fase.
  * Sin JavaScript se queda la fase 0 y la línea entera, como en la web estática.

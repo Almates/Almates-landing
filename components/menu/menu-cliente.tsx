@@ -20,7 +20,7 @@ export interface MenuClienteProps {
 
 const cn = (...partes: (string | false)[]) => partes.filter(Boolean).join(' ');
 
-// Variables de color de la cabecera (dist/styles.css, .mast). Todo cambia a la vez con la transición de .mast.
+// Variables de color de la cabecera (.mast). Todo cambia a la vez con la transición de .mast.
 const COLORES_OSCURO =
   '[--m-fondo:var(--color-fondo-oscuro)] [--m-panel:var(--color-fondo-oscuro)] [--m-tinta:white] [--m-suave:var(--color-suave)] ' +
   '[--m-acento:var(--color-cielo)] [--m-boton:var(--color-cobalto)] [--m-boton-tinta:white] [--m-claro:0]';
@@ -70,7 +70,7 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
     }, espera);
   }
 
-  // Mismo comportamiento que dist/menu.js. Los manejadores de la cabecera van en sus props.
+  // Los manejadores de la cabecera van en sus props.
   useEffect(() => {
     const compacto = matchMedia('(max-width: 960px)');
     const fuera = (evento: Event) => {

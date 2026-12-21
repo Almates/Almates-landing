@@ -6,7 +6,7 @@ import { useLigadoAlScroll } from './ligado';
 const PROPIEDADES = ['--y'];
 
 /**
- * Franja inclinada de la trama de Garantías (`<i data-velocidad>` en dist/): se desplaza un poco respecto al marco al
+ * Franja inclinada de la trama de Garantías (`<i data-velocidad>`): se desplaza un poco respecto al marco al
  * hacer scroll, con la misma fórmula que Flotante (el marco es el padre). La clase usa `translate3d(var(--y,0),0,0)`.
  */
 export function Franja({ velocidad, className }: { velocidad: number; className: string }) {

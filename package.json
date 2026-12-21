@@ -9,11 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "comprobar:export": "node scripts/comprobar-export.mjs",
-    "servir:antes": "node scripts/servir.mjs dist 4175",
     "servir:despues": "node scripts/servir.mjs out 4177",
-    "textos": "node scripts/textos.mjs",
-    "comparar:capturas": "node scripts/comparar-capturas.mjs",
-    "comparar:seo": "node scripts/comparar-seo.mjs",
     "e2e": "playwright test"
   },
   "dependencies": {
@@ -30,9 +26,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
-    "pixelmatch": "^8.0.0",
     "playwright": "^1.66.1",
-    "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

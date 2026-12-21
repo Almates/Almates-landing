@@ -38,7 +38,7 @@ interface Recibido {
   tarea: string;
 }
 
-// El cliente conoce la query de la URL; el servidor no (el cuadro nace `hidden`, como en dist/ hasta que cargaba main.js).
+// El cliente conoce la query de la URL; el servidor no (el cuadro nace `hidden`, hasta que carga el script).
 const sinSuscripcion = () => () => {};
 const leerBusqueda = () => location.search;
 const busquedaDelServidor = (): string | null => null;

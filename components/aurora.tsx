@@ -190,7 +190,7 @@ export function Aurora({ desde, hasta, segundos = 8, className = '' }: AuroraPro
     <div
       className={[
         'aurora absolute inset-0 z-[-1] overflow-hidden',
-        // Velos de color que quedan sin WebGL (regla .aurora de dist/portada.css).
+        // Velos de color que quedan sin WebGL (regla .aurora).
         '[background:radial-gradient(34%_30%_at_4%_52%,#8ebeff52,transparent),radial-gradient(32%_30%_at_98%_34%,#a99bf83d,transparent),white]',
         className,
       ]

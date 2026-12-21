@@ -64,7 +64,7 @@ export function Lamina({ indice, estrecha = false, children }: { indice: number;
       viewBox="0 0 480 390"
       aria-hidden="true"
       data-actual={!estrecha && fase === indice ? '' : undefined}
-      // data-corre se conserva por paridad con dist/proceso.js, que lo pone en la lámina que corre, y para las pruebas e2e.
+      // data-corre se conserva para marcar la lámina que corre y para las pruebas e2e.
       data-corre={activa ? '' : undefined}
     >
       {children}

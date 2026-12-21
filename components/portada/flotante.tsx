@@ -6,8 +6,8 @@ import { useLigadoAlScroll } from './ligado';
 const PROPIEDADES = ['--y'];
 
 /**
- * Ventana de Servicios que se desplaza un poco respecto al marco al hacer scroll (`data-velocidad`, antes
- * dist/motion.js): `--y` vale la distancia del centro del marco al centro de la ventana por la velocidad. La clase
+ * Ventana de Servicios que se desplaza un poco respecto al marco al hacer scroll (`data-velocidad`):
+ * `--y` vale la distancia del centro del marco al centro de la ventana por la velocidad. La clase
  * usa `translate3d(0,var(--y,0),0)`.
  */
 export function Flotante({ velocidad, className, children }: { velocidad: number; className: string; children: ReactNode }) {

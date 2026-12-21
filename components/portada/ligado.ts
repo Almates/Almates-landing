@@ -3,7 +3,7 @@ import { alCuadro, pedirCuadro, type Escritura } from '@/lib/cuadro-scroll';
 import { REDUCIDO } from './proceso/consulta';
 
 /**
- * Movimiento ligado al desplazamiento (la parte de dist/motion.js que escribe variables CSS en un elemento).
+ * Movimiento ligado al desplazamiento (escribe variables CSS en un elemento).
  * `calcular` lee posiciones y devuelve la escritura de las variables `propiedades`; corre en el cuadro compartido de
  * lib/cuadro-scroll.ts. Con movimiento reducido no se calcula nada y las variables se quitan (al activarlo también).
  */

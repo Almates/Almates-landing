@@ -5,7 +5,7 @@ import { ruta, type Idioma } from '@/lib/rutas';
 import { Flotante } from './flotante';
 
 /**
- * Estilo de cada piso (.piso, .piso-claro/-cobalto/-cielo de dist/styles.css). En pantalla alta y sin movimiento
+ * Estilo de cada piso (.piso, .piso-claro/-cobalto/-cielo). En pantalla alta y sin movimiento
  * reducido los pisos se apilan pegajosos (variante `apilado`, globals.css): `--n` es su posición en la pila.
  */
 const PISOS = [
@@ -57,7 +57,7 @@ function Titulo({ children }: { children: string }) {
 
 /**
  * Servicios: cuatro paneles apilados con una muestra de pantalla cada uno. El desplazamiento de las ventanas
- * (`data-velocidad`, variable `--y`) lo mueve dist/motion.js (Tarea 16).
+ * (`data-velocidad`, variable `--y`) lo mueve Flotante.
  */
 export function Servicios({ idioma }: { idioma: Idioma }) {
   const textos = serviciosPortada[idioma];

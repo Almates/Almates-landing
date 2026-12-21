@@ -1,4 +1,4 @@
-// Shaders de la aurora (components/aurora.tsx), copiados tal cual de dist/aurora.js.
+// Shaders de la aurora (components/aurora.tsx).
 /* Aurora: cortinas de hilos finos. Cada hilo es una cinta que se ensancha y se aclara
    cuando queda lejos del plano de enfoque, así que el desenfoque sale de la geometría. */
 export const AURORA_VERTICES = `precision highp float;

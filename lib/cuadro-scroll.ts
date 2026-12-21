@@ -5,7 +5,7 @@ const lectores: Lector[] = [];
 let pendiente = 0;
 let tamano: ResizeObserver | undefined;
 
-// Primero se mide todo el DOM y después se escribe, como en dist/motion.js.
+// Primero se mide todo el DOM y después se escribe.
 function cuadro() {
   pendiente = 0;
   const escrituras = [...lectores].map((lector) => lector());

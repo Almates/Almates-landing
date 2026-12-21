@@ -6,7 +6,7 @@ import { REDUCIDO } from './proceso/consulta';
 
 /**
  * Lista del panal de Tecnologías (`<ul>`). La primera vez que se ve al 30 %, los logos se montan del centro hacia
- * fuera con un muelle (antes dist/motion.js). Hasta entonces quedan transparentes; sin JavaScript o con movimiento
+ * fuera con un muelle. Hasta entonces quedan transparentes; sin JavaScript o con movimiento
  * reducido se ven siempre. Las celdas (`<li>`) llegan ya pintadas desde el servidor.
  */
 export function PanalVivo({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
@@ -17,7 +17,7 @@ export function PanalVivo({ etiqueta, children }: { etiqueta: string; children: 
     if (!panal) return;
     const celdas = [...panal.children] as HTMLElement[];
     const reducido = matchMedia(REDUCIDO);
-    // Como dist/motion.js: con movimiento reducido al cargar no se prepara nada y el panal queda tal cual.
+    // Con movimiento reducido al cargar no se prepara nada y el panal queda tal cual.
     if (reducido.matches) return;
     const animaciones: AnimationPlaybackControls[] = [];
     // Al activar el movimiento reducido (o al desmontar) se paran las entradas en curso y se deja el panal visible.

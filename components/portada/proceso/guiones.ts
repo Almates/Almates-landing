@@ -6,7 +6,7 @@ export type Mover = (que: string, pistas: Pistas | ((i: number, total: number) =
 export type Guion = readonly [dura: number, escribir: (mover: Mover) => void];
 
 /**
- * Los cuatro guiones de dist/proceso.js (Análisis, Prototipo, Desarrollo y Lanzamiento), con los mismos tiempos y
+ * Los cuatro guiones (Análisis, Prototipo, Desarrollo y Lanzamiento), con los mismos tiempos y
  * selectores. Cada pista es [valor inicial, ...[desde, hasta, valor, curva]] en segundos; la curva por omisión es SUAVE.
  */
 export const GUIONES: readonly [Guion, Guion, Guion, Guion] = [

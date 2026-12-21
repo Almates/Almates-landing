@@ -34,7 +34,7 @@ export function metadatosLegal(pagina: PaginaDeLegal, idioma: Idioma, contenido:
     ogDescripcion: descripcion,
     indexable: pagina === 'cookies' || legalesCompletos(),
   });
-  // dist/ no lleva etiquetas sociales en las páginas legales, estén o no indexadas.
+  // Las páginas legales no llevan etiquetas sociales en las páginas legales, estén o no indexadas.
   void openGraph;
   void twitter;
   return resto;

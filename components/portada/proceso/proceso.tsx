@@ -5,8 +5,7 @@ import { ProcesoVivo } from './fase';
 import { Lamina, Lienzo, ListaFases } from './laminas';
 
 /**
- * Proceso: cuatro fases con una lámina animada cada una (dist/proceso.css, dist/proceso.js y la parte de Proceso de
- * dist/motion.js). En pantallas anchas las láminas se apilan en el lienzo pegajoso y se ve la de la fase activa; por
+ * Proceso: cuatro fases con una lámina animada cada una con su movimiento propio. En pantallas anchas las láminas se apilan en el lienzo pegajoso y se ve la de la fase activa; por
  * debajo de 961 px cada una va dentro de su fase, después del texto. La misma escena se pinta en los dos sitios y el
  * CSS muestra solo una. Los estilos del dibujo están en app/globals.css (bloque «Escenas de Proceso»).
  */

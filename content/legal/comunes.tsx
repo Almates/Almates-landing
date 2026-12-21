@@ -1,6 +1,6 @@
 import { DATOS_LEGALES } from '@/lib/legal';
 
-/** Enlace al correo de contacto, igual que `CORREO` de paginas/generar.py. */
+/** Enlace al correo de contacto. */
 export function Correo() {
   return <a href={`mailto:${DATOS_LEGALES.correo}`}>{DATOS_LEGALES.correo}</a>;
 }

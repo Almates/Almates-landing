@@ -1,4 +1,4 @@
-/** Rellena los huecos {0}, {1}… de una plantilla de texto, como la función `t()` de la web estática (dist/menu.js). */
+/** Rellena los huecos {0}, {1}… de una plantilla de texto. */
 export function formatear(plantilla: string, ...valores: (string | number)[]): string {
   return plantilla.replace(/\{(\d)\}/g, (_, i: string) => String(valores[Number(i)]));
 }

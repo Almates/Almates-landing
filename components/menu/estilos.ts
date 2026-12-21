@@ -1,5 +1,5 @@
 /**
- * Enlace de la navegación de la cabecera (regla `.mast nav a` de dist/styles.css): color suave, subrayado que crece
+ * Enlace de la navegación de la cabecera: color suave, subrayado que crece
  * con `aria-current` y, en móvil (≤960px), letra grande sin subrayado.
  */
 export const ENLACE_NAV =

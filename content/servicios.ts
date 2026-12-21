@@ -8,7 +8,7 @@ type Fila = [string, string, string];
 /** Las tres páginas de servicio. */
 export type IdServicio = 'software' | 'integracion' | 'automatizacion';
 
-/** Textos de una página de servicio (los dict de paginas/servicios.py). */
+/** Textos de una página de servicio. */
 export interface Servicio {
   /** Nombre del servicio: miga de pan, JSON-LD y enlaces cruzados. */
   enlace: string;
