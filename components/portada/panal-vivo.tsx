@@ -17,9 +17,15 @@ export function PanalVivo({ etiqueta, children }: { etiqueta: string; children: 
     if (!panal) return;
     const celdas = [...panal.children] as HTMLElement[];
     const reducido = matchMedia(REDUCIDO);
+    // Como dist/motion.js: con movimiento reducido al cargar no se prepara nada y el panal queda tal cual.
+    if (reducido.matches) return;
     const animaciones: AnimationPlaybackControls[] = [];
-    const mostrar = () => celdas.forEach((celda) => celda.removeAttribute('style'));
-    if (!reducido.matches) celdas.forEach((celda) => (celda.style.opacity = '0'));
+    // Al activar el movimiento reducido (o al desmontar) se paran las entradas en curso y se deja el panal visible.
+    const mostrar = () => {
+      animaciones.forEach((animacion) => animacion.stop());
+      celdas.forEach((celda) => celda.removeAttribute('style'));
+    };
+    celdas.forEach((celda) => (celda.style.opacity = '0'));
     reducido.addEventListener('change', mostrar);
 
     const observador = new IntersectionObserver(
@@ -50,7 +56,6 @@ export function PanalVivo({ etiqueta, children }: { etiqueta: string; children: 
     return () => {
       observador.disconnect();
       reducido.removeEventListener('change', mostrar);
-      animaciones.forEach((animacion) => animacion.stop());
       mostrar();
     };
   }, []);

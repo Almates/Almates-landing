@@ -128,17 +128,20 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
       enlace,
       destino: document.querySelector(enlace.dataset.seccion ?? (enlace as HTMLAnchorElement).hash),
     }));
+    let anterior: number | null = null;
     const baja = alCuadro(() => {
       const h = innerHeight;
       const cimas = enlaces.map(({ destino }) => destino?.getBoundingClientRect().top ?? Infinity);
       const alFinal = Math.max(0, scrollY) + h >= document.documentElement.scrollHeight - 2;
       let activo = alFinal ? enlaces.length - 1 : -1;
       if (!alFinal) cimas.forEach((cima, i) => cima <= h * 0.4 && (activo = i));
-      return () =>
-        enlaces.forEach(({ enlace }, i) => {
-          if (i === activo) enlace.setAttribute('aria-current', 'location');
-          else enlace.removeAttribute('aria-current');
-        });
+      if (activo === anterior) return;
+      const previo = anterior;
+      anterior = activo;
+      return () => {
+        if (previo !== null && previo >= 0) enlaces[previo].enlace.removeAttribute('aria-current');
+        if (activo >= 0) enlaces[activo].enlace.setAttribute('aria-current', 'location');
+      };
     });
     return () => {
       baja();
