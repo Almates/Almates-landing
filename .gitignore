@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+dist/
 next-env.d.ts
 comparacion/*
 !comparacion/aceptadas.md

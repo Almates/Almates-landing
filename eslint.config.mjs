@@ -10,5 +10,5 @@ export default defineConfig([
     files: ['components/documento.tsx'],
     rules: { '@next/next/no-head-element': 'off' },
   },
-  globalIgnores(['.next/**', 'out/**', 'design/**', 'next-env.d.ts']),
+  globalIgnores(['.next/**', 'out/**', 'dist/**', 'design/**', 'next-env.d.ts']),
 ]);

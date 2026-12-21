@@ -1,5 +1,6 @@
 // Next exporta /es como out/es.html. La web publica /es/ como carpeta con index.html.
-import { existsSync, mkdirSync, renameSync } from 'node:fs';
+// Al final copia out/ a dist/: el despliegue busca la web en dist/ (la carpeta de la web estática anterior).
+import { cpSync, existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 // Node ejecuta estos .ts con type stripping: no pueden usar el alias `@/` ni sintaxis no borrable (enum, namespace...).
@@ -12,6 +13,10 @@ const out = (...partes) => join(RAIZ, 'out', ...partes);
 mkdirSync(out('es'), { recursive: true });
 if (existsSync(out('es.html'))) renameSync(out('es.html'), out('es', 'index.html'));
 if (existsSync(out('es.txt'))) renameSync(out('es.txt'), out('es', 'index.txt'));
+
+const dist = join(RAIZ, 'dist');
+rmSync(dist, { recursive: true, force: true });
+cpSync(out(), dist, { recursive: true });
 
 console.log(MIDE ? 'Analítica activa.' : 'Analítica apagada.');
 const pendientes = faltan();
