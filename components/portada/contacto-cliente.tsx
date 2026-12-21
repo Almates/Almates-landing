@@ -106,7 +106,15 @@ export function ContactoCliente({
     if (aviso.getBoundingClientRect().top < altoCabecera) document.getElementById('contact')?.scrollIntoView();
   }, [recibido]);
 
-  useEffect(() => () => clearTimeout(temporizador.current), []);
+  // Si el componente se desmonta mientras el portapapeles responde, el resultado ya no toca el estado.
+  const montado = useRef(true);
+  useEffect(() => {
+    montado.current = true;
+    return () => {
+      montado.current = false;
+      clearTimeout(temporizador.current);
+    };
+  }, []);
 
   function mostrarNota(texto: string, falta = false) {
     setNota({ texto, falta });
@@ -142,8 +150,10 @@ export function ContactoCliente({
     clearTimeout(temporizador.current);
     try {
       await navigator.clipboard.writeText(enlaceCorreo.current?.textContent ?? direccion);
+      if (!montado.current) return;
       setEstadoCopia(textos.correo.copiado);
     } catch {
+      if (!montado.current) return;
       const seleccion = window.getSelection();
       seleccion?.removeAllRanges();
       if (enlaceCorreo.current) seleccion?.selectAllChildren(enlaceCorreo.current);
