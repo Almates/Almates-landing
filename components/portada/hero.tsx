@@ -1,27 +1,20 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Icono } from '@/components/ui/icono';
 import { enlaces } from '@/content/enlaces';
 import { hero } from '@/content/hero';
 import { type Idioma } from '@/lib/rutas';
 import { Cascada } from './cascada';
+import { VentanaHero } from './ventana-hero';
 
 // Los dos enlaces del hero: botón azul al contacto y enlace a Usos en cristal oscuro.
 const ENLACE =
   'inline-flex min-h-[3.35rem] items-center justify-center gap-[0.7rem] rounded-[0.375rem] px-[1.45rem] py-[0.8rem] ' +
   '[font:var(--at-button)] transition-[background-color,color,border-color] duration-200 forced-colors:border forced-colors:border-solid forced-colors:border-current';
 
-// Colores de la ventana decorativa: áreas del equipo, columnas y avisos de la bandeja.
-const AREAS = ['#3b6cf5', '#6d5cf2', '#0a8f6c'];
-const COLUMNAS = ['#3b6cf5', '#0a8f6c', '#6d5cf2'];
-const AVISOS = ['#3b6cf5', '#0a8f6c', '#6d5cf2', '#c86f06', '#8ebeff'];
-const BARRAS = [38, 52, 46, 70, 92];
-
-const color = (c: string) => ({ '--c': c }) as CSSProperties;
-
-/** Portada: cascada de luz sobre negro, textos a la izquierda y la ventana de la aplicación donde choca la luz. */
+/** Portada: la primera pantalla es de los textos y la cascada de luz; la ventana de la aplicación, donde choca la
+    luz, empieza justo debajo y ocupa casi otra pantalla. */
 export function Hero({ idioma }: { idioma: Idioma }) {
   const textos = hero[idioma];
-  const v = textos.ventana;
   const o = textos.oculto;
   const servicios = enlaces[idioma].servicios;
   return (
@@ -119,7 +112,7 @@ export function Hero({ idioma }: { idioma: Idioma }) {
         </div>
       </div>
 
-      <div className="frame hero-copy relative pt-[calc(var(--bar)_+_clamp(3rem,9vh,6rem))] text-left">
+      <div className="frame hero-copy relative flex min-h-[calc(100svh_+_2rem)] flex-col justify-center pt-(--bar) pb-[clamp(2rem,6vh,4rem)] text-left">
         <div className="hx-vidrio" aria-hidden="true" />
         <h1 id="titular">
           {textos.titulo.linea1}
@@ -141,99 +134,7 @@ export function Hero({ idioma }: { idioma: Idioma }) {
         </div>
       </div>
 
-      <div className="hx-marco">
-        <div className="hx-app" aria-hidden="true" inert>
-          <div className="hx-riel">
-            <span className="hx-logo" />
-            <span className="hx-medidor">75%</span>
-            <span className="hx-icono" />
-            <span className="hx-icono" />
-            <span className="hx-icono" />
-            <span className="hx-icono" />
-          </div>
-          <div className="hx-lado">
-            <h4>{v.app}</h4>
-            <ul>
-              {v.nav.map((n, i) => (
-                <li className={i === 0 ? 'activo' : undefined} key={n}>
-                  {n}
-                </li>
-              ))}
-            </ul>
-            <p className="hx-equipo">{v.equipo}</p>
-            <ul>
-              {v.areas.map((n, i) => (
-                <li className="hx-punto" style={color(AREAS[i])} key={n}>
-                  {n}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="hx-centro">
-            <div className="hx-cabeza">
-              <span>
-                {v.ruta[0]} / <b>{v.ruta[1]}</b>
-              </span>
-              <span className="hx-muestra">{v.muestra}</span>
-            </div>
-            <h3>{v.titulo}</h3>
-            <div className="hx-columnas">
-              <div className="hx-col" style={color(COLUMNAS[0])}>
-                <h5>{v.columnas[0]}</h5>
-                {v.tareas.map((tarea) => (
-                  <div className={tarea.hecha ? 'hx-tarjeta hecha' : 'hx-tarjeta'} key={tarea.titulo}>
-                    <strong>{tarea.titulo}</strong>
-                    <small>{tarea.detalle}</small>
-                    <span className={`hx-etiqueta ${tarea.etiqueta.tipo}`}>{tarea.etiqueta.texto}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="hx-col" style={color(COLUMNAS[1])}>
-                <h5>{v.columnas[1]}</h5>
-                {v.citas.map((cita) => (
-                  <div className="hx-tarjeta" key={cita.nombre}>
-                    <strong>{cita.nombre}</strong>
-                    <small>{cita.detalle}</small>
-                  </div>
-                ))}
-              </div>
-              <div className="hx-col" style={color(COLUMNAS[2])}>
-                <h5>{v.columnas[2]}</h5>
-                <div className="hx-tarjeta">
-                  <div className="hx-grafico">
-                    {BARRAS.map((h, i) => (
-                      <i style={{ '--h': `${h}%` } as CSSProperties} key={i} />
-                    ))}
-                  </div>
-                  <div className="hx-dias">
-                    {v.dias.map((d, i) => (
-                      <span key={i}>{d}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="hx-tarjeta">
-                  <strong>{v.aviso.titulo}</strong>
-                  <small>{v.aviso.detalle}</small>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="hx-bandeja">
-            <h4>
-              {v.bandeja} <span>{v.todos}</span>
-            </h4>
-            {v.avisos.map((a, i) => (
-              <div className="hx-aviso" key={a.nombre}>
-                <i style={color(AVISOS[i])} />
-                <div>
-                  <strong>{a.nombre}</strong>
-                  <small>{a.estado}</small>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <VentanaHero v={textos.ventana} />
 
       <div className="frame hx-pie">
         <p>{textos.pie}</p>

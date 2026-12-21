@@ -128,6 +128,13 @@ export function Cascada() {
       // La capa escondida del hover deja libre la columna de luz y el canto de la ventana.
       hero.style.setProperty('--haz-x', `${x.toFixed(1)}px`);
       hero.style.setProperty('--win-t', `${caja.t.toFixed(1)}px`);
+      // Filas de la capa escondida a la izquierda: el hueco sobre el titular y el que queda bajo los botones.
+      const titular = copia.querySelector('h1')?.getBoundingClientRect();
+      const botones = copia.querySelector('.hero-actions')?.getBoundingClientRect();
+      if (titular && botones) {
+        hero.style.setProperty('--copia-t', `${(titular.top - h.top).toFixed(1)}px`);
+        hero.style.setProperty('--copia-b', `${(botones.bottom - h.top).toFixed(1)}px`);
+      }
       ventana.style.setProperty('--impacto', `${(((x - caja.l) / ancho) * 100).toFixed(2)}%`);
       pintar();
     };

@@ -24,6 +24,8 @@ void main(){
   vec2 centro = (uWin.xy + uWin.zw) * .5, media = (uWin.zw - uWin.xy) * .5;
   vec2 qq = abs(p - centro) - media + 16.;
   float sd = length(max(qq, 0.)) + min(max(qq.x, qq.y), 0.) - 16.;
+  // Dentro de la ventana (opaca, por encima del lienzo) no hace falta calcular la luz.
+  if (sd < -4.) { gl_FragColor = vec4(0., 0., 0., 1.); return; }
   float fuera = smoothstep(-1., 1.5, sd);
   // Sobre la ventana todo se corta en su canto; a los lados la luz se apaga suave al bajar.
   float enX = smoothstep(uWin.x - 30., uWin.x + 10., p.x) * (1. - smoothstep(uWin.z - 10., uWin.z + 30., p.x));
