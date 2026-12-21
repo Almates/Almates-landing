@@ -2,10 +2,10 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
-import { useReducedMotion } from 'motion/react';
 import { Icono } from '@/components/ui/icono';
 import type { CasoDemo, DemoTextos, PedidoDemo } from '@/content/demo';
 import { marcarDemoLista, useDemoLista } from '@/lib/demo-lista';
+import { calcular, copiar, modeloInicial, pendiente, type Clave, type Datos, type EstadoPedido, type Modelo } from '@/lib/demo-modelo';
 import { formatear, formatoDinero } from '@/lib/formato';
 import type { Idioma } from '@/lib/rutas';
 import { Mando, Puntero, Subtitulo, Vuelos, useRecorrido } from './recorrido';
@@ -20,17 +20,7 @@ import { Mando, Puntero, Subtitulo, Vuelos, useRecorrido } from './recorrido';
  * `hecho-titulo`, `destinos`, `respuesta`, `registro-demo` y `app-resumen` las buscan recorrido.tsx y globals.css.
  */
 
-type Clave = 'lectura' | 'control';
 export type Vista = 'documento' | 'pedido';
-interface EstadoPedido {
-  etapa: number;
-  lectura: number;
-  control: number;
-}
-interface Modelo {
-  estado: EstadoPedido[];
-  actual: number;
-}
 interface Pintura {
   modelo: Modelo;
   vista: Vista;
@@ -72,45 +62,11 @@ export interface NodosDemo {
   vuelos: RefObject<Map<number, HTMLDivElement>>;
 }
 
+/** Movimiento reducido, leído en cada llamada como en la web estática. La demo y el recorrido usan esta misma función. */
+const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const cn = (...partes: (string | false | null | undefined)[]) => partes.filter(Boolean).join(' ');
 const indice = (i: number) => ({ '--i': i }) as CSSProperties;
-
-const modeloInicial = (n: number): Modelo => ({
-  estado: Array.from({ length: n }, () => ({ etapa: 0, lectura: 0, control: 0 })),
-  actual: 0,
-});
-const copiar = (modelo: Modelo): Modelo => ({ actual: modelo.actual, estado: modelo.estado.map((e) => ({ ...e })) });
-
-function calcular(pedidos: PedidoDemo[], modelo: Modelo, i = modelo.actual) {
-  const pedido = pedidos[i];
-  const { etapa, lectura, control } = modelo.estado[i];
-  const lineas = pedido.lineas.map((linea) => ({ espera: 0, ...linea }));
-  const elegidas = [];
-  for (const [clave, opcion, desde] of [
-    ['lectura', lectura, 1],
-    ['control', control, 2],
-  ] as const) {
-    const caso = pedido[clave];
-    if (!caso || etapa < desde) continue;
-    const elegida = caso.opciones[opcion];
-    Object.assign(lineas[caso.linea], elegida.cambia);
-    elegidas.push(elegida);
-  }
-  return {
-    lineas,
-    elegidas,
-    total: lineas.reduce((suma, l) => suma + l.cantidad * l.precio, 0),
-    unidades: lineas.reduce((suma, l) => suma + l.cantidad, 0),
-    espera: lineas.reduce((suma, l) => suma + l.espera, 0),
-  };
-}
-type Datos = ReturnType<typeof calcular>;
-
-/** La duda o incidencia que espera a la persona en la etapa actual del pedido, si la hay. */
-function pendiente(pedidos: PedidoDemo[], modelo: Modelo, i = modelo.actual): CasoDemo | undefined {
-  const clave = ([null, 'lectura', 'control', null] as const)[modelo.estado[i].etapa];
-  return clave ? pedidos[i][clave] : undefined;
-}
 
 // Estilos que comparten varias piezas (reglas .app h3, .app small, .app th y :not(:first-child) de dist/demo.css).
 const H3 = 'leading-[1.3] tracking-[-0.025em]';
@@ -128,11 +84,6 @@ const BOTON_PIE =
 
 export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Idioma }) {
   const { pedidos } = textos;
-  const reduce = useReducedMotion();
-  const quieto = useRef(false);
-  useEffect(() => {
-    quieto.current = Boolean(reduce);
-  }, [reduce]);
 
   const raiz = useRef<HTMLDivElement>(null);
   const app = useRef<HTMLDivElement>(null);
@@ -149,6 +100,8 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
   const aroRef = useRef<HTMLElement>(null);
   const flechaRef = useRef<SVGSVGElement>(null);
   const vuelosRef = useRef(new Map<number, HTMLDivElement>());
+  // Agrupados en estado (no en un objeto nuevo en cada render) porque la regla react-hooks/refs no deja usar
+  // `ref={nodos.x}`: el JSX usa cada ref suelta y el recorrido recibe el grupo.
   const [nodos] = useState<NodosDemo>(() => ({
     raiz,
     app,
@@ -189,7 +142,7 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
         setPintura((antes) => ({
           modelo: copia,
           vista: vista.current,
-          entra: entrada && !quieto.current,
+          entra: entrada && !quieto(),
           version: antes.version + 1,
           aviso: aviso ?? antes.aviso,
         })),
@@ -210,7 +163,7 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
       if (foco === volver.current && volver.current?.hidden) avanzar.current?.focus({ preventScroll: true });
       // La explicación del paso actual siempre queda a la vista.
       if (raizActual && raizActual.getBoundingClientRect().top < altoCabecera()) {
-        raizActual.scrollIntoView({ block: 'start', behavior: quieto.current ? 'instant' : 'smooth' });
+        raizActual.scrollIntoView({ block: 'start', behavior: quieto() ? 'instant' : 'smooth' });
       }
     }
     function abrir(i: number) {
@@ -275,11 +228,25 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
     };
   });
 
-  const recorrido = useRecorrido({ textos, control: demo.control, nodos, reduce });
+  const recorrido = useRecorrido({ textos, control: demo.control, nodos, quieto });
   const { auto } = recorrido.ui;
 
   // Con la demo montada aparecen la sección y sus enlaces del menú y del hero.
   useEffect(() => marcarDemoLista(), []);
+
+  // Enlace profundo (/#demo): la sección nace con `hidden`, así que el navegador no pudo ir al fragmento al cargar.
+  // Cuando ya se ve y el modo inicial está pintado, se va al destino sin animación (respeta scroll-padding-top).
+  const lista = useDemoLista();
+  const mostrado = recorrido.ui.mostrar;
+  const alFragmento = useRef(false);
+  useEffect(() => {
+    if (!lista || !mostrado || alFragmento.current) return;
+    alFragmento.current = true;
+    const seccion = raiz.current?.closest('section');
+    const id = decodeURIComponent(location.hash.slice(1));
+    const destino = id ? document.getElementById(id) : null;
+    if (seccion && destino && seccion.contains(destino)) destino.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [lista, mostrado]);
 
   const { modelo: m, version, entra } = pintura;
   const pedido = pedidos[m.actual];

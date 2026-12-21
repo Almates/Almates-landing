@@ -25,7 +25,14 @@ async function leer(ruta) {
 }
 
 createServer(async (peticion, respuesta) => {
-  const { pathname } = new URL(peticion.url, 'http://local');
+  // Una ruta como `//` no es una URL válida para `new URL`: se responde 400 en lugar de tumbar el servidor.
+  let pathname;
+  try {
+    ({ pathname } = new URL(peticion.url, 'http://local'));
+  } catch {
+    respuesta.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
+    return respuesta.end('Petición incorrecta');
+  }
   const encontrado = await leer(pathname);
   if (encontrado) {
     respuesta.writeHead(200, { 'content-type': TIPOS[extname(encontrado.archivo)] ?? 'application/octet-stream' });

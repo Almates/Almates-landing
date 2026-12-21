@@ -46,20 +46,17 @@ export function useRecorrido({
   textos,
   control,
   nodos,
-  reduce,
+  quieto,
 }: {
   textos: DemoTextos;
   control: ControlDemo;
   nodos: NodosDemo;
-  reduce: boolean | null;
+  /** Movimiento reducido, leído en cada llamada como en la web estática. */
+  quieto: () => boolean;
 }) {
   const [ui, setUi] = useState<EstadoRecorrido>({ mostrar: false, auto: false, pausado: false, terminado: false });
   const [vuelos, setVuelos] = useState<Vuelo[]>([]);
   const manejadores = useRef<Manejadores>(null);
-  const quietoRef = useRef(false);
-  useEffect(() => {
-    quietoRef.current = Boolean(reduce);
-  }, [reduce]);
 
   useEffect(() => {
     const raiz = nodos.raiz.current;
@@ -112,7 +109,6 @@ export function useRecorrido({
     const contar = (segundos: number, alAvanzar: (t: number) => void = () => {}, ease: AnimationOptions['ease'] = 'linear') =>
       seguir(animate(0, 1, { duration: segundos, ease, onUpdate: alAvanzar }));
     const esperar = (segundos: number) => contar(segundos);
-    const quieto = () => quietoRef.current;
     const entrar = (que: Nodo | Nodo[], desde: Record<string, number> = { y: 14 }, opciones: AnimationOptions = {}) => {
       const cuadros: Record<string, number[]> = { opacity: [0, 1] };
       if (!quieto()) for (const clave in desde) cuadros[clave] = [desde[clave], clave.startsWith('scale') ? 1 : 0];
