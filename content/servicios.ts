@@ -1,5 +1,9 @@
 import type { IdCaso } from '@/content/sistemas';
+import type { TipoServicio } from '@/lib/navegacion';
 import type { Bilingue } from '@/lib/rutas';
+
+/** Fila de la tabla comparativa: etiqueta y dos columnas. */
+type Fila = [string, string, string];
 
 /** Las tres páginas de servicio. */
 export type IdServicio = 'software' | 'integracion' | 'automatizacion';
@@ -9,7 +13,7 @@ export interface Servicio {
   /** Nombre del servicio: miga de pan, JSON-LD y enlaces cruzados. */
   enlace: string;
   /** Valor de `?type=` del formulario de contacto. */
-  tipo: string;
+  tipo: TipoServicio;
   titulo: string;
   descripcion: string;
   /** `serviceType` del JSON-LD. */
@@ -23,7 +27,7 @@ export interface Servicio {
   tablaTitulo: string;
   tablaTexto: string;
   /** Primera fila = cabecera. La primera celda de la cabecera puede ir vacía. */
-  tabla: string[][];
+  tabla: [Fila, ...Fila[]];
   casos: IdCaso[];
   /** Texto de la tarjeta de la portada. */
   tarjeta: string;

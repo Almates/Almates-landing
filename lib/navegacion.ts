@@ -22,6 +22,9 @@ const SERVICIOS = [
   ['automatizacion', 'ai'],
 ] as const;
 
+/** Valores de `?type=` que el formulario de contacto reconoce desde una página de servicio. */
+export type TipoServicio = (typeof SERVICIOS)[number][1];
+
 /** Tipo de proyecto con el que el formulario de contacto llega preseleccionado desde cada página de servicio. */
 export function tipoDe(pagina: PaginaMarco): string | undefined {
   return SERVICIOS.find(([p]) => p === pagina)?.[1];
