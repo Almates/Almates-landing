@@ -670,3 +670,98 @@
     }
   }
 }
+
+/* Panal de logos de Tecnologías (components/portada/tecnologias.tsx, dist/styles.css). --paso es la distancia entre centros.
+   Los logos van en blanco y negro y recuperan su color con el cursor; «silueta» deja en negro liso los de un solo tono y
+   «matices» conserva los grises. Los hexágonos son pseudoelementos con SVG en línea, por eso no van como utilidades. */
+@layer components {
+  .panal {
+    container-type: inline-size;
+  }
+  .panal ul {
+    --columnas: 6;
+    --paso: calc(100cqw / var(--columnas));
+    display: grid;
+    grid-template-columns: repeat(calc(var(--columnas) * 2), 1fr);
+    grid-auto-rows: calc(var(--paso) * 0.866);
+    padding-block: calc(var(--paso) * 0.145);
+  }
+  .panal li {
+    position: relative;
+    grid-column-end: span 2;
+    display: grid;
+    place-items: center;
+  }
+  .panal li:nth-child(11n + 1) {
+    grid-column-start: 2;
+  }
+  .panal li::before,
+  .panal li::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--paso);
+    aspect-ratio: 100 / 115.47;
+    translate: -50% -50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115.47'%3E%3Cpath d='M50 4.6L95.5 31.17L95.5 84.3L50 110.87L4.5 84.3L4.5 31.17Z' fill='white' stroke='%23d3dde9' stroke-width='1' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100%;
+  }
+  .panal li::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115.47'%3E%3Cpath d='M50 4.6L95.5 31.17L95.5 84.3L50 110.87L4.5 84.3L4.5 31.17Z' fill='none' stroke='%230b1d39' stroke-width='1.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .panal img {
+    position: relative;
+    z-index: 1;
+    width: 38%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0.72) contrast(2.3);
+    transition:
+      filter 0.3s,
+      translate 0.45s var(--ease-salida);
+  }
+  .panal .matices img {
+    filter: grayscale(1) brightness(1) contrast(1.5);
+  }
+  .panal .silueta img {
+    filter: grayscale(1) brightness(0) contrast(1);
+  }
+  .panal .apaisado img {
+    width: 52%;
+  }
+  .panal span {
+    position: absolute;
+    z-index: 1;
+    bottom: 9%;
+    font-size: clamp(0.62rem, calc(var(--paso) * 0.105), 0.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .panal li:hover img {
+    filter: grayscale(0) brightness(1) contrast(1);
+    translate: 0 -20%;
+  }
+  .panal li:hover span,
+  .panal li:hover::after {
+    opacity: 1;
+  }
+  @media (max-width: 560px) {
+    /* Filas de 4 y 5 celdas. */
+    .panal ul {
+      --columnas: 5;
+    }
+    .panal li:nth-child(n) {
+      grid-column-start: auto;
+    }
+    .panal li:nth-child(9n + 1) {
+      grid-column-start: 2;
+    }
+  }
+}

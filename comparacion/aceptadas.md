@@ -14,3 +14,10 @@ Cada fila que supere la tolerancia y se dé por buena se apunta aquí: página, 
 
 - Sin diferencias pendientes. `#demo` (estado inicial con movimiento reducido, modo manual): 0,00–0,01 % en los cuatro anchos y las dos lenguas.
 - Comprobado aparte, fuera de `comparar:capturas`: el recorrido automático pausado en siete momentos de reposo (375, 768, 1280 y 1440 px, las dos lenguas, con la inclinación de `motion.js` anulada en las dos webs porque se migra en la Tarea 16) da 0,00–0,17 %; lo poco que difiere es la barra de avance del paso, que siempre se mueve y se pausa con unos milisegundos de diferencia. El modo manual paso a paso (avanzar, elegir opciones, cola, Atrás, Repetir, pasos de arriba y vistas del móvil) da 0,00–0,01 % con el mismo aviso para lectores de pantalla y el mismo foco.
+
+## Tareas 11, 12 y 13: Sistemas, servicios, usos, proyectos y tecnologías
+
+- `#services`, `#use-cases` y `#technologies` en `/` y `/es/`: 0,00 % en los cuatro anchos (tecnologías hasta 0,13 % en 1280 y 1440 px, por el antialiasing de los logos).
+- `#projects`: 0,00 % en los cuatro anchos.
+- Comprobado aparte: con ventana de 1280 × 900 y movimiento sin reducir, los cuatro pisos de Servicios se apilan pegajosos en las mismas posiciones que en `dist/` (cinco posiciones de desplazamiento).
+- Las capturas se hacen con `reducedMotion: 'reduce'`. La entrada del panal de tecnologías (`dist/motion.js`) y el desplazamiento de las ventanas de Servicios (`data-velocidad`) no se han portado todavía (Tarea 16): con movimiento reducido las dos webs muestran el mismo estado.

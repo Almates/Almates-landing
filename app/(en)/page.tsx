@@ -3,6 +3,7 @@ import { Demo } from '@/components/portada/demo';
 import { Hero } from '@/components/portada/hero';
 import { Proyectos } from '@/components/portada/proyectos';
 import { Servicios } from '@/components/portada/servicios';
+import { Tecnologias } from '@/components/portada/tecnologias';
 import { Usos } from '@/components/portada/usos';
 import { VIEWPORT_CLARO } from '@/lib/metadatos';
 
@@ -17,6 +18,7 @@ export default function Pagina() {
         <Servicios idioma="en" />
         <Usos idioma="en" />
         <Proyectos idioma="en" />
+        <Tecnologias idioma="en" />
       </main>
     </MarcoPagina>
   );
