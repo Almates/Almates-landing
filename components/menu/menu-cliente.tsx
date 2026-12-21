@@ -27,7 +27,7 @@ const TRANSICION =
   '[transition-property:--m-fondo,--m-panel,--m-tinta,--m-suave,--m-acento,--m-boton,--m-boton-tinta,--m-claro] duration-200 ease-linear';
 // Cabecera clara sobre la portada (dist/portada.css). Sin JavaScript va siempre en oscuro.
 const COLORES_CLARO =
-  'js:[--m-fondo:#fff0] js:[--m-panel:white] js:[--m-tinta:var(--color-marino)] js:[--m-suave:var(--color-marino)] ' +
+  'js:[--m-panel:white] js:[--m-tinta:var(--color-marino)] js:[--m-suave:var(--color-marino)] ' +
   'js:[--m-acento:var(--color-cobalto)] js:[--m-boton:var(--color-marino)] js:[--m-boton-tinta:white] js:[--m-claro:1]';
 
 export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca, panel, selector }: MenuClienteProps) {
@@ -120,10 +120,10 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
     <header
       ref={cabecera}
       className={cn(
-        'fixed inset-x-0 top-0 z-10 text-(color:--m-tinta) bg-(color:--m-fondo)',
+        'fixed inset-x-0 top-0 z-10 text-(color:--m-tinta) bg-(color:--m-fondo) [&_:focus-visible]:outline-(color:--m-acento)',
         COLORES_OSCURO,
         claro && COLORES_CLARO,
-        claro && desplegado && 'js:[--m-fondo:white]',
+        claro && (desplegado ? 'js:[--m-fondo:white]' : 'js:[--m-fondo:#fff0]'),
         abierto ? 'transition-none' : TRANSICION,
         noImprimir && 'print:hidden',
       )}
@@ -179,7 +179,7 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
             <button
               ref={servicios}
               className={cn(
-                'group/boton flex items-center gap-[0.35rem] max-[960px]:w-full max-[960px]:justify-between max-[960px]:text-[1.2rem]',
+                'nav-boton group/boton flex items-center gap-[0.35rem] max-[960px]:w-full max-[960px]:justify-between max-[960px]:text-[1.2rem]',
                 'py-[0.6rem] max-[960px]:py-[0.9rem] [font-weight:inherit] text-(color:--m-suave)',
                 '[background:linear-gradient(var(--m-acento),var(--m-acento))_0_calc(100%-0.3rem)/0_2px_no-repeat] max-[960px]:bg-none',
                 '[transition:background-size_0.35s_var(--ease-salida)]',

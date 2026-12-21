@@ -6,7 +6,7 @@ export const viewport = VIEWPORT_CLARO;
 export default function Pagina() {
   return (
     <MarcoPagina idioma="es" pagina="inicio">
-      <main>/es/</main>
+      <main id="contenido">/es/</main>
     </MarcoPagina>
   );
 }

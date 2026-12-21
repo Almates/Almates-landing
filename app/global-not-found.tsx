@@ -8,7 +8,7 @@ export default function GlobalNotFound() {
   return (
     <Documento idioma="en">
       <MarcoPagina idioma="en" pagina="perdida">
-        <main>404</main>
+        <main id="contenido">404</main>
       </MarcoPagina>
     </Documento>
   );

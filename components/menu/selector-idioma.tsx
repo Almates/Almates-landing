@@ -26,7 +26,7 @@ export function SelectorIdioma({
       href={href}
       hrefLang={idioma}
       lang={idioma}
-      data-idioma
+      data-idioma=""
       onClick={(evento) => {
         evento.currentTarget.hash = location.hash;
       }}
