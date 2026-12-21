@@ -221,7 +221,7 @@ export function PaginaServicio({ idioma, servicio }: { idioma: Idioma; servicio:
           </div>
         </section>
 
-        <section className="bg-marino py-(--band) text-white [&_:focus-visible]:outline-cielo">
+        <section className="bg-fondo-oscuro py-(--band) text-white [&_:focus-visible]:outline-cielo">
           <div className="frame">
             <h2>{comunes.proyectos}</h2>
             <div className="mt-[clamp(2rem,4vw,3.5rem)]">

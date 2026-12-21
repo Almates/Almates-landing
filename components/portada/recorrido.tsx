@@ -560,7 +560,7 @@ export function Mando({
               className={cn(
                 BOTON,
                 'max-[350px]:px-2 max-[350px]:text-[0.9rem]',
-                invita ? 'bg-cobalto text-white' : pulsado ? 'bg-marino text-white' : 'hover:bg-[#ffffff8c]',
+                invita ? 'bg-cobalto text-white' : pulsado ? 'bg-cobalto text-white' : 'hover:bg-[#ffffff8c]',
               )}
               value={valor}
               aria-pressed={pulsado}
@@ -594,7 +594,7 @@ export function Subtitulo({ ref, auto }: { ref: Ref<HTMLDivElement>; auto: boole
       ref={ref}
       className={cn(
         auto
-          ? 'grid h-[3.1rem] place-items-center bg-marino px-4 text-center text-[1.08rem] leading-[1.3] font-semibold tracking-[-0.015em] text-balance text-white max-[560px]:h-[3.6rem] max-[560px]:text-[1rem]'
+          ? 'grid h-[3.1rem] place-items-center bg-fondo-oscuro px-4 text-center text-[1.08rem] leading-[1.3] font-semibold tracking-[-0.015em] text-balance text-white max-[560px]:h-[3.6rem] max-[560px]:text-[1rem]'
           : 'hidden',
       )}
       aria-hidden="true"
@@ -630,7 +630,7 @@ export function Puntero({
       >
         <path d="M4 2.5 20 11l-7 2.3L9.6 20z" />
       </svg>
-      <span className="absolute top-[1.55rem] left-[1.1rem] rounded-[0.25rem] bg-marino px-[0.55rem] py-[0.15rem] text-[0.82rem] font-semibold whitespace-nowrap text-white in-[.arriba]:-top-10 in-[.arriba]:-left-8 in-[.arriba]:bg-cobalto">
+      <span className="absolute top-[1.55rem] left-[1.1rem] rounded-[0.25rem] bg-fondo-oscuro px-[0.55rem] py-[0.15rem] text-[0.82rem] font-semibold whitespace-nowrap text-white in-[.arriba]:-top-10 in-[.arriba]:-left-8 in-[.arriba]:bg-cobalto">
         {textos.puntero}
       </span>
     </div>

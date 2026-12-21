@@ -8,7 +8,7 @@ import { ENLACE_NAV } from './estilos';
 export interface MenuClienteProps {
   textos: { abrir: string; cerrar: string; navegacion: string; demo: string; servicios: string; usos: string; proyectos: string; proceso: string; contacto: string };
   hrefs: { demo: string; usos: string; proyectos: string; proceso: string; contacto: string };
-  /** Portada: la cabecera es clara arriba y oscura al bajar, y «Demo» se muestra cuando la demo está lista. */
+  /** Portada: la cabecera es transparente sobre el hero y oscura al bajar, y «Demo» se muestra cuando la demo está lista. */
   portada: boolean;
   /** La página es una de las de servicio: «Servicios» lleva `aria-current`. */
   dentro: boolean;
@@ -23,14 +23,13 @@ const cn = (...partes: (string | false)[]) => partes.filter(Boolean).join(' ');
 
 // Variables de color de la cabecera (dist/styles.css, .mast). Todo cambia a la vez con la transición de .mast.
 const COLORES_OSCURO =
-  '[--m-fondo:var(--color-marino)] [--m-panel:var(--color-marino)] [--m-tinta:white] [--m-suave:var(--color-suave)] ' +
-  '[--m-acento:var(--color-cielo)] [--m-boton:white] [--m-boton-tinta:var(--color-marino)] [--m-claro:0]';
+  '[--m-fondo:var(--color-fondo-oscuro)] [--m-panel:var(--color-fondo-oscuro)] [--m-tinta:white] [--m-suave:var(--color-suave)] ' +
+  '[--m-acento:var(--color-cielo)] [--m-boton:var(--color-cobalto)] [--m-boton-tinta:white] [--m-claro:0]';
 const TRANSICION =
   '[transition-property:--m-fondo,--m-panel,--m-tinta,--m-suave,--m-acento,--m-boton,--m-boton-tinta,--m-claro] duration-200 ease-linear';
-// Cabecera clara sobre la portada (dist/portada.css). Sin JavaScript va siempre en oscuro.
-const COLORES_CLARO =
-  'js:[--m-panel:white] js:[--m-tinta:var(--color-marino)] js:[--m-suave:var(--color-marino)] ' +
-  'js:[--m-acento:var(--color-cobalto)] js:[--m-boton:var(--color-marino)] js:[--m-boton-tinta:white] js:[--m-claro:1]';
+// Cabecera sobre el hero de la portada: transparente sobre el negro, con la tinta un poco más suave.
+// Sin JavaScript va siempre en oscuro.
+const COLORES_HERO = 'js:[--m-suave:#c8cad0]';
 
 export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca, panel, selector }: MenuClienteProps) {
   // El botón del móvil va oculto hasta que el script está listo (falso en el servidor, verdadero en el cliente).
@@ -149,7 +148,7 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
     };
   }, [portada]);
 
-  const claro = portada && !bajado && !abierto;
+  const sobreHero = portada && !bajado && !abierto;
 
   return (
     <header
@@ -157,8 +156,8 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
       className={cn(
         'fixed inset-x-0 top-0 z-10 text-(color:--m-tinta) bg-(color:--m-fondo) [&_:focus-visible]:outline-(color:--m-acento)',
         COLORES_OSCURO,
-        claro && COLORES_CLARO,
-        claro && (desplegado ? 'js:[--m-fondo:white]' : 'js:[--m-fondo:#fff0]'),
+        sobreHero && COLORES_HERO,
+        sobreHero && !desplegado && 'js:[--m-fondo:#0000]',
         abierto ? 'transition-none' : TRANSICION,
         noImprimir && 'print:hidden',
       )}
@@ -201,8 +200,10 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
           id="navigation"
           className={cn(
             'ml-auto mr-[clamp(1.5rem,3vw,3rem)] flex gap-[clamp(1.3rem,2.6vw,2.6rem)] text-[0.95rem] font-semibold',
+            // En la portada los enlaces van junto al logo y el idioma se aparta a la derecha, para dejar caer la luz.
+            portada && 'min-[961px]:ml-[clamp(2.5rem,4vw,4rem)] min-[961px]:flex-1 min-[961px]:items-center min-[961px]:[&>[data-idioma]]:ml-auto',
             'max-[960px]:absolute max-[960px]:inset-[100%_0_auto] max-[960px]:m-0 max-[960px]:grid max-[960px]:gap-0 max-[960px]:max-h-[calc(100svh-var(--bar))] max-[960px]:overflow-y-auto',
-            'max-[960px]:bg-marino max-[960px]:px-(--gutter) max-[960px]:pt-2 max-[960px]:pb-6 max-[960px]:border-y max-[960px]:border-(color:--line-dark)',
+            'max-[960px]:bg-fondo-oscuro max-[960px]:px-(--gutter) max-[960px]:pt-2 max-[960px]:pb-6 max-[960px]:border-y max-[960px]:border-(color:--line-dark)',
             'max-[960px]:shadow-[0_24px_40px_-12px_#00072899]',
             !abierto && 'js:max-[960px]:hidden',
           )}
@@ -269,7 +270,7 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
         <a
           href={hrefs.contacto}
           className={cn(
-            'nav-contact rounded-[0.375rem] bg-(color:--m-boton) px-[1.1rem] py-[0.62rem] text-[0.95rem] leading-[1.4] font-bold text-(color:--m-boton-tinta) hover:bg-(color:--m-acento)',
+            'nav-contact rounded-[0.375rem] bg-(color:--m-boton) px-[1.1rem] py-[0.62rem] text-[0.95rem] leading-[1.4] font-bold text-(color:--m-boton-tinta) hover:bg-[#1440c4]',
             'max-[960px]:ml-auto max-[960px]:px-[0.9rem] max-[960px]:py-[0.6rem] max-[960px]:text-[0.9rem]',
             'forced-colors:border forced-colors:border-current',
           )}

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./hero.css";
+@import "./proyectos.css";
 @source not "../dist";
 @source not "../paginas";
 @source not "../docs";
@@ -6,6 +8,7 @@
 
 @theme {
   --color-marino: #0b1d39;
+  --color-fondo-oscuro: #0c0c0e;
   --color-cobalto: #174edd;
   --color-cielo: #8ebeff;
   --color-pizarra: #465b73;
@@ -40,12 +43,12 @@
 @property --m-fondo {
   syntax: '<color>';
   inherits: true;
-  initial-value: #0b1d39;
+  initial-value: #0c0c0e;
 }
 @property --m-panel {
   syntax: '<color>';
   inherits: true;
-  initial-value: #0b1d39;
+  initial-value: #0c0c0e;
 }
 @property --m-tinta {
   syntax: '<color>';
@@ -65,12 +68,12 @@
 @property --m-boton {
   syntax: '<color>';
   inherits: true;
-  initial-value: #fff;
+  initial-value: #174edd;
 }
 @property --m-boton-tinta {
   syntax: '<color>';
   inherits: true;
-  initial-value: #0b1d39;
+  initial-value: #fff;
 }
 @property --m-claro {
   syntax: '<number>';
@@ -215,69 +218,6 @@
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
-  }
-}
-
-/* Sistema por capas del hero (components/portada/capas.tsx y capas-vivas.tsx, dist/portada.css).
-   --g separa las capas, --px y --py las giran y --e ajusta el tamaño de la escena. */
-@layer components {
-  .capas {
-    --ancho: 920px;
-    --alto: 430px;
-    --hueco: 232px;
-    --rx: 45;
-    --rz: -17;
-    --e: 0.8;
-  }
-  /* En pantallas bajas se reduce para que se vean las tres capas sin bajar. */
-  @media (max-width: 1320px), (max-height: 980px) {
-    .capas {
-      --e: 0.64;
-    }
-  }
-  @media (max-width: 1120px) {
-    .capas {
-      --e: 0.62;
-    }
-  }
-  @media (max-width: 1000px) {
-    .capas {
-      --e: min(0.62, tan(atan2(100vw, 1380px)));
-      --dx: -22px;
-    }
-  }
-  /* En el móvil quedan menos piezas, más grandes. */
-  @media (max-width: 720px) {
-    .capas {
-      --ancho: 400px;
-      --alto: 400px;
-      --hueco: 256px;
-      --rx: 40;
-      --rz: -11;
-      --e: min(1, tan(atan2(100vw, 590px)));
-      --dx: -5vw;
-    }
-  }
-  /* Espera a la animación de entrada (CapasVivas pone `lista`). Si el script fallara, la escena aparece igualmente. */
-  .js .capas:not(.lista) {
-    opacity: 0;
-    animation: mostrar 0.4s 2.5s forwards;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .js .capas:not(.lista) {
-      opacity: 1;
-    }
-  }
-}
-@keyframes mostrar {
-  to {
-    opacity: 1;
-  }
-}
-/* Pulso de luz que recorre los hilos del hero (components/portada/hilos.tsx). */
-@keyframes pulso {
-  to {
-    stroke-dashoffset: -130;
   }
 }
 
@@ -435,7 +375,7 @@
   }
   .cap-lado {
     color: white;
-    background: var(--color-marino);
+    background: var(--color-fondo-oscuro);
   }
   .cap-lado b {
     margin-bottom: 0.7rem;

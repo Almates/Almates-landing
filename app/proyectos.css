@@ -1,0 +1,235 @@
+/* Proyectos de la portada (components/portada/proyectos.tsx): tarjetas de grafito, cada una con su color, y la
+   pantalla clara sobre un foco de luz. El brillo que sigue al puntero y las pantallas vivas los mueve
+   components/portada/proyectos-vivos.tsx. */
+@layer components {
+  .proyectos {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: #0a0a0c;
+  }
+  /* Resplandor amplio y bajo, detrás de las tarjetas. */
+  .proyectos::before {
+    content: '';
+    position: absolute;
+    inset: auto -10% -30% -10%;
+    z-index: -1;
+    height: 70%;
+    background: radial-gradient(50% 60% at 50% 100%, #174edd40, #6d5cf21f 45%, #0000 75%);
+    pointer-events: none;
+  }
+  .proyectos h2 {
+    background: linear-gradient(180deg, #ffffff 35%, #aeb6c8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .proyectos .sistema {
+    --acento: #8ebeff;
+    --mx: 50%;
+    --my: 0%;
+    height: 27rem;
+    padding: 1.75rem 0 0 1.75rem;
+    border: 1px solid #ffffff17;
+    border-radius: 1.25rem;
+    color: white;
+    background:
+      radial-gradient(28rem circle at var(--mx) var(--my), color-mix(in srgb, var(--acento) 14%, #0000), #0000 70%),
+      radial-gradient(90% 55% at 0% 0%, color-mix(in srgb, var(--acento) 22%, #0000), #0000 70%),
+      radial-gradient(120% 60% at 60% 72%, color-mix(in srgb, var(--acento) 45%, #0000), #0000 65%),
+      linear-gradient(180deg, #18181d, #0f0f12);
+    box-shadow: 0 1px 0 #ffffff14 inset, 0 30px 60px -30px #000;
+    transition:
+      border-color 0.35s var(--ease-salida),
+      translate 0.45s var(--ease-salida),
+      opacity 0.7s var(--ease-salida);
+  }
+  .proyectos .sistema-integration {
+    --acento: #3b6cf5;
+  }
+  .proyectos .sistema-ai {
+    --acento: #9b85ff;
+  }
+  /* Borde que se enciende con el color de la tarjeta alrededor del puntero. */
+  .proyectos .sistema::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(16rem circle at var(--mx) var(--my), var(--acento), #0000 70%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-salida);
+    pointer-events: none;
+  }
+  .proyectos .sistema:hover::after,
+  .proyectos .sistema:focus-visible::after {
+    opacity: 1;
+  }
+  .proyectos .sistema:hover {
+    border-color: #ffffff26;
+    translate: 0 -4px;
+  }
+  /* Punto de color antes del título: la identidad de cada tarjeta. */
+  .proyectos .sistema h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: white;
+  }
+  .proyectos .sistema h3::before {
+    content: '';
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--acento);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 22%, #0000), 0 0 14px var(--acento);
+  }
+  .proyectos .sistema p {
+    color: #a9aeb9;
+  }
+  /* Flecha dentro de un botón redondo. */
+  .proyectos .sistema > .i {
+    top: 1.5rem;
+    right: 1.5rem;
+    box-sizing: content-box;
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0.5rem;
+    border: 1px solid #ffffff24;
+    border-radius: 50%;
+    color: white;
+    background: #ffffff0a;
+    transition:
+      transform 0.35s var(--ease-salida),
+      background 0.35s var(--ease-salida),
+      border-color 0.35s var(--ease-salida);
+  }
+  .proyectos .sistema:hover > .i {
+    transform: translateX(3px);
+    border-color: var(--acento);
+    background: color-mix(in srgb, var(--acento) 25%, #0000);
+  }
+  /* La pantalla clara descansa sobre el foco: un filo de luz del color de la tarjeta en su canto. */
+  .proyectos .sistema-pantalla {
+    margin-top: 1.6rem;
+    transition: translate 0.5s var(--ease-salida);
+  }
+  .proyectos .sistema-pantalla .cap {
+    position: relative;
+    border-radius: 0.75rem 0 0;
+    box-shadow:
+      0 0 0 1px #ffffff40,
+      0 -6px 30px -6px color-mix(in srgb, var(--acento) 70%, #0000),
+      0 30px 60px -20px #000;
+  }
+  .proyectos .sistema:hover .sistema-pantalla {
+    transform: none;
+    translate: -0.35rem -0.6rem;
+  }
+  .proyectos .sistemas-nota {
+    color: #8f949e;
+  }
+
+  /* Entrada escalonada al llegar a la sección. */
+  .js .proyectos .sistema {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+  .js .proyectos .sistema.visto {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(var(--n, 0) * 120ms);
+  }
+  .js .proyectos .sistema.visto:hover {
+    translate: 0 -4px;
+    transition-delay: 0s;
+  }
+
+  /* Pantallas vivas. */
+  .proyectos .cap-campo.escribe::after {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 1.05em;
+    margin-left: 1px;
+    vertical-align: -0.15em;
+    background: var(--color-cobalto);
+    animation: px-cursor 0.9s steps(1) infinite;
+  }
+  .proyectos .cap-campo.escribe {
+    color: var(--color-marino);
+    border-color: var(--color-cobalto);
+    box-shadow: 0 0 0 3px #174edd26;
+  }
+  .proyectos .cap-productos > div {
+    transition:
+      opacity 0.4s var(--ease-salida),
+      transform 0.4s var(--ease-salida);
+  }
+  .proyectos .cap-productos.filtra > div:not(.elegido) {
+    opacity: 0.3;
+  }
+  .proyectos .cap-productos > .elegido {
+    transform: translateY(-3px);
+  }
+  .proyectos .cap-productos > .elegido i {
+    box-shadow: 0 0 0 2px var(--color-cobalto);
+  }
+  .proyectos .cap tr {
+    transition: background 0.5s var(--ease-salida);
+  }
+  .proyectos .cap em {
+    transition:
+      color 0.4s,
+      background 0.4s;
+  }
+  .proyectos .cap em.cambia {
+    animation: px-salto 0.5s var(--ease-salida);
+  }
+  .proyectos .cap-correo li {
+    transition:
+      opacity 0.5s var(--ease-salida),
+      transform 0.5s var(--ease-salida),
+      background 0.5s var(--ease-salida);
+  }
+  .proyectos .cap-correo li.llega {
+    opacity: 0;
+    transform: translateY(-0.8rem);
+  }
+  .proyectos .cap-correo li em {
+    transition:
+      opacity 0.35s var(--ease-salida),
+      scale 0.35s var(--ease-salida);
+  }
+  .proyectos .cap-correo li.sin-clase em {
+    opacity: 0;
+    scale: 0.7;
+  }
+  @media (max-width: 900px) {
+    .proyectos .sistema {
+      height: 19rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .proyectos .sistema {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+@keyframes px-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes px-salto {
+  40% {
+    scale: 1.15;
+  }
+}

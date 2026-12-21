@@ -71,7 +71,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
         ))}
       </div>
     </Flotante>,
-    <Flotante key="api" className={`bg-marino text-white ${VENTANA}`} velocidad={0.07}>
+    <Flotante key="api" className={`bg-fondo-oscuro text-white ${VENTANA}`} velocidad={0.07}>
       <div className="text-base leading-normal">
         <Titulo>{api.titulo}</Titulo>
         <code className="mx-0 mt-0 mb-[0.8rem] block border-b border-(--line-dark) pb-[0.8rem] text-cielo [font:500_0.95rem/1.7_var(--font-mono)] whitespace-pre-wrap">
@@ -120,7 +120,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
   ];
 
   return (
-    <section className="bg-marino py-(--band) text-white" id="services" aria-labelledby="oferta">
+    <section className="bg-fondo-oscuro py-(--band) text-white" id="services" aria-labelledby="oferta">
       <div className="frame">
         <h2 className="mx-auto mb-[clamp(2.2rem,4.5vw,4rem)] max-w-[17em] text-center" id="oferta">
           {textos.titular}

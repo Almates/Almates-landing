@@ -409,7 +409,7 @@ export function ContactoCliente({
             {nota.texto}
           </p>
           <button
-            className="group inline-flex min-h-[3.1rem] items-center justify-center gap-[0.7rem] rounded-[0.5rem] bg-cobalto px-[1.45rem] py-[0.8rem] whitespace-nowrap text-white [font:var(--at-button)] transition-[background-color,color,border-color] duration-200 hover:bg-marino disabled:bg-pizarra! max-[720px]:flex-[1_1_auto] forced-colors:border forced-colors:border-current"
+            className="group inline-flex min-h-[3.1rem] items-center justify-center gap-[0.7rem] rounded-[0.5rem] bg-cobalto px-[1.45rem] py-[0.8rem] whitespace-nowrap text-white [font:var(--at-button)] transition-[background-color,color,border-color] duration-200 hover:bg-[#1440c4] disabled:bg-pizarra! max-[720px]:flex-[1_1_auto] forced-colors:border forced-colors:border-current"
             type="submit"
             disabled={enviando}
           >

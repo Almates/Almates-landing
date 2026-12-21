@@ -53,7 +53,7 @@ export function Pie({ idioma, pagina }: { idioma: Idioma; pagina: PaginaMarco })
   ];
 
   return (
-    <footer className={`bg-[#07142a] text-white ${pagina === 'inicio' ? '' : 'print:hidden'}`}>
+    <footer className={`bg-[#09090b] text-white ${pagina === 'inicio' ? '' : 'print:hidden'}`}>
       <div className="frame grid grid-cols-[minmax(15rem,1fr)_minmax(0,3fr)] gap-[3.5rem_clamp(2.5rem,6vw,6rem)] [padding-block:clamp(4rem,6.5vw,6rem)_2.2rem] leading-normal max-[1180px]:grid-cols-[minmax(0,1fr)] max-[700px]:gap-[2.75rem]">
         <div className="flex flex-col items-start">
           {/* Logotipo SVG estático: next/image no aporta nada en una exportación estática. El alto va fijo porque el preflight de Tailwind pone `height: auto`. */}

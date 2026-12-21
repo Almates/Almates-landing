@@ -321,7 +321,7 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
         onPointerOver={(evento) => demo.enlazar(evento.target, true)}
         onPointerLeave={(evento) => demo.enlazar(evento.target, false)}
       >
-        <div className="flex items-center justify-between gap-[1.1rem] bg-marino px-6 py-[0.6rem] text-white">
+        <div className="flex items-center justify-between gap-[1.1rem] bg-fondo-oscuro px-6 py-[0.6rem] text-white">
           <b>{formatear(textos.pie.titulo, pedido.id)}</b>
           <div className="rounded-2xl border border-[#ffffff3d] px-[0.65rem] py-[0.2rem] text-[0.82rem]">{textos.app.ejemplo}</div>
         </div>
@@ -404,7 +404,7 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
                   type="button"
                   className={cn(
                     'min-h-11 flex-1 rounded-[0.375rem] font-semibold',
-                    pintura.vista === valor && 'bg-marino text-white',
+                    pintura.vista === valor && 'bg-cobalto text-white',
                   )}
                   value={valor}
                   aria-pressed={pintura.vista === valor}
@@ -484,7 +484,7 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
           <button
             ref={avanzar}
             type="button"
-            className={cn(BOTON_PIE, 'inline-flex bg-cobalto text-white hover:bg-marino max-[560px]:flex-1')}
+            className={cn(BOTON_PIE, 'inline-flex bg-cobalto text-white hover:bg-[#1440c4] max-[560px]:flex-1')}
             onClick={demo.avanzar}
           >
             <span>{accion}</span>
