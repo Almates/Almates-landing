@@ -35,3 +35,5 @@ Cambio de diseño aprobado aparte, después de migrar las secciones: ya no se co
 - `header` en la portada: sobre el hero va oscura y transparente, con el logo blanco y el botón de contacto azul.
 - `#projects`: tarjetas de grafito con su color, brillo que sigue al puntero, entrada al asomar y pantallas que trabajan solas. Difiere entera.
 - Fondos que eran azul marino (`#0b1d39`, `#07142a`) pasan a negro y gris: servicios, barra de la demo y del recorrido, menú del móvil, panel lateral de las pantallas de sistemas, bloque oscuro de las páginas de servicio y pie. Los botones y los estados pulsados pasan de marino a azul (`#174edd`, `#1440c4` al pasar por encima). Difieren en esas zonas.
+- `#demo` ya no existe: la demo de pedidos se quitó de la portada junto con su enlace «Demo» del menú. El segundo botón del hero lleva ahora a Usos («Ver qué automatizamos»).
+- `#use-cases` va justo después del hero y es una rejilla de seis tarjetas oscuras con mini interfaces animadas, sobre fondo claro. Difiere entera.

@@ -86,7 +86,6 @@ export function Menu({ idioma, pagina }: { idioma: Idioma; pagina: PaginaMarco }
       <MenuCliente
         textos={t}
         hrefs={{
-          demo: `${inicio}#demo`,
           usos: `${inicio}#use-cases`,
           proyectos: `${inicio}#projects`,
           proceso: `${inicio}#process`,

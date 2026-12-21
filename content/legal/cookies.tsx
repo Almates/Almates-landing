@@ -39,7 +39,6 @@ export const cookies: Bilingue<PaginaLegal> = {
               </table>
             </div>
             <p>{MIDE ? 'Las tipografías y las imágenes están en nuestra propia web. El único archivo que se pide a otro servicio es el de Umami.' : 'Las tipografías, las imágenes y los programas que usa la página están en nuestra propia web. No se piden a otros servicios.'}</p>
-            <p>La demo tampoco guarda nada. Al recargar la página vuelve a empezar.</p>
           </>
         ),
       },
@@ -99,7 +98,6 @@ export const cookies: Bilingue<PaginaLegal> = {
               </table>
             </div>
             <p>{MIDE ? 'The fonts and images are on our own website. The only file requested from another service is Umami’s.' : 'The fonts, images and scripts the page uses are on our own website. Nothing is requested from other services.'}</p>
-            <p>The demo doesn’t store anything either. It starts over when you reload the page.</p>
           </>
         ),
       },

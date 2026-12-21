@@ -4,9 +4,8 @@ import { enlaces } from '@/content/enlaces';
 import { hero } from '@/content/hero';
 import { type Idioma } from '@/lib/rutas';
 import { Cascada } from './cascada';
-import { EnlaceDemo } from './enlace-demo';
 
-// Los dos enlaces del hero: botón azul y enlace a la demo en cristal oscuro.
+// Los dos enlaces del hero: botón azul al contacto y enlace a Usos en cristal oscuro.
 const ENLACE =
   'inline-flex min-h-[3.35rem] items-center justify-center gap-[0.7rem] rounded-[0.375rem] px-[1.45rem] py-[0.8rem] ' +
   '[font:var(--at-button)] transition-[background-color,color,border-color] duration-200 forced-colors:border forced-colors:border-solid forced-colors:border-current';
@@ -70,11 +69,12 @@ export function Hero({ idioma }: { idioma: Idioma }) {
             {textos.cta}{' '}
             <Icono id="i-derecha" className="transition-transform duration-300 ease-salida group-hover:translate-x-[3px]" />
           </a>
-          <EnlaceDemo
-            className={`demo-link border border-solid border-[#ffffff2e] bg-[#ffffff0a] text-white hover:border-[#ffffff66] hover:bg-[#ffffff14] ${ENLACE}`}
+          <a
+            className={`border border-solid border-[#ffffff2e] bg-[#ffffff0a] text-white hover:border-[#ffffff66] hover:bg-[#ffffff14] ${ENLACE}`}
+            href="#use-cases"
           >
-            {textos.demo}
-          </EnlaceDemo>
+            {textos.usos}
+          </a>
         </div>
       </div>
 

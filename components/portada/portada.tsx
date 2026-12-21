@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { DatosEstructurados } from '@/components/datos-estructurados';
 import { MarcoPagina } from '@/components/marco-pagina';
 import { Contacto } from '@/components/portada/contacto';
-import { Demo } from '@/components/portada/demo';
+import { EnlaceProfundo } from '@/components/portada/enlace-profundo';
 import { Garantias } from '@/components/portada/garantias';
 import { Hero } from '@/components/portada/hero';
 import { Preguntas } from '@/components/portada/preguntas';
@@ -63,22 +63,22 @@ function datosPortada(idioma: Idioma) {
   };
 }
 
-/** La portada completa: cabecera, las diez secciones y pie. */
+/** La portada completa: cabecera, las nueve secciones y pie. */
 export function Portada({ idioma }: { idioma: Idioma }) {
   return (
     <MarcoPagina idioma={idioma} pagina="inicio">
       <DatosEstructurados datos={datosPortada(idioma)} />
       <main id="contenido">
         <Hero idioma={idioma} />
-        <Demo idioma={idioma} />
-        <Servicios idioma={idioma} />
         <Usos idioma={idioma} />
+        <Servicios idioma={idioma} />
         <Proyectos idioma={idioma} />
         <Tecnologias idioma={idioma} />
         <Proceso idioma={idioma} />
         <Garantias idioma={idioma} />
         <Preguntas idioma={idioma} />
         <Contacto idioma={idioma} />
+        <EnlaceProfundo />
       </main>
     </MarcoPagina>
   );

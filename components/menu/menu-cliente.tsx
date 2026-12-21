@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { alCuadro } from '@/lib/cuadro-scroll';
-import { useDemoLista } from '@/lib/demo-lista';
 import { ENLACE_NAV } from './estilos';
 
 export interface MenuClienteProps {
-  textos: { abrir: string; cerrar: string; navegacion: string; demo: string; servicios: string; usos: string; proyectos: string; proceso: string; contacto: string };
-  hrefs: { demo: string; usos: string; proyectos: string; proceso: string; contacto: string };
-  /** Portada: la cabecera es transparente sobre el hero y oscura al bajar, y «Demo» se muestra cuando la demo está lista. */
+  textos: { abrir: string; cerrar: string; navegacion: string; servicios: string; usos: string; proyectos: string; proceso: string; contacto: string };
+  hrefs: { usos: string; proyectos: string; proceso: string; contacto: string };
+  /** Portada: la cabecera es transparente sobre el hero y oscura al bajar. */
   portada: boolean;
   /** La página es una de las de servicio: «Servicios» lleva `aria-current`. */
   dentro: boolean;
@@ -38,8 +37,6 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
     () => true,
     () => false,
   );
-  // En la portada, «Demo» aparece cuando la demo está montada (antes lo hacía dist/demo.js).
-  const demoLista = useDemoLista();
   const [abierto, setAbierto] = useState(false);
   const [desplegado, setDesplegado] = useState(false);
   const [bajado, setBajado] = useState(false);
@@ -208,9 +205,6 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
             !abierto && 'js:max-[960px]:hidden',
           )}
         >
-          <a href={hrefs.demo} className={cn(ENLACE_NAV, portada && 'nav-demo')} hidden={portada && !demoLista}>
-            {textos.demo}
-          </a>
           <div className="nav-grupo" ref={grupo}>
             <button
               ref={servicios}

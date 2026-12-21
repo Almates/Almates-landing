@@ -7,10 +7,10 @@ import { type Bilingue, ruta } from '@/lib/rutas';
 export const terminos: Bilingue<PaginaLegal> = {
   es: {
     titulo: 'Términos de uso',
-    descripcion: 'Condiciones de uso de la web de Almates: qué es la demo, qué valor tiene la información y qué puedes hacer con el contenido.',
+    descripcion: 'Condiciones de uso de la web de Almates: qué son las pantallas de ejemplo, qué valor tiene la información y qué puedes hacer con el contenido.',
     resumen: [
       'La web informa sobre nuestros servicios. No es un contrato ni una oferta cerrada.',
-      'La demo usa datos inventados.',
+      'Las pantallas de ejemplo usan datos inventados.',
       'Cada proyecto se acuerda aparte, por escrito.',
     ],
     secciones: [
@@ -36,10 +36,10 @@ export const terminos: Bilingue<PaginaLegal> = {
       },
       {
         id: 'demo',
-        titulo: 'La demo y los proyectos',
+        titulo: 'Los ejemplos y los proyectos',
         contenido: (
           <>
-            <p>La demo es una simulación. Las empresas, personas, pedidos y precios que aparecen son inventados, y no se envía ningún correo ni se usa un modelo de inteligencia artificial real.</p>
+            <p>Las pantallas que muestran cómo trabaja un sistema son simulaciones. Las empresas, personas, pedidos, facturas y precios que aparecen son inventados, y no se envía ningún correo ni se usa un modelo de inteligencia artificial real.</p>
             <p>Los proyectos se describen por tipo de sistema y sin nombrar a los clientes, por confidencialidad. Sus pantallas están recreadas con datos de ejemplo. Lo que conseguimos en un proyecto no garantiza el mismo resultado en otro.</p>
           </>
         ),
@@ -49,7 +49,7 @@ export const terminos: Bilingue<PaginaLegal> = {
         titulo: 'Qué puedes hacer',
         contenido: (
           <>
-            <p>Puedes visitar la web, probar la demo, enlazarla y compartirla. No puedes:</p>
+            <p>Puedes visitar la web, enlazarla y compartirla. No puedes:</p>
             <ul>
               <li>Intentar entrar en zonas o sistemas sin permiso, o hacer que la web deje de funcionar.</li>
               <li>Usar el formulario para enviar publicidad, contenido ilegal o datos de otra persona sin su permiso.</li>
@@ -110,10 +110,10 @@ export const terminos: Bilingue<PaginaLegal> = {
   },
   en: {
     titulo: 'Terms of use',
-    descripcion: 'Terms for using the Almates website: what the demo is, how far you can rely on the information and what you can do with the content.',
+    descripcion: 'Terms for using the Almates website: what the sample screens are, how far you can rely on the information and what you can do with the content.',
     resumen: [
       'The website provides information about our services. It is not a contract or a binding offer.',
-      'The demo uses made-up data.',
+      'The sample screens use made-up data.',
       'Each project is agreed separately, in writing.',
     ],
     secciones: [
@@ -139,10 +139,10 @@ export const terminos: Bilingue<PaginaLegal> = {
       },
       {
         id: 'demo',
-        titulo: 'The demo and the projects',
+        titulo: 'The examples and the projects',
         contenido: (
           <>
-            <p>The demo is a simulation. The companies, people, orders and prices shown are made up, no email is sent and no real artificial intelligence model is used.</p>
+            <p>The screens that show how a system works are simulations. The companies, people, orders, invoices and prices shown are made up, no email is sent and no real artificial intelligence model is used.</p>
             <p>Projects are described by type of system and without naming the clients, for confidentiality. Their screens are recreated with sample data. What we achieve in one project does not guarantee the same result in another.</p>
           </>
         ),
@@ -152,7 +152,7 @@ export const terminos: Bilingue<PaginaLegal> = {
         titulo: 'What you can do',
         contenido: (
           <>
-            <p>You can visit the website, try the demo, link to it and share it. You may not:</p>
+            <p>You can visit the website, link to it and share it. You may not:</p>
             <ul>
               <li>Try to access areas or systems without permission, or make the website stop working.</li>
               <li>Use the form to send advertising, illegal content or someone else’s data without their permission.</li>

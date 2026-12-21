@@ -12,7 +12,8 @@ export interface HeroTextos {
   titulo: { linea1: string; linea2: string; resalte: string };
   lead: string;
   cta: string;
-  demo: string;
+  /** Segundo botón: lleva a Usos (#use-cases). */
+  usos: string;
   /** Ventana de la aplicación bajo los textos. Es decorativa: los colores de áreas y avisos van en el componente. */
   ventana: {
     app: string;
@@ -49,7 +50,7 @@ export const hero: Bilingue<HeroTextos> = {
     titulo: { linea1: 'Un solo equipo,', linea2: 'de la interfaz', resalte: 'a los datos.' },
     lead: 'Creamos aplicaciones a medida, conectamos tus sistemas e integramos IA para que tu equipo deje de copiar datos a mano.',
     cta: 'Cuéntanos tu proyecto',
-    demo: 'Probar la demo',
+    usos: 'Ver qué automatizamos',
     ventana: {
       app: 'Hoy',
       nav: ['Hoy', 'Agenda', 'Clientes', 'Mensajes'],
@@ -96,7 +97,7 @@ export const hero: Bilingue<HeroTextos> = {
     titulo: { linea1: 'One team,', linea2: 'from interface', resalte: 'to data.' },
     lead: 'We build custom applications, connect your systems and integrate AI so your team can stop copying data by hand.',
     cta: 'Tell us about your project',
-    demo: 'Try the demo',
+    usos: 'See what we automate',
     ventana: {
       app: 'Today',
       nav: ['Today', 'Schedule', 'Customers', 'Messages'],

@@ -6,7 +6,6 @@ export interface MenuTextos {
   abrir: string;
   cerrar: string;
   navegacion: string;
-  demo: string;
   servicios: string;
   usos: string;
   proyectos: string;
@@ -22,7 +21,6 @@ export const menu: Bilingue<MenuTextos> = {
     abrir: 'Abrir menú',
     cerrar: 'Cerrar menú',
     navegacion: 'Principal',
-    demo: 'Demo',
     servicios: 'Servicios',
     usos: 'Usos',
     proyectos: 'Proyectos',
@@ -36,7 +34,6 @@ export const menu: Bilingue<MenuTextos> = {
     abrir: 'Open menu',
     cerrar: 'Close menu',
     navegacion: 'Main',
-    demo: 'Demo',
     servicios: 'Services',
     usos: 'Use cases',
     proyectos: 'Projects',
