@@ -30,6 +30,11 @@
    tabla y el pie se queda a la vista. Es la media query `(max-width: 1180px), (max-height: 840px)` de dist/demo.css. */
 @custom-variant apretado (@media (max-width: 1180px), (max-height: 840px));
 
+/* Servicios de la portada (components/portada/servicios.tsx): los cuatro paneles se apilan pegajosos solo con ventana
+   alta y sin movimiento reducido. Es la media query `(min-width: 961px) and (min-height: 810px) and
+   (prefers-reduced-motion: no-preference)` de dist/styles.css. */
+@custom-variant apilado (@media (min-width: 961px) and (min-height: 810px) and (prefers-reduced-motion: no-preference));
+
 /* Variables de color de la cabecera (components/menu/menu-cliente.tsx). Registradas para poder animarlas
    a la vez: la cabecera es la única que lleva transición y todo lo de dentro hereda estos colores. */
 @property --m-fondo {
@@ -334,6 +339,21 @@
    con los colores y la fuente mono de @theme. Lo propio de cada contexto (.sistema-pantalla en la portada, .entrada en las
    páginas de servicio) se escribe en el componente que lo usa. */
 @layer components {
+  /* Tarjetas de proyectos (components/portada/proyectos.tsx): como en dist/styles.css, `.sistema p` alcanza también a los
+     párrafos de las pantallas y va antes que las reglas de .cap-*, que ganan donde definen lo mismo. */
+  .sistema p {
+    min-height: 3em;
+    margin-top: 0.5rem;
+    padding-right: 1.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  @media (max-width: 900px) {
+    .sistema p {
+      min-height: 0;
+    }
+  }
   .cap {
     display: grid;
     width: 100%;

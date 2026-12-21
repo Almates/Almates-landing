@@ -1,6 +1,9 @@
 import { MarcoPagina } from '@/components/marco-pagina';
 import { Demo } from '@/components/portada/demo';
 import { Hero } from '@/components/portada/hero';
+import { Proyectos } from '@/components/portada/proyectos';
+import { Servicios } from '@/components/portada/servicios';
+import { Usos } from '@/components/portada/usos';
 import { VIEWPORT_CLARO } from '@/lib/metadatos';
 
 export const viewport = VIEWPORT_CLARO;
@@ -11,6 +14,9 @@ export default function Pagina() {
       <main id="contenido">
         <Hero idioma="es" />
         <Demo idioma="es" />
+        <Servicios idioma="es" />
+        <Usos idioma="es" />
+        <Proyectos idioma="es" />
       </main>
     </MarcoPagina>
   );
