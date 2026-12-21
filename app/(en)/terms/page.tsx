@@ -1,3 +1,8 @@
+import { MarcoPagina } from '@/components/marco-pagina';
 export default function Pagina() {
-  return <main>/terms.html</main>;
+  return (
+    <MarcoPagina idioma="en" pagina="terminos">
+      <main>/terms.html</main>
+    </MarcoPagina>
+  );
 }

@@ -1,3 +1,8 @@
+import { MarcoPagina } from '@/components/marco-pagina';
 export default function Pagina() {
-  return <main>/cookies.html</main>;
+  return (
+    <MarcoPagina idioma="en" pagina="cookies">
+      <main>/cookies.html</main>
+    </MarcoPagina>
+  );
 }

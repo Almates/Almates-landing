@@ -1,7 +1,12 @@
+import { MarcoPagina } from '@/components/marco-pagina';
 import { VIEWPORT_CLARO } from '@/lib/metadatos';
 
 export const viewport = VIEWPORT_CLARO;
 
 export default function Pagina() {
-  return <main>/es/</main>;
+  return (
+    <MarcoPagina idioma="es" pagina="inicio">
+      <main>/es/</main>
+    </MarcoPagina>
+  );
 }

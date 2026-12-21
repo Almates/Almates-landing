@@ -23,6 +23,52 @@
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Variante `js:` para lo que solo vale con JavaScript: la clase `js` la pone un script de <head> antes de pintar. */
+@custom-variant js (.js &);
+
+/* Variables de color de la cabecera (components/menu/menu-cliente.tsx). Registradas para poder animarlas
+   a la vez: la cabecera es la única que lleva transición y todo lo de dentro hereda estos colores. */
+@property --m-fondo {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1d39;
+}
+@property --m-panel {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1d39;
+}
+@property --m-tinta {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff;
+}
+@property --m-suave {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #d3def0;
+}
+@property --m-acento {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8ebeff;
+}
+@property --m-boton {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff;
+}
+@property --m-boton-tinta {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b1d39;
+}
+@property --m-claro {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 @layer base {
   :root {
     --line-dark: rgba(174, 200, 255, 0.2);
@@ -37,6 +83,12 @@
     --at-label: 500 0.8125rem/1.125rem var(--font-mono);
     scroll-behavior: smooth;
     scroll-padding-top: var(--bar);
+  }
+  /* La cabecera es más baja en móvil (antes en el bloque de 960px de dist/styles.css). */
+  @media (max-width: 960px) {
+    :root {
+      --bar: 4rem;
+    }
   }
   @media (max-width: 47.99rem) {
     :root {
@@ -121,5 +173,28 @@
   /* Contenedor del sprite de símbolos (components/sprite.tsx). */
   .sprite {
     position: absolute;
+  }
+}
+
+/* Cabecera sin JavaScript: el desplegable de Servicios se abre con el ratón o el foco (components/menu/menu-cliente.tsx).
+   Va fuera de las capas para ganar a las utilidades del desplegable. */
+@media (min-width: 961px) {
+  html:not(.js) .nav-grupo:is(:hover, :focus-within) .desplegable {
+    visibility: visible;
+    clip-path: inset(0);
+    transition:
+      clip-path 0.35s var(--ease-salida),
+      visibility 0s;
+  }
+}
+
+/* Quien lo pide no ve transiciones ni animaciones (dist/styles.css). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

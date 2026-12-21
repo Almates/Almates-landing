@@ -37,6 +37,24 @@ const seccion = opcion('seccion');
 const navegador = await chromium.launch();
 const contexto = await navegador.newContext({ reducedMotion: 'reduce', deviceScaleFactor: 1 });
 
+// Para comparar una sección suelta: quita lo fijo que no sea la sección (la cabecera y el enlace de salto se pintan encima
+// de las capturas más altas que la ventana) y suma a la sección la fracción que le falta a su posición para ser entera,
+// de modo que el texto se rasterice igual aunque lo que hay encima de ella en cada web (p. ej. una sección sin migrar) mida distinto.
+async function prepararSeccion(pagina) {
+  await pagina.evaluate((selector) => {
+    const el = document.querySelector(selector);
+    for (const nodo of document.querySelectorAll('body *')) {
+      if (nodo === el || el.contains(nodo) || nodo.contains(el)) continue;
+      if (getComputedStyle(nodo).position === 'fixed') nodo.style.setProperty('display', 'none', 'important');
+    }
+    const y = el.getBoundingClientRect().top + scrollY;
+    const margen = parseFloat(getComputedStyle(el).marginTop) || 0;
+    el.style.marginTop = `${margen + Math.ceil(y) - y}px`;
+    // Sin esto, en páginas muy largas la captura de la última sección sale cortada.
+    el.scrollIntoView({ block: 'end', behavior: 'instant' });
+  }, seccion);
+}
+
 async function capturar(base, ruta, ancho) {
   const pagina = await contexto.newPage();
   await pagina.setViewportSize({ width: ancho, height: 900 });
@@ -58,6 +76,7 @@ async function capturar(base, ruta, ancho) {
   }
   await pagina.evaluate(() => document.fonts.ready);
   await pagina.addStyleTag({ content: OCULTAR });
+  if (seccion) await prepararSeccion(pagina);
   const imagen = seccion
     ? await pagina.locator(seccion).first().screenshot()
     : await pagina.screenshot({ fullPage: true });

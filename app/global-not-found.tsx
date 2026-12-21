@@ -1,4 +1,5 @@
 import { VIEWPORT_OSCURO } from '@/lib/metadatos';
+import { MarcoPagina } from '@/components/marco-pagina';
 import { Documento } from '@/components/documento';
 
 export const viewport = VIEWPORT_OSCURO;
@@ -6,7 +7,9 @@ export const viewport = VIEWPORT_OSCURO;
 export default function GlobalNotFound() {
   return (
     <Documento idioma="en">
-      <main>404</main>
+      <MarcoPagina idioma="en" pagina="perdida">
+        <main>404</main>
+      </MarcoPagina>
     </Documento>
   );
 }
