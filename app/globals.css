@@ -224,21 +224,6 @@
    con los colores y la fuente mono de @theme. Lo propio de cada contexto (.sistema-pantalla en la portada, .entrada en las
    páginas de servicio) se escribe en el componente que lo usa. */
 @layer components {
-  /* Tarjetas de proyectos (components/portada/proyectos.tsx): `.sistema p` alcanza también a los
-     párrafos de las pantallas y va antes que las reglas de .cap-*, que ganan donde definen lo mismo. */
-  .sistema p {
-    min-height: 3em;
-    margin-top: 0.5rem;
-    padding-right: 1.75rem;
-    font-size: 1rem;
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-  @media (max-width: 900px) {
-    .sistema p {
-      min-height: 0;
-    }
-  }
   .cap {
     display: grid;
     width: 100%;

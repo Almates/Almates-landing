@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 
+type Turno = (ms: number) => Promise<void>;
+
 /**
- * Movimiento de la sección de proyectos: cada tarjeta entra al asomar, un brillo de su color sigue al puntero
- * (`--mx`, `--my`) y las tres pantallas trabajan solas mientras la sección está a la vista. Los textos que usa
- * salen de las propias pantallas, así que vale para los dos idiomas. Con movimiento reducido solo queda el brillo.
+ * Movimiento de la sección de proyectos: el escaparate entra al asomar y la pantalla de la pestaña activa trabaja sola
+ * mientras la sección está a la vista; las demás esperan quietas. Los textos que usa salen de las propias pantallas,
+ * así que vale para los dos idiomas. Con movimiento reducido el escaparate aparece sin más y las pantallas no se mueven.
  */
 export function ProyectosVivos() {
   const ancla = useRef<HTMLSpanElement>(null);
@@ -13,33 +15,22 @@ export function ProyectosVivos() {
   useEffect(() => {
     const seccion = ancla.current?.closest('section');
     if (!seccion) return;
-    const tarjetas = [...seccion.querySelectorAll<HTMLElement>('.sistema')];
     const limpiezas: (() => void)[] = [];
 
-    tarjetas.forEach((tarjeta, n) => {
-      tarjeta.style.setProperty('--n', String(n));
-      const mover = (e: PointerEvent) => {
-        const r = tarjeta.getBoundingClientRect();
-        tarjeta.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        tarjeta.style.setProperty('--my', `${e.clientY - r.top}px`);
-      };
-      tarjeta.addEventListener('pointermove', mover);
-      limpiezas.push(() => tarjeta.removeEventListener('pointermove', mover));
-    });
-
-    // Entrada: cada tarjeta al asomar (en el móvil van una debajo de otra).
-    const entrada = new IntersectionObserver(
-      (cambios) => {
-        for (const c of cambios) {
-          if (!c.isIntersecting) continue;
+    // Entrada del escaparate al asomar.
+    const escaparate = seccion.querySelector('.esc');
+    if (escaparate) {
+      const entrada = new IntersectionObserver(
+        ([c]) => {
+          if (!c.isIntersecting) return;
           c.target.classList.add('visto');
-          entrada.unobserve(c.target);
-        }
-      },
-      { threshold: 0.15 },
-    );
-    tarjetas.forEach((t) => entrada.observe(t));
-    limpiezas.push(() => entrada.disconnect());
+          entrada.disconnect();
+        },
+        { threshold: 0.15 },
+      );
+      entrada.observe(escaparate);
+      limpiezas.push(() => entrada.disconnect());
+    }
 
     let visible = false;
     let vivo = true;
@@ -47,21 +38,24 @@ export function ProyectosVivos() {
     vista.observe(seccion);
     limpiezas.push(() => vista.disconnect());
 
-    // Cada bucle espera mientras la sección no se ve y se corta al desmontar.
+    // Cada bucle espera mientras la sección no se ve o su panel no es el activo, y se corta al desmontar.
     const espera = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-    const turno = async (ms: number) => {
-      await espera(ms);
-      while (vivo && !visible) await espera(400);
-      if (!vivo) throw new Error('fin');
-    };
+    const turnoDe =
+      (panel: Element | null): Turno =>
+      async (ms) => {
+        await espera(ms);
+        while (vivo && !(visible && panel?.hasAttribute('data-activo'))) await espera(300);
+        if (!vivo) throw new Error('fin');
+      };
     // Con movimiento reducido las pantallas se quedan quietas.
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const bucle = (paso: () => Promise<void>, restaurar: () => void) => {
-      if (quieto) return;
+    const bucle = (pantalla: Element | null, paso: (turno: Turno) => Promise<void>, restaurar: () => void) => {
+      if (quieto || !pantalla) return;
       limpiezas.push(restaurar);
+      const turno = turnoDe(pantalla.closest('.esc-panel'));
       (async () => {
         try {
-          for (;;) await paso();
+          for (;;) await paso(turno);
         } catch {
           // Desmontado: el estado original ya se ha restaurado.
         }
@@ -81,7 +75,7 @@ export function ProyectosVivos() {
         rejilla.classList.remove('filtra');
         productos.forEach((p) => p.classList.remove('elegido'));
       };
-      bucle(async () => {
+      bucle(campo, async (turno) => {
         await turno(0);
         const elegido = productos[n];
         n = (n + 1) % productos.length;
@@ -113,7 +107,7 @@ export function ProyectosVivos() {
         marca.classList.remove('si', 'cambia');
         filas.forEach((f) => f.classList.toggle('on', f === encendida));
       };
-      bucle(async () => {
+      bucle(pendiente, async (turno) => {
         await turno(0);
         filas.forEach((f) => f.classList.toggle('on', f === pendiente));
         await turno(1400);
@@ -133,7 +127,7 @@ export function ProyectosVivos() {
     const correos = [...seccion.querySelectorAll<HTMLElement>('.cap-correo li')];
     if (correos.length) {
       const restaurar = () => correos.forEach((li) => li.classList.remove('llega', 'sin-clase'));
-      bucle(async () => {
+      bucle(correos[0], async (turno) => {
         await turno(0);
         correos.forEach((li) => li.classList.add('llega', 'sin-clase'));
         await turno(500);

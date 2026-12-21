@@ -1,5 +1,5 @@
-/* Proyectos de la portada (components/portada/proyectos.tsx): tarjetas de grafito, cada una con su color, y la
-   pantalla clara sobre un foco de luz. El brillo que sigue al puntero y las pantallas vivas los mueve
+/* Proyectos de la portada (components/portada/proyectos.tsx y escaparate.tsx): escaparate con pestañas y una ventana
+   de grafito con la pantalla clara sobre un foco de luz del color de la pestaña. Las pantallas vivas las mueve
    components/portada/proyectos-vivos.tsx. */
 @layer components {
   .proyectos {
@@ -8,7 +8,7 @@
     overflow: clip;
     background: #0a0a0c;
   }
-  /* Resplandor amplio y bajo, detrás de las tarjetas. */
+  /* Resplandor amplio y bajo, detrás del escaparate. */
   .proyectos::before {
     content: '';
     position: absolute;
@@ -25,129 +25,225 @@
     color: transparent;
   }
 
-  .proyectos .sistema {
-    --acento: #8ebeff;
-    --mx: 50%;
-    --my: 0%;
-    height: 27rem;
-    padding: 1.75rem 0 0 1.75rem;
-    border: 1px solid #ffffff17;
-    border-radius: 1.25rem;
-    color: white;
-    background:
-      radial-gradient(28rem circle at var(--mx) var(--my), color-mix(in srgb, var(--acento) 14%, #0000), #0000 70%),
-      radial-gradient(90% 55% at 0% 0%, color-mix(in srgb, var(--acento) 22%, #0000), #0000 70%),
-      radial-gradient(120% 60% at 60% 72%, color-mix(in srgb, var(--acento) 45%, #0000), #0000 65%),
-      linear-gradient(180deg, #18181d, #0f0f12);
-    box-shadow: 0 1px 0 #ffffff14 inset, 0 30px 60px -30px #000;
-    transition:
-      border-color 0.35s var(--ease-salida),
-      translate 0.45s var(--ease-salida),
-      opacity 0.7s var(--ease-salida);
+  /* Escaparate: pestañas a la izquierda y la ventana con la pantalla a la derecha. */
+  .esc {
+    display: grid;
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+    margin-top: clamp(2rem, 4vw, 3.25rem);
   }
-  .proyectos .sistema-integration {
+  .esc-software {
+    --acento: #8ebeff;
+  }
+  .esc-integracion {
     --acento: #3b6cf5;
   }
-  .proyectos .sistema-ai {
+  .esc-ia {
     --acento: #9b85ff;
   }
-  /* Borde que se enciende con el color de la tarjeta alrededor del puntero. */
-  .proyectos .sistema::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    z-index: 3;
-    padding: 1px;
-    border-radius: inherit;
-    background: radial-gradient(16rem circle at var(--mx) var(--my), var(--acento), #0000 70%);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    opacity: 0;
-    transition: opacity 0.35s var(--ease-salida);
-    pointer-events: none;
+
+  .esc-pestanas {
+    display: grid;
+    gap: 0.5rem;
   }
-  .proyectos .sistema:hover::after,
-  .proyectos .sistema:focus-visible::after {
-    opacity: 1;
+  .esc-pestana {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.15rem 1.25rem 1.35rem;
+    border: 1px solid #0000;
+    border-radius: 0.9rem;
+    color: #8f949e;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.3s var(--ease-salida),
+      border-color 0.3s var(--ease-salida),
+      color 0.3s var(--ease-salida);
   }
-  .proyectos .sistema:hover {
-    border-color: #ffffff26;
-    translate: 0 -4px;
+  .esc-pestana:focus-visible {
+    outline: 2px solid var(--color-cielo);
+    outline-offset: 2px;
   }
-  /* Punto de color antes del título: la identidad de cada tarjeta. */
-  .proyectos .sistema h3 {
+  .esc-pestana[aria-selected='true'] {
+    border-color: #ffffff17;
+    background: linear-gradient(180deg, #ffffff0d, #ffffff05);
+    color: #a9aeb9;
+  }
+  .esc-nombre {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    color: white;
+    color: #c8cad0;
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: color 0.3s var(--ease-salida);
   }
-  .proyectos .sistema h3::before {
+  .esc-nombre::before {
     content: '';
     flex: none;
-    width: 0.55rem;
-    height: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background: var(--acento);
+    opacity: 0.45;
+    transition:
+      opacity 0.3s var(--ease-salida),
+      box-shadow 0.3s var(--ease-salida);
+  }
+  .esc-pestana[aria-selected='true'] .esc-nombre {
+    color: white;
+  }
+  .esc-pestana[aria-selected='true'] .esc-nombre::before {
+    opacity: 1;
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 22%, #0000), 0 0 14px var(--acento);
   }
-  .proyectos .sistema p {
-    color: #a9aeb9;
+  .esc-texto {
+    padding-left: 1.1rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    text-wrap: pretty;
   }
-  /* Flecha dentro de un botón redondo. */
-  .proyectos .sistema > .i {
-    top: 1.5rem;
-    right: 1.5rem;
-    box-sizing: content-box;
-    width: 1.1rem;
-    height: 1.1rem;
-    padding: 0.5rem;
-    border: 1px solid #ffffff24;
-    border-radius: 50%;
-    color: white;
-    background: #ffffff0a;
+  /* Barra de tiempo de la pestaña activa: al llenarse pasa a la siguiente (components/portada/escaparate.tsx). */
+  .esc-progreso {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0.7rem;
+    left: 2.35rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #ffffff14;
+    opacity: 0;
+  }
+  .esc-progreso i {
+    display: block;
+    height: 100%;
+    background: var(--acento);
+    transform-origin: left;
+    scale: 0 1;
+  }
+  .js .esc-pestana[aria-selected='true'] .esc-progreso {
+    opacity: 1;
+  }
+  .js .esc-pestana[aria-selected='true'] .esc-progreso i {
+    animation: esc-avance var(--ciclo, 7s) linear forwards;
+    animation-play-state: paused;
+  }
+  .esc[data-avanza] .esc-pestana[aria-selected='true'] .esc-progreso i {
+    animation-play-state: running;
+  }
+  /* Elegida una pestaña, el escaparate deja de avanzar y la barra sobra. */
+  .esc[data-elegida] .esc-progreso {
+    opacity: 0 !important;
+  }
+
+  /* Ventana de grafito con el foco de luz del color de la pestaña activa. */
+  .esc-ventana {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid #ffffff17;
+    border-radius: 1.1rem;
+    background:
+      radial-gradient(70% 55% at 50% 100%, color-mix(in srgb, var(--acento) 38%, #0000), #0000 72%),
+      linear-gradient(180deg, #18181d, #0f0f12);
+    box-shadow: 0 1px 0 #ffffff14 inset, 0 40px 80px -40px #000;
+    transition: background 0.6s var(--ease-salida);
+  }
+  /* Los tres paneles ocupan la misma celda y se funden al cambiar. */
+  .esc-panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 0.6rem;
     transition:
-      transform 0.35s var(--ease-salida),
-      background 0.35s var(--ease-salida),
-      border-color 0.35s var(--ease-salida);
+      opacity 0.18s ease-out,
+      translate 0.18s ease-out,
+      visibility 0s 0.18s;
   }
-  .proyectos .sistema:hover > .i {
-    transform: translateX(3px);
-    border-color: var(--acento);
-    background: color-mix(in srgb, var(--acento) 25%, #0000);
+  /* La saliente se va deprisa y la entrante llega después, para que no se crucen. */
+  .esc-panel[data-activo] {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.45s var(--ease-salida) 0.15s,
+      translate 0.45s var(--ease-salida) 0.15s,
+      visibility 0s;
   }
-  /* La pantalla clara descansa sobre el foco: un filo de luz del color de la tarjeta en su canto. */
-  .proyectos .sistema-pantalla {
-    margin-top: 1.6rem;
-    transition: translate 0.5s var(--ease-salida);
+  .esc-barra {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid #ffffff12;
   }
-  .proyectos .sistema-pantalla .cap {
-    position: relative;
-    border-radius: 0.75rem 0 0;
+  .esc-puntos {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .esc-puntos i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #ffffff24;
+  }
+  .esc-titulo {
+    overflow: hidden;
+    color: #8f949e;
+    font-size: 0.85rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .esc-ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border: 1px solid #ffffff24;
+    border-radius: 2rem;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #ffffff0a;
+  }
+  .esc-ver:focus-visible {
+    outline: 2px solid var(--color-cielo);
+    outline-offset: 2px;
+  }
+  /* La pantalla clara, entera, con un filo de luz del color de la pestaña. */
+  .esc-pantalla {
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .esc-pantalla .cap {
+    max-width: none;
+    min-height: 23rem;
     box-shadow:
       0 0 0 1px #ffffff40,
       0 -6px 30px -6px color-mix(in srgb, var(--acento) 70%, #0000),
       0 30px 60px -20px #000;
   }
-  .proyectos .sistema:hover .sistema-pantalla {
-    transform: none;
-    translate: -0.35rem -0.6rem;
-  }
-  .proyectos .sistemas-nota {
+  .proyectos .esc-nota {
     color: #8f949e;
   }
 
-  /* Entrada escalonada al llegar a la sección. */
-  .js .proyectos .sistema {
+  /* Entrada al llegar a la sección. */
+  .js .esc {
     opacity: 0;
     translate: 0 2rem;
+    transition:
+      opacity 0.7s var(--ease-salida),
+      translate 0.7s var(--ease-salida);
   }
-  .js .proyectos .sistema.visto {
+  .js .esc.visto {
     opacity: 1;
     translate: 0 0;
-    transition-delay: calc(var(--n, 0) * 120ms);
-  }
-  .js .proyectos .sistema.visto:hover {
-    translate: 0 -4px;
-    transition-delay: 0s;
   }
 
   /* Pantallas vivas. */
@@ -210,14 +306,50 @@
     opacity: 0;
     scale: 0.7;
   }
+  /* Móvil y tableta: las pestañas pasan a una fila encima de la ventana; la pantalla usa su propia versión estrecha. */
   @media (max-width: 900px) {
-    .proyectos .sistema {
-      height: 19rem;
+    .esc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .esc-pestanas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+    .esc-pestana {
+      padding: 0.8rem 0.75rem 1.1rem;
+    }
+    .esc-nombre {
+      font-size: 0.95rem;
+    }
+    .esc-nombre::before {
+      display: none;
+    }
+    .esc-texto {
+      display: none;
+    }
+    .esc-progreso {
+      right: 0.75rem;
+      bottom: 0.55rem;
+      left: 0.75rem;
+    }
+    .esc-pantalla .cap {
+      min-height: 0;
+    }
+    .esc-titulo {
+      display: none;
+    }
+    .esc-barra {
+      grid-template-columns: auto minmax(0, 1fr);
+      justify-items: end;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .js .proyectos .sistema {
+    .js .esc {
       opacity: 1;
+      translate: none;
+    }
+    .esc-panel,
+    .esc-panel[data-activo] {
       translate: none;
     }
   }
@@ -231,5 +363,10 @@
 @keyframes px-salto {
   40% {
     scale: 1.15;
+  }
+}
+@keyframes esc-avance {
+  to {
+    scale: 1 1;
   }
 }
