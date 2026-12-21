@@ -1,8 +1,8 @@
-import { MarcoPagina } from '@/components/marco-pagina';
+import { PaginaLegal, metadatosLegal } from '@/components/legal/pagina-legal';
+import { terminos } from '@/content/legal/terminos';
+
+export const metadata = metadatosLegal('terminos', 'es', terminos);
+
 export default function Pagina() {
-  return (
-    <MarcoPagina idioma="es" pagina="terminos">
-      <main id="contenido">/es/terminos.html</main>
-    </MarcoPagina>
-  );
+  return <PaginaLegal idioma="es" pagina="terminos" contenido={terminos} />;
 }

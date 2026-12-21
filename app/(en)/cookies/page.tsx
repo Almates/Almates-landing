@@ -1,8 +1,8 @@
-import { MarcoPagina } from '@/components/marco-pagina';
+import { PaginaLegal, metadatosLegal } from '@/components/legal/pagina-legal';
+import { cookies } from '@/content/legal/cookies';
+
+export const metadata = metadatosLegal('cookies', 'en', cookies);
+
 export default function Pagina() {
-  return (
-    <MarcoPagina idioma="en" pagina="cookies">
-      <main id="contenido">/cookies.html</main>
-    </MarcoPagina>
-  );
+  return <PaginaLegal idioma="en" pagina="cookies" contenido={cookies} />;
 }
