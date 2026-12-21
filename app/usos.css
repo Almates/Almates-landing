@@ -1,4 +1,4 @@
-/* Usos de la portada (components/portada/usos.tsx): rejilla de tarjetas oscuras sobre fondo claro, con luz de color
+/* Usos de la portada (components/portada/usos.tsx): mosaico de tarjetas oscuras sobre fondo claro, con luz de color
    que se cuela entre ellas. Cada tarjeta lleva su mini interfaz; las clases que la mueven (vivo, on, escribe, espera,
    pulso, cambia, visto) las pone components/portada/usos-vivos.tsx. */
 @layer components {
@@ -35,20 +35,24 @@
   .ux-luces i:nth-child(5) { left: 13.5%; height: 55%; opacity: 0.35; }
 
   .ux-rejilla {
+    --fila: 18.5rem;
+    --hueco: 1.1rem;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-rows: 23rem;
-    gap: 1.1rem;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    grid-template-rows: var(--fila) var(--fila);
+    gap: var(--hueco);
     margin: clamp(2.2rem, 4.5vw, 3.6rem) 0 0;
     padding: 0;
     list-style: none;
   }
-  .ux-reservas { grid-column: span 4; }
-  .ux-pedidos { grid-column: span 4; }
-  .ux-facturas { grid-column: span 4; }
-  .ux-solicitudes { grid-column: span 3; }
-  .ux-tienda { grid-column: span 5; }
-  .ux-control { grid-column: span 4; }
+  /* Mosaico: la fila de arriba entra desplazada a la derecha y la de abajo sale del borde. Reservas y Solicitudes
+     comparten la columna 6, y ahí .ux-union las funde en una sola pieza. */
+  .ux-reservas { grid-area: 1 / 6 / 2 / 13; }
+  .ux-pedidos { grid-area: 1 / 13 / 2 / 19; }
+  .ux-facturas { grid-area: 1 / 19 / 2 / 25; }
+  .ux-solicitudes { grid-area: 2 / 1 / 3 / 7; }
+  .ux-tienda { grid-area: 2 / 7 / 3 / 16; }
+  .ux-control { grid-area: 2 / 16 / 3 / 25; }
 
   .ux-tarjeta {
     --luz: #3b6cf5;
@@ -56,7 +60,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    padding: 1.6rem 1.7rem 0;
+    padding: 1.45rem 1.5rem 0;
     border-radius: 1.9rem;
     background:
       radial-gradient(60% 55% at var(--lx, 0%) var(--ly, 100%), color-mix(in srgb, var(--luz) 55%, #0000), #0000 70%),
@@ -66,14 +70,24 @@
   }
   .ux-pedidos { --luz: #6d5cf2; --lx: 100%; --ly: 100%; }
   .ux-facturas { --luz: #8ebeff; --lx: 50%; --ly: 110%; }
-  .ux-solicitudes { --luz: #3b6cf5; --lx: 0%; --ly: 0%; }
+  .ux-solicitudes { --luz: #3b6cf5; --lx: 100%; --ly: 0%; }
   .ux-tienda { --luz: #3b6cf5; --lx: 50%; --ly: 115%; }
   .ux-control { --luz: #f08bb8; --lx: 100%; --ly: 100%; }
+
+  .ux-tarjeta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle, #ffffff21 1px, #0000 1.5px) 0 0 / 11px 11px;
+    mask-image: radial-gradient(80% 70% at var(--lx, 0%) var(--ly, 100%), #000, #0000 78%);
+    pointer-events: none;
+  }
 
   .ux-texto {
     position: relative;
     z-index: 2;
-    font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+    font-size: clamp(0.95rem, 1.08vw, 1.06rem);
     line-height: 1.38;
   }
   .ux-texto h3,
@@ -90,9 +104,9 @@
   .ux-antes {
     position: relative;
     z-index: 2;
-    margin: 0.7rem 0 0;
+    margin: 0.55rem 0 0;
     color: #8f949e;
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     line-height: 1.45;
   }
   .ux-antes span {
@@ -113,7 +127,7 @@
     position: relative;
     flex: 1;
     min-height: 0;
-    margin-top: 1.1rem;
+    margin-top: 0.9rem;
     color: #d9dbe0;
     font-size: 0.8rem;
     user-select: none;
@@ -144,6 +158,8 @@
   .ux-pila {
     position: relative;
     height: 100%;
+    /* Las filas no se parten: las largas se desvanecen contra el borde derecho. */
+    mask-image: linear-gradient(90deg, #000 80%, #0000 98%);
   }
   .ux-fila {
     position: absolute;
@@ -152,16 +168,16 @@
     align-items: center;
     gap: 0.6rem;
     width: max-content;
-    max-width: 100%;
     margin: 0;
-    padding: 0.65rem 0.85rem;
+    padding: 0.55rem 0.8rem;
+    white-space: nowrap;
     border-radius: 0.65rem;
     color: #e6e7ea;
     transition: opacity 0.5s, translate 0.5s var(--ease-salida), border-color 0.5s, background-color 0.5s;
   }
-  .ux-fila[data-paso='0'] { --paso: 0; top: 0.2rem; }
-  .ux-fila[data-paso='1'] { --paso: 1; top: 3.9rem; }
-  .ux-fila[data-paso='2'] { --paso: 2; top: 7.6rem; }
+  .ux-fila[data-paso='0'] { --paso: 0; top: 0; }
+  .ux-fila[data-paso='1'] { --paso: 1; top: 3.2rem; }
+  .ux-fila[data-paso='2'] { --paso: 2; top: 6.4rem; }
   .ux-fila i {
     display: grid;
     place-items: center;
@@ -281,20 +297,49 @@
     color: white;
   }
 
-  /* Facturas: el importe en grande dentro de un círculo, como un sello. */
-  .ux-circulo {
-    position: absolute;
-    left: 50%;
-    top: 0.2rem;
-    display: grid;
-    place-content: center;
-    width: 12.4rem;
+  /* Facturas: la tarjeta entera es un círculo, como un sello: el texto arriba, el importe en grande, los campos que
+     se leen girando por el borde y el botón de aprobar montado sobre él. */
+  .ux-facturas {
+    --lx: 50%;
+    --ly: 112%;
+    align-self: center;
+    justify-self: center;
+    justify-content: center;
+    align-items: center;
+    width: min(100%, var(--fila));
     aspect-ratio: 1;
-    translate: -50% 0;
+    padding: 0 2.4rem;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 25%, #2a2a33, #0d0d11 70%);
-    box-shadow: 0 0 0 1px #ffffff1a inset, 0 24px 50px -20px #000;
+    overflow: visible;
     text-align: center;
+    background:
+      radial-gradient(62% 42% at 50% 108%, #3b6cf5a6, #0000 72%),
+      radial-gradient(circle at 36% 20%, #2b2b35, #0c0c10 70%);
+  }
+  .ux-facturas .ux-texto {
+    max-width: 12.5rem;
+    margin-top: -0.4rem;
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+  /* El «a mano» queda para lectores de pantalla: en el círculo no cabe. */
+  .ux-facturas .ux-antes {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ux-facturas .ux-pantalla {
+    position: static;
+    flex: none;
+    margin-top: 0.5rem;
+  }
+  .ux-circulo {
+    display: grid;
+    justify-items: center;
   }
   .ux-campos span {
     position: absolute;
@@ -306,12 +351,12 @@
     text-transform: uppercase;
     translate: -50% -50%;
     rotate: calc(var(--i) * 60deg);
-    transform: translateY(-5.2rem);
+    transform: translateY(calc(var(--fila) / -2 + 0.95rem));
   }
   .ux-cifra {
     margin: 0;
     color: white;
-    font-size: 2.45rem;
+    font-size: 3.3rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.05em;
@@ -320,6 +365,7 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
     font-variant-numeric: tabular-nums;
+    filter: drop-shadow(0 8px 16px #000a);
   }
   .ux-cifra span {
     margin: 0 0.1em;
@@ -332,8 +378,8 @@
   }
   .ux-aprobar {
     position: absolute;
-    right: -0.4rem;
-    bottom: 0.4rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
     display: grid;
     place-items: center;
     width: 3.2rem;
@@ -590,6 +636,91 @@
     color: var(--color-cobalto);
   }
 
+  /* Unión de Reservas (arriba) y Solicitudes (abajo): rellena el hueco y las dos esquinas que se tocan y dibuja dos
+     curvas cóncavas, con el mismo borde blanco que las tarjetas, para que parezcan una sola pieza. Encima, un foco de
+     luz en el punto de unión. Ocupa la columna que comparten, recortada a la altura del hueco más las esquinas.
+     Coordenadas: --r es el radio de las tarjetas y --f el de las curvas. */
+  .ux-union {
+    --r: 1.9rem;
+    --f: 1.6rem;
+    position: relative;
+    grid-area: 1 / 6 / 3 / 7;
+    margin: calc(var(--fila) - var(--r)) calc(-1 * var(--f));
+    pointer-events: none;
+  }
+  .ux-union::before,
+  .ux-union::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    mask-repeat: no-repeat;
+  }
+  /* Relleno oscuro: hueco, esquina de Reservas, esquina de Solicitudes y las dos curvas. */
+  .ux-union::before {
+    background: radial-gradient(closest-side, #2c4aa3, #1b2a5e 75%, #121626);
+    mask-image:
+      linear-gradient(#000 0 0),
+      radial-gradient(circle at 100% 0, #0000 calc(var(--r) - 1px), #000 var(--r)),
+      radial-gradient(circle at 0 100%, #0000 calc(var(--r) - 1px), #000 var(--r)),
+      radial-gradient(circle at 0 0, #0000 var(--f), #000 calc(var(--f) + 1px)),
+      radial-gradient(circle at 100% 100%, #0000 var(--f), #000 calc(var(--f) + 1px));
+    mask-position:
+      var(--f) calc(var(--r) - 1px),
+      var(--f) 0,
+      right var(--f) top calc(var(--r) + var(--hueco)),
+      0 calc(var(--r) + var(--hueco) - var(--f)),
+      right 0 top var(--r);
+    mask-size:
+      calc(100% - 2 * var(--f)) calc(var(--hueco) + 2px),
+      var(--r) var(--r),
+      var(--r) var(--r),
+      var(--f) var(--f),
+      var(--f) var(--f);
+  }
+  /* Borde blanco: las dos curvas y los tramos rectos que sustituyen a las esquinas redondeadas. */
+  .ux-union::after {
+    background: #ffffffcc;
+    mask-image:
+      radial-gradient(circle at 0 0, #0000 calc(var(--f) - 6px), #000 calc(var(--f) - 5.5px) var(--f), #0000 calc(var(--f) + 0.5px)),
+      radial-gradient(circle at 100% 100%, #0000 calc(var(--f) - 6px), #000 calc(var(--f) - 5.5px) var(--f), #0000 calc(var(--f) + 0.5px)),
+      linear-gradient(#000 0 0),
+      linear-gradient(#000 0 0);
+    mask-position:
+      0 calc(var(--r) + var(--hueco) - var(--f)),
+      right 0 top var(--r),
+      calc(var(--f) - 6px) 0,
+      right calc(var(--f) - 6px) top calc(var(--r) + var(--f));
+    mask-size:
+      var(--f) var(--f),
+      var(--f) var(--f),
+      6px calc(var(--r) + var(--hueco) - var(--f)),
+      6px calc(var(--r) + var(--hueco) - var(--f));
+  }
+  /* Foco de luz: se suma (screen) a lo que hay debajo, tarjetas y fondo claro. */
+  .ux-union i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22rem;
+    height: 17rem;
+    translate: -50% -50%;
+    background:
+      radial-gradient(closest-side, #dfeaffe6, #8ebeff80 22%, #3b6cf540 55%, #3b6cf500);
+    mix-blend-mode: screen;
+  }
+  /* Aparece cuando ya han entrado las dos tarjetas que une. */
+  .js .usos2 .ux-union::before,
+  .js .usos2 .ux-union::after,
+  .js .usos2 .ux-union i {
+    opacity: 0;
+    transition: opacity 0.8s var(--ease-salida) 0.35s;
+  }
+  .js .usos2 .ux-rejilla:has(.ux-reservas.visto):has(.ux-solicitudes.visto) .ux-union :is(i),
+  .js .usos2 .ux-rejilla:has(.ux-reservas.visto):has(.ux-solicitudes.visto) .ux-union::before,
+  .js .usos2 .ux-rejilla:has(.ux-reservas.visto):has(.ux-solicitudes.visto) .ux-union::after {
+    opacity: 1;
+  }
+
   /* Entrada al asomar. */
   .js .usos2 .ux-tarjeta {
     opacity: 0;
@@ -602,18 +733,24 @@
     transition-delay: calc(var(--n, 0) * 90ms);
   }
 
+
   @media (max-width: 1100px) {
     .ux-rejilla {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: none;
+      grid-auto-rows: var(--fila);
     }
     .ux-tarjeta {
-      grid-column: auto !important;
+      grid-area: auto !important;
+    }
+    .ux-union {
+      display: none;
     }
   }
   @media (max-width: 680px) {
     .ux-rejilla {
+      --fila: 21rem;
       grid-template-columns: minmax(0, 1fr);
-      grid-auto-rows: 22rem;
     }
     .ux-tarjeta {
       padding: 1.4rem 1.35rem 0;
@@ -634,6 +771,12 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .js .usos2 .ux-union::before,
+    .js .usos2 .ux-union::after,
+    .js .usos2 .ux-union i {
+      opacity: 1;
+      transition: none;
+    }
     .js .usos2 .ux-tarjeta {
       opacity: 1;
       translate: 0 0;

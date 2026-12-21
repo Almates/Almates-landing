@@ -234,6 +234,10 @@ export function Usos({ idioma }: { idioma: Idioma }) {
               </div>
             </li>
           ))}
+          {/* Funde Reservas y Solicitudes en una sola pieza, con luz en la unión (app/usos.css, .ux-union). */}
+          <li className="ux-union" aria-hidden="true">
+            <i />
+          </li>
         </ul>
         <p className="mt-[2.2rem]">
           {textos.cierre.pregunta}{' '}
