@@ -13,6 +13,12 @@ const DESTINOS = [
 ];
 
 test.describe('Enlaces profundos', () => {
+  // El fixture sinErrores falla si el efecto lanza (decodeURIComponent con un fragmento mal codificado).
+  test('un fragmento mal codificado no rompe la portada', async ({ page }) => {
+    await page.goto('/#%E0%A4%A');
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
   for (const { nombre, ancho, alto } of ANCHOS) {
     for (const { ruta, destino } of DESTINOS) {
       test(`${ruta} deja ${destino} justo bajo la cabecera a ${nombre} px`, async ({ page }) => {
