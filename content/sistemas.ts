@@ -491,7 +491,7 @@ export const sistemas: Bilingue<
         fuente: {
           titulo: 'Source 1',
           documento: 'Returns.pdf, page 4',
-          introduccion: 'The return period for defective equipment is ',
+          introduccion: 'The default return period is ',
           plazo: '30 calendar days from delivery',
           solicitud: '. The request must include ',
           adjuntos: 'the invoice and a photograph',
