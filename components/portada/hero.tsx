@@ -3,6 +3,7 @@ import { Icono } from '@/components/ui/icono';
 import { hero } from '@/content/hero';
 import { type Idioma } from '@/lib/rutas';
 import { Capas } from './capas';
+import { EnlaceDemo } from './enlace-demo';
 
 // Los dos enlaces del hero (.cta y .demo-link de dist/portada.css).
 const ENLACE =
@@ -36,13 +37,9 @@ export function Hero({ idioma }: { idioma: Idioma }) {
             {textos.cta}{' '}
             <Icono id="i-derecha" className="transition-transform duration-300 ease-salida group-hover:translate-x-[3px]" />
           </a>
-          <a
-            className={`demo-link border border-solid border-[#b9c7da] bg-[#ffffffd9] hover:border-marino hover:bg-white ${ENLACE}`}
-            href="#demo"
-            hidden
-          >
+          <EnlaceDemo className={`demo-link border border-solid border-[#b9c7da] bg-[#ffffffd9] hover:border-marino hover:bg-white ${ENLACE}`}>
             {textos.demo}
-          </a>
+          </EnlaceDemo>
         </div>
       </div>
       <Capas textos={textos.capas} />

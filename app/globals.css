@@ -26,6 +26,10 @@
 /* Variante `js:` para lo que solo vale con JavaScript: la clase `js` la pone un script de <head> antes de pintar. */
 @custom-variant js (.js &);
 
+/* Demo de la portada (components/portada/demo-cliente.tsx): si la ventana no cabe entera, la decisión va antes que la
+   tabla y el pie se queda a la vista. Es la media query `(max-width: 1180px), (max-height: 840px)` de dist/demo.css. */
+@custom-variant apretado (@media (max-width: 1180px), (max-height: 840px));
+
 /* Variables de color de la cabecera (components/menu/menu-cliente.tsx). Registradas para poder animarlas
    a la vez: la cabecera es la única que lleva transición y todo lo de dentro hereda estos colores. */
 @property --m-fondo {
@@ -158,6 +162,16 @@
 @utility texto-cuerpo { font: var(--at-body); }
 @utility texto-etiqueta { font: var(--at-label); text-transform: uppercase; }
 
+/* Texto solo para lectores de pantalla (antes .oculto en dist/demo.css). */
+@utility oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @layer components {
   /* Icono del sprite (componente ui/icono.tsx). Regla .i de dist/styles.css. */
   .i {
@@ -259,5 +273,58 @@
 @keyframes pulso {
   to {
     stroke-dashoffset: -130;
+  }
+}
+
+/* Demo de pedidos (components/portada/demo-cliente.tsx, dist/demo.css): fondo de las filas de las tablas. Las clases
+   leida, duda y enlazada las quitan y ponen también el recorrido (recorrido.tsx) y el puntero, así que el fondo de las
+   filas va aquí entero y con la misma especificidad que en la web estática, no en utilidades. */
+@layer components {
+  .hoja tr {
+    transition: background 0.2s;
+  }
+  .hoja .leida {
+    background: #eaf2ff;
+  }
+  .hoja .duda {
+    background: var(--color-ambar-claro);
+    box-shadow: inset 3px 0 #d98a1c;
+  }
+  .app tr.enlazada {
+    background: #cfe0ff;
+  }
+  .app .marcada {
+    background: var(--color-ambar-claro);
+  }
+}
+/* Animaciones de entrada de la demo al cambiar de paso (demo-cliente.tsx). */
+@keyframes haz {
+  from {
+    transform: translateY(-5rem);
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(24rem);
+    opacity: 0;
+  }
+}
+@keyframes leida {
+  from {
+    background: white;
+    box-shadow: none;
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@keyframes sello {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
   }
 }
