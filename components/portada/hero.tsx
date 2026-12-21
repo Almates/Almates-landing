@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Icono } from '@/components/ui/icono';
 import { enlaces } from '@/content/enlaces';
 import { hero } from '@/content/hero';
@@ -27,32 +27,95 @@ export function Hero({ idioma }: { idioma: Idioma }) {
   return (
     <section className="hx-hero relative isolate z-1 overflow-clip bg-[#050506] pb-14 text-white" id="home" aria-labelledby="titular">
       <Cascada />
+      {/* Capa escondida: piezas tenues a los dos lados del haz. A la izquierda, una fila sobre el titular y otra bajo
+          los botones (la del medio queda vacía tras el texto); a la derecha, tarjetas que la luz tapa donde brilla. */}
       <div className="hx-oculto" aria-hidden="true">
-        <div className="frame hx-zona">
-          <div className="hx-fantasma hx-f1">
-            <strong>{o.pedido}</strong>
-            <span>
-              {o.etiquetas.map((e) => (
-                <em key={e}>{e}</em>
-              ))}
-            </span>
-            <small>
+        <div className="hx-rejilla hx-izq">
+          <Celda>
+            <p className="hx-g hx-buscar">
               <i />
-              {o.avance}
-            </small>
-          </div>
-          <ul className="hx-fantasma hx-f2">
-            {o.lista.map((x) => (
-              <li key={x}>
+              {o.buscar}
+              <kbd>⌘K</kbd>
+            </p>
+          </Celda>
+          <Celda>
+            <p className="hx-g hx-grupo">
+              <Caras />
+            </p>
+          </Celda>
+          <Celda>
+            <Formato />
+          </Celda>
+          <Celda />
+          <Celda />
+          <Celda />
+          <Celda>
+            <p className="hx-g hx-sync">
+              <i />
+              {o.sincronizado}
+            </p>
+          </Celda>
+          <Celda>
+            <p className="hx-g hx-ia">
+              <i />
+              {o.borrador}
+            </p>
+          </Celda>
+          <Celda>
+            <p className="hx-g hx-aviso2">
+              <i />
+              {o.revision}
+            </p>
+          </Celda>
+        </div>
+        <div className="hx-rejilla hx-der">
+          <Celda>
+            <p className="hx-g hx-aviso2">
+              <i />
+              {o.mencion}
+            </p>
+          </Celda>
+          <Celda>
+            <p className="hx-g hx-fecha">
+              <b>{o.fecha}</b>
+              <small>{o.cita}</small>
+            </p>
+          </Celda>
+          <Celda>
+            <div className="hx-g hx-tarjeta2">
+              <strong>{o.pedido}</strong>
+              <span>
+                {o.etiquetas.map((e) => (
+                  <em key={e}>{e}</em>
+                ))}
+              </span>
+              <small>
                 <i />
-                {x}
-              </li>
-            ))}
-          </ul>
-          <div className="hx-fantasma hx-f3">
-            <strong>{o.documento}</strong>
-            <small>{o.estado}</small>
-          </div>
+                {o.avance}
+              </small>
+            </div>
+          </Celda>
+          <Celda>
+            <p className="hx-g hx-grupo">
+              <Caras />
+            </p>
+          </Celda>
+          <Celda>
+            <div className="hx-g hx-doc">
+              <strong>{o.documento}</strong>
+              <small>{o.estado}</small>
+            </div>
+          </Celda>
+          <Celda>
+            <ul className="hx-g hx-lista2">
+              {o.lista.map((x) => (
+                <li key={x}>
+                  <i />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </Celda>
         </div>
       </div>
 
@@ -182,5 +245,35 @@ export function Hero({ idioma }: { idioma: Idioma }) {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Celda de la rejilla de la capa escondida: centra su pieza y dibuja sus líneas. */
+function Celda({ children }: { children?: ReactNode }) {
+  return <div className="hx-celda">{children}</div>;
+}
+
+/** Avatares con iniciales de un equipo inventado. */
+function Caras() {
+  return (
+    <span className="hx-caras">
+      <i>MG</i>
+      <i>IS</i>
+      <i>AL</i>
+      <b>+3</b>
+    </span>
+  );
+}
+
+/** Barra de formato de un editor de texto. */
+function Formato() {
+  return (
+    <p className="hx-g hx-formato">
+      <b>B</b>
+      <i>I</i>
+      <u>U</u>
+      <s>S</s>
+      <span>@</span>
+    </p>
   );
 }

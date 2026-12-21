@@ -9,7 +9,8 @@ const DPR_MAX = 1.25;
 /**
  * Cascada de luz del hero con WebGL, más la capa escondida del fondo que se revela alrededor del puntero.
  * Mide su sección: la ventana `.hx-app` (donde choca la luz) y los textos de `.hero-copy` (el haz cae a su derecha
- * sin cruzarlos ni tapar un enlace del menú). Escribe `--impacto` en la ventana para alinear su borde iluminado.
+ * sin cruzarlos ni tapar un enlace del menú). Escribe `--impacto` en la ventana para alinear su borde iluminado, y
+ * `--haz-x` y `--win-t` en la sección para que la capa escondida deje libres el haz y el canto de la ventana.
  * Pausa fuera de pantalla y con la pestaña oculta; con movimiento reducido pinta un solo cuadro.
  * Sin WebGL el lienzo se oculta y queda el fondo negro con la ventana.
  */
@@ -124,6 +125,9 @@ export function Cascada() {
         if (x > izquierda && x < derecha) x = derecha + 6;
       }
       x = Math.min(x, caja.r - ancho * 0.08);
+      // La capa escondida del hover deja libre la columna de luz y el canto de la ventana.
+      hero.style.setProperty('--haz-x', `${x.toFixed(1)}px`);
+      hero.style.setProperty('--win-t', `${caja.t.toFixed(1)}px`);
       ventana.style.setProperty('--impacto', `${(((x - caja.l) / ancho) * 100).toFixed(2)}%`);
       pintar();
     };

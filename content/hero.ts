@@ -32,12 +32,19 @@ export interface HeroTextos {
     todos: string;
     avisos: { nombre: string; estado: string }[];
   };
-  /** Tarjetas de la capa del fondo que se revela alrededor del puntero. */
+  /** Piezas de la capa del fondo que se revela alrededor del puntero, a los dos lados del haz de luz. */
   oculto: {
+    buscar: string;
+    sincronizado: string;
+    borrador: string;
+    revision: string;
+    mencion: string;
+    fecha: string;
+    cita: string;
     pedido: string;
     etiquetas: [string, string];
     avance: string;
-    lista: [string, string, string];
+    lista: [string, string];
     documento: string;
     estado: string;
   };
@@ -84,10 +91,17 @@ export const hero: Bilingue<HeroTextos> = {
       ],
     },
     oculto: {
+      buscar: 'Buscar en todo…',
+      sincronizado: 'Sincronizado',
+      borrador: 'Borrador listo',
+      revision: 'Revisión de pedidos',
+      mencion: 'Marta te ha mencionado',
+      fecha: '18 mar',
+      cita: 'Llamada con Iván',
       pedido: 'Pedido 1052',
       etiquetas: ['Revisado', 'IA'],
       avance: '80 % listo',
-      lista: ['Factura importada', 'Stock comprobado', 'Cliente avisado'],
+      lista: ['Factura importada', 'Stock comprobado'],
       documento: 'Contrato.pdf',
       estado: 'Leído y archivado',
     },
@@ -131,10 +145,17 @@ export const hero: Bilingue<HeroTextos> = {
       ],
     },
     oculto: {
+      buscar: 'Search everything…',
+      sincronizado: 'Synced',
+      borrador: 'Draft ready',
+      revision: 'Order review',
+      mencion: 'Marta mentioned you',
+      fecha: 'Mar 18',
+      cita: 'Call with Iván',
       pedido: 'Order 1052',
       etiquetas: ['Reviewed', 'AI'],
       avance: '80% done',
-      lista: ['Invoice imported', 'Stock checked', 'Customer notified'],
+      lista: ['Invoice imported', 'Stock checked'],
       documento: 'Contract.pdf',
       estado: 'Read and filed',
     },

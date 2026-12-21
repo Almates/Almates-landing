@@ -30,10 +30,10 @@ void main(){
   float corte = mix(exp(-max(-d, 0.) / 110.), smoothstep(-2., 3., d), enX);
 
   // Movimiento orgánico: niebla con dominio deformado que baja despacio.
-  vec2 q = vec2(dx / 90., p.y / 140. - uT * .22);
+  vec2 q = vec2(dx / 90., p.y / 140. - uT * .15);
   vec2 w = vec2(fbm(q + vec2(0., uT * .05)), fbm(q + vec2(5.2, 1.3)));
   float niebla = fbm(q + 1.6 * w);
-  float respira = .94 + .06 * sin(uT * .7);
+  float respira = .95 + .05 * sin(uT * .55);
 
   // El haz se ensancha al bajar y se abre en campana justo antes del canto.
   float campana = exp(-da / 75.);
@@ -67,7 +67,7 @@ void main(){
   float u = (p.x - uWin.z) / abre;
   float perfil = (exp(-pow((u - .08) / .28, 2.)) * .8 + exp(-pow((u - .35) / .6, 2.)) * .45) * smoothstep(-.12, .04, u);
   // Vetas largas y finas: mucha frecuencia a lo ancho y poca a lo largo, para que parezcan hilos de luz que caen.
-  float vetas = .62 + .6 * fbm(vec2(u * 16., bajadaY / 260. - uT * .55));
+  float vetas = .62 + .6 * fbm(vec2(u * 16., bajadaY / 260. - uT * .38));
   float caida = exp(-bajadaY / 420.) * smoothstep(iy - 4., iy + 18., p.y) * (1. - smoothstep(uWin.w - 30., uWin.w + 120., p.y));
   float cortina = perfil * vetas * caida * fuera;
   // Labio: en la esquina la luz rebosa un poco hacia arriba y hacia fuera antes de caer.
@@ -79,13 +79,13 @@ void main(){
   float bordeAncho = pegadoAncho * enCanto * desdeImpacto * .6;
 
   // Grano que cae con la luz (hash de buena calidad, sin dibujos diagonales).
-  vec2 pg = floor(vec2(gl_FragCoord.x, gl_FragCoord.y + floor(uT * 40.)));
+  vec2 pg = floor(vec2(gl_FragCoord.x, gl_FragCoord.y + floor(uT * 26.)));
   vec3 p3 = fract(vec3(pg.xyx) * .1031);
   p3 += dot(p3, p3.yzx + 33.33);
   float grano = fract((p3.x + p3.y) * p3.z) - .5;
 
   vec3 lila = vec3(.42, .36, 1.), cian = vec3(.35, .6, 1.), azul = vec3(.16, .3, 1.), violeta = vec3(.45, .25, 1.), rosa = vec3(.95, .55, 1.);
-  vec3 col = vec3(.02, .02, .024);
+  vec3 col = vec3(0.);
   // Halo y bruma: luz azulada y tenue que se suma al negro.
   col += mix(lila, cian, niebla) * (halo * (.22 + .32 * niebla) * corte + bordeAncho * .55) * .9;
   // La nebulosa: azul profundo y violeta, mezclados según cómo se deforma.
@@ -108,8 +108,8 @@ void main(){
   col += vec3(1.) * calor;
   // Grano finísimo dentro de la luz: el polvo celestial.
   float velo = clamp(halo * (1. - brillo) * corte, 0., 1.);
-  col += grano * .07 * velo;
+  col += grano * .045 * velo;
   float puntos = hash(floor(gl_FragCoord.xy)) - .5;
-  col += puntos * .06 * bruma * corte;
+  col += puntos * .035 * bruma * corte;
   gl_FragColor = vec4(clamp(col, 0., 1.), 1.);
 }`;

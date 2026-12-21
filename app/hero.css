@@ -6,6 +6,8 @@
     position: absolute;
     inset: 0;
     z-index: -1;
+    /* La luz se suma a lo que hay detrás: tapa la capa del hover donde brilla y la deja ver donde está oscuro. */
+    mix-blend-mode: screen;
     width: 100%;
     height: 100%;
   }
@@ -366,101 +368,245 @@
   }
 
 
-  /* Capa escondida del fondo: solo se ve alrededor del puntero. */
+  /* Capa escondida del fondo: una rejilla tenue de piezas de interfaz alrededor de la cascada. Se revela suave
+     alrededor del puntero y nunca encima de la luz: la máscara deja libre la columna del haz (--haz-x) y se apaga
+     antes del canto de la ventana (--win-t). Las dos variables las escribe cascada.js al medir. */
   .hx-oculto {
+    --borde: 7rem;
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(22rem 17rem at var(--hx-x, -999px) var(--hx-y, -999px), #3b6cf538, transparent 70%),
-      radial-gradient(circle, #ffffff2e 1px, transparent 1.5px) 0 0 / 12px 12px,
-      linear-gradient(to right, #ffffff14 1px, transparent 1px) 0 0 / 96px 96px,
-      linear-gradient(to bottom, #ffffff14 1px, transparent 1px) 0 0 / 96px 96px;
-    mask-image: radial-gradient(circle 24rem at var(--hx-x, -999px) var(--hx-y, -999px), #000 30%, #0000 100%);
-    -webkit-mask-image: radial-gradient(circle 24rem at var(--hx-x, -999px) var(--hx-y, -999px), #000 30%, #0000 100%);
+    z-index: -2;
+    background: radial-gradient(34rem 26rem at var(--hx-x, -999px) var(--hx-y, -999px), #3b6cf512, transparent 70%);
+    -webkit-mask-image:
+      radial-gradient(circle 32rem at var(--hx-x, -999px) var(--hx-y, -999px), #000 10%, #0000),
+      linear-gradient(to right, #000 calc(var(--haz-x, -999px) - 240px), #0000 calc(var(--haz-x, -999px) - 90px), #0000 calc(var(--haz-x, -999px) + 140px), #000 calc(var(--haz-x, -999px) + 320px)),
+      linear-gradient(to bottom, #000 calc(var(--win-t, 100%) - 30px), #0000 calc(var(--win-t, 100%) - 4px));
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(circle 32rem at var(--hx-x, -999px) var(--hx-y, -999px), #000 10%, #0000),
+      linear-gradient(to right, #000 calc(var(--haz-x, -999px) - 240px), #0000 calc(var(--haz-x, -999px) - 90px), #0000 calc(var(--haz-x, -999px) + 140px), #000 calc(var(--haz-x, -999px) + 320px)),
+      linear-gradient(to bottom, #000 calc(var(--win-t, 100%) - 30px), #0000 calc(var(--win-t, 100%) - 4px));
+    mask-composite: intersect;
     opacity: 0;
-    transition: opacity 0.6s;
+    transition: opacity 0.9s;
     pointer-events: none;
   }
   .hx-hero.encendido .hx-oculto {
     opacity: 1;
   }
-  .hx-zona {
-    position: relative;
-    height: 100%;
-  }
-  .hx-fantasma {
+  /* Dos rejillas en coordenadas del hero: a la izquierda del haz hasta el borde del contenido y a su derecha. */
+  .hx-rejilla {
+    --orilla: max(var(--gutter), (100% - 80rem) / 2);
     position: absolute;
-    margin: 0;
-    padding: 0.8rem 0.9rem;
-    border: 1px solid #ffffff1c;
-    border-radius: 0.6rem;
-    background: #121216b3;
-    box-shadow: 0 10px 30px -12px #000;
-    color: #8f949e;
-    font-size: 0.78rem;
-    list-style: none;
+    top: var(--bar);
+    height: calc(var(--win-t, 70%) - var(--bar));
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid #ffffff0b;
   }
-  .hx-fantasma strong {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
+  .hx-izq {
+    left: var(--orilla);
+    right: calc(100% - var(--haz-x, 60%) + 200px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Arriba, el hueco hasta el titular; abajo, el que queda entre los botones y la ventana. */
+    grid-template-rows: clamp(3rem, 9vh, 6rem) 1fr 4.4rem;
+    border-left: 1px solid #ffffff0b;
   }
-  .hx-fantasma small {
+  .hx-der {
+    left: calc(var(--haz-x, 60%) + 150px);
+    right: var(--orilla);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-right: 1px solid #ffffff0b;
+  }
+  .hx-celda {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: hidden;
+    border-right: 1px solid #ffffff0b;
+    border-bottom: 1px solid #ffffff0b;
+  }
+  .hx-der .hx-celda:nth-child(2n) {
+    border-right: 0;
+  }
+  .hx-der .hx-g {
+    white-space: normal;
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+  .hx-der .hx-tarjeta2 span {
+    white-space: nowrap;
+  }
+
+  /* Piezas: cristal oscuro, texto apagado. */
+  .hx-g {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
+    max-width: 92%;
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #ffffff17;
+    border-radius: 0.65rem;
+    background: #ffffff06;
+    color: #ffffff59;
+    font-size: 0.74rem;
+    list-style: none;
+    white-space: nowrap;
   }
-  .hx-fantasma em {
-    display: inline-block;
-    margin: 0 0.35rem 0.5rem 0;
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: #ffffff14;
+  .hx-g strong {
+    color: #ffffff73;
+    font-weight: 600;
+  }
+  .hx-g small {
+    color: #ffffff47;
+    font-size: 0.68rem;
+  }
+  .hx-g i {
+    flex: none;
+  }
+  .hx-buscar i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+  .hx-buscar kbd {
+    margin-left: 0.8rem;
+    padding: 0 0.3rem;
+    border: 1px solid #ffffff1f;
+    border-radius: 0.25rem;
+    font: inherit;
+    font-size: 0.64rem;
+  }
+  .hx-caras {
+    display: inline-flex;
+  }
+  .hx-caras i,
+  .hx-caras b {
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    margin-left: -0.35rem;
+    border: 1.5px solid #0a0a0d;
+    border-radius: 50%;
+    background: #2b2f3a;
+    color: #ffffff80;
+    font-size: 0.52rem;
     font-style: normal;
+    font-weight: 700;
   }
-  .hx-fantasma small i {
-    width: 0.8rem;
-    height: 0.8rem;
-    border: 2px solid #ffffff4d;
+  .hx-caras i:first-child {
+    margin-left: 0;
+    background: #2c3a66;
+  }
+  .hx-caras i:nth-child(2) {
+    background: #3b2f63;
+  }
+  .hx-caras b {
+    background: #1b1d24;
+  }
+  .hx-grupo {
+    gap: 0.6rem;
+  }
+  .hx-aviso2 i,
+  .hx-sync i,
+  .hx-ia i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #3b6cf599;
+  }
+  .hx-sync i {
+    background: #0a8f6c99;
+  }
+  .hx-ia i {
+    background: #6d5cf2aa;
+  }
+  .hx-fecha,
+  .hx-doc {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+  .hx-fecha b {
+    color: #ffffff80;
+    font-size: 1rem;
+  }
+  .hx-tarjeta2 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .hx-tarjeta2 em {
+    display: inline-block;
+    margin-right: 0.3rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: #ffffff0f;
+    font-style: normal;
+    font-size: 0.64rem;
+  }
+  .hx-tarjeta2 small {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .hx-tarjeta2 small i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid #ffffff33;
     border-right-color: transparent;
     border-radius: 50%;
   }
-  .hx-f1 {
-    top: 13%;
-    right: 0;
-    width: 14rem;
+  .hx-formato {
+    gap: 0.9rem;
+    padding-inline: 0.9rem;
+    font-size: 0.82rem;
   }
-  .hx-f2 {
-    top: 27%;
-    right: 3%;
-    width: 14rem;
-    padding: 0;
-    border: 0;
-    background: none;
+  .hx-formato i,
+  .hx-formato u,
+  .hx-formato s {
+    font-style: italic;
   }
-  .hx-f2 li {
+  .hx-formato u,
+  .hx-formato s {
+    font-style: normal;
+  }
+  .hx-lista2 {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    padding: 0.5rem 0.6rem;
+  }
+  .hx-lista2 li {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 0.45rem;
-    padding: 0.5rem 0.7rem;
-    border: 1px solid #ffffff1c;
-    border-radius: 0.45rem;
-    background: #121216b3;
+    gap: 0.45rem;
   }
-  .hx-f2 li i {
-    width: 0.85rem;
-    height: 0.85rem;
-    border: 1.5px solid #ffffff4d;
+  .hx-lista2 li i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 1.5px solid #ffffff38;
     border-radius: 0.2rem;
   }
-  .hx-f2 li:first-child i {
-    background: #3b6cf5;
+  .hx-lista2 li:first-child i {
+    border-color: #3b6cf599;
+    background: #3b6cf566;
   }
-  .hx-f3 {
-    top: 34%;
-    left: 36%;
-    width: 12rem;
+
+  /* Con movimiento reducido la capa aparece y se va sin fundido. */
+  @media (prefers-reduced-motion: reduce) {
+    .hx-oculto {
+      transition: none;
+    }
   }
+  /* En pantallas estrechas no hay hueco junto al haz: la capa no se muestra. */
+  @media (max-width: 960px) {
+    .hx-oculto {
+      display: none;
+    }
+  }
+
 }
