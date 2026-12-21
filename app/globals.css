@@ -328,3 +328,325 @@
     transform: scale(0.6);
   }
 }
+
+/* Pantallas de sistemas (components/sistemas/*.tsx). Dibujos de interfaz recreados con datos de ejemplo, no maquetación de la web:
+   por su tamaño van como reglas y no como utilidades (excepción aceptada a la regla 3 del plan). Copia de dist/styles.css,
+   con los colores y la fuente mono de @theme. Lo propio de cada contexto (.sistema-pantalla en la portada, .entrada en las
+   páginas de servicio) se escribe en el componente que lo usa. */
+@layer components {
+  .cap {
+    display: grid;
+    width: 100%;
+    max-width: 48rem;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: white;
+    box-shadow: 0 30px 55px -22px #0b1d3999;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .cap > div {
+    padding: 1.25rem;
+  }
+  .cap :is(b, span, small) {
+    display: block;
+  }
+  .cap small,
+  .cap-titulo span {
+    font-size: 0.82rem;
+    color: var(--color-pizarra);
+  }
+  .cap-correo {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .cap-correo li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 0.8rem;
+    align-items: center;
+    margin-inline: -0.6rem;
+    padding: 0.65rem 0.6rem;
+    border-top: 1px solid var(--color-linea);
+  }
+  .cap-correo li span {
+    grid-row: 2;
+    font-size: 0.82rem;
+    color: var(--color-pizarra);
+  }
+  .cap-correo li em {
+    grid-area: 1 / 2 / 3;
+  }
+  .cap-correo li.on {
+    background: #eaf2ff;
+  }
+  .cap em.gris {
+    color: var(--color-pizarra);
+    background: #e6ecf4;
+  }
+  .cap-borrador {
+    background: var(--color-nube);
+  }
+  .cap-borrador p {
+    margin-top: 0.7rem;
+    line-height: 1.55;
+  }
+  .cap-borrador > div {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.1rem;
+    font-weight: 600;
+  }
+  .cap-borrador i {
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.3rem;
+    font-style: normal;
+    color: white;
+    background: var(--color-cobalto);
+  }
+  .cap-ia {
+    grid-template-columns: 11.5rem minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .cap-finanzas {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+  :is(.cap-facturas, .cap-mercado, .cap-salud) {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+  .cap-lado {
+    color: white;
+    background: var(--color-marino);
+  }
+  .cap-lado b {
+    margin-bottom: 0.7rem;
+  }
+  .cap-lado span {
+    margin-inline: -0.6rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.3rem;
+    color: var(--color-suave);
+  }
+  .cap-lado .on {
+    color: white;
+    background: #ffffff24;
+  }
+  .cap-lado small {
+    margin-top: 1.4rem;
+    color: var(--color-cielo);
+  }
+  .cap-pregunta {
+    width: fit-content;
+    max-width: 88%;
+    margin-left: auto;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.6rem 0.6rem 0.1rem 0.6rem;
+    color: white;
+    background: var(--color-cobalto);
+  }
+  .cap-respuesta {
+    margin: 0.9rem 0 1.3rem;
+  }
+  .cap-respuesta > p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .cap-respuesta span {
+    width: fit-content;
+    margin-top: 0.4rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.25rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-cobalto);
+    background: #e3ecfc;
+  }
+  .cap-campo {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #b9c7d9;
+    border-radius: 0.35rem;
+    color: var(--color-pizarra);
+  }
+  .cap-fuente,
+  .cap-eventos {
+    background: var(--color-nube);
+  }
+  .cap-fuente p {
+    margin-top: 0.8rem;
+    padding: 1rem;
+    background: white;
+    box-shadow: 0 8px 18px -12px #0b1d3980;
+    line-height: 1.6;
+  }
+  .cap-fuente mark {
+    color: inherit;
+    background: #c4dcff;
+  }
+  .cap-titulo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1rem;
+    margin-bottom: 0.8rem;
+  }
+  .cap-titulo b {
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .cap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .cap :is(th, td) {
+    padding: 0.65rem 0.4rem;
+    border-top: 1px solid var(--color-linea);
+    text-align: left;
+  }
+  .cap th {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-pizarra);
+  }
+  .cap :is(th, td):last-child {
+    text-align: right;
+    font-weight: 600;
+  }
+  .cap tr.on {
+    background: #eaf2ff;
+  }
+  .cap em {
+    padding: 0.12rem 0.5rem;
+    border-radius: 0.25rem;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #8a4b00;
+    background: #fff1d9;
+  }
+  .cap em.si {
+    color: #0a6b52;
+    background: #e2f5ee;
+  }
+  .cap-eventos li {
+    position: relative;
+    padding: 0.8rem 0 0 1.4rem;
+  }
+  .cap-eventos li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.08rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--color-cobalto);
+  }
+  .cap-eventos .si::before {
+    background: #0a6b52;
+  }
+  .cap-eventos .no {
+    color: var(--color-pizarra);
+  }
+  .cap-eventos .no::before {
+    background: none;
+    box-shadow: inset 0 0 0 2px #8fa3bd;
+  }
+  .cap-eventos code {
+    display: block;
+    font: 500 0.85rem/1.5 var(--font-mono);
+    color: var(--color-cobalto);
+  }
+  .cap-eventos small {
+    margin-top: 1.2rem;
+  }
+  .cap-productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem 0.8rem;
+    margin-top: 0.9rem;
+  }
+  .cap-productos i {
+    display: block;
+    padding: 0.7rem;
+    margin-bottom: 0.4rem;
+    border-radius: 0.35rem;
+    background: var(--color-nube);
+  }
+  .cap-productos svg {
+    height: 3.4rem;
+    margin: auto;
+  }
+  .cap-productos b {
+    line-height: 1.3;
+  }
+  .cap-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+  .cap-form p {
+    margin-top: 0.25rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #b9c7d9;
+    border-radius: 0.35rem;
+    font-weight: 600;
+  }
+  .cap-form .mal p {
+    border: 2px solid #c2410c;
+  }
+  .cap-form .mal span {
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    color: #a5360a;
+  }
+  .cap-galeria > div {
+    padding: 1.25rem 1.5rem 0;
+    margin: 0;
+  }
+  .cap-obras {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    padding-bottom: 1.4rem !important;
+  }
+  .cap-obras svg {
+    width: 100%;
+    margin-bottom: 0.7rem;
+    box-shadow: 0 12px 22px -14px #0b1d39b3;
+  }
+  .cap-obras span {
+    font-size: 0.82rem;
+    color: var(--color-pizarra);
+  }
+  @media (max-width: 1100px) {
+    .cap-ia {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+    .cap-ia .cap-lado {
+      display: none;
+    }
+  }
+  @media (max-width: 620px) {
+    :is(.cap-correo, .cap-ia, .cap-finanzas, .cap-facturas, .cap-mercado, .cap-salud) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cap > div {
+      padding: 1rem;
+    }
+    .cap-finanzas .cap-lado :is(span:not(.on), small) {
+      display: none;
+    }
+    .cap-finanzas .cap-lado .on,
+    .cap-finanzas .cap-lado b {
+      margin-bottom: 0;
+    }
+    .cap-productos > :nth-child(n + 4),
+    .cap-obras > :nth-child(3) {
+      display: none;
+    }
+    .cap-obras {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
