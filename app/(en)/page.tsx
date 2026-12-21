@@ -1,6 +1,7 @@
 import { MarcoPagina } from '@/components/marco-pagina';
 import { Demo } from '@/components/portada/demo';
 import { Hero } from '@/components/portada/hero';
+import { Proceso } from '@/components/portada/proceso/proceso';
 import { Proyectos } from '@/components/portada/proyectos';
 import { Servicios } from '@/components/portada/servicios';
 import { Tecnologias } from '@/components/portada/tecnologias';
@@ -19,6 +20,7 @@ export default function Pagina() {
         <Usos idioma="en" />
         <Proyectos idioma="en" />
         <Tecnologias idioma="en" />
+        <Proceso idioma="en" />
       </main>
     </MarcoPagina>
   );

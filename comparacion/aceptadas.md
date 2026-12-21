@@ -21,3 +21,8 @@ Cada fila que supere la tolerancia y se dé por buena se apunta aquí: página, 
 - `#projects`: 0,00 % en los cuatro anchos.
 - Comprobado aparte: con ventana de 1280 × 900 y movimiento sin reducir, los cuatro pisos de Servicios se apilan pegajosos en las mismas posiciones que en `dist/` (cinco posiciones de desplazamiento).
 - Las capturas se hacen con `reducedMotion: 'reduce'`. La entrada del panal de tecnologías (`dist/motion.js`) y el desplazamiento de las ventanas de Servicios (`data-velocidad`) no se han portado todavía (Tarea 16): con movimiento reducido las dos webs muestran el mismo estado.
+
+## Tareas 14 y 15: Proceso
+
+- `#process` en `/` y `/es/` con movimiento reducido: 0,00–0,07 % en los cuatro anchos. El DOM de las cuatro láminas visibles es idéntico al de `dist/` (mismo contenido de cada SVG, mismo texto de la sección).
+- Comprobado aparte, con movimiento: cada escena congelada con un reloj virtual en tres instantes de su guion (1280 y 375 px, las dos lenguas, 48 capturas): 0,00–0,47 % salvo Prototipo a los 6,6 s en 1280 px (1,1–1,2 %). En ese instante los dos bloques de la derecha se cruzan a unos 160 px/s y Motion 14 (`dist/`) arranca la escena con la hora del último cuadro, así que va entre 0,3 y 1 cuadro por delante (desplazamiento de 0,9 a 3 px que cambia de una ejecución a otra en `dist/`; en la versión nueva siempre da lo mismo). No se ve a simple vista.
