@@ -8,6 +8,7 @@ import { marcarDemoLista, useDemoLista } from '@/lib/demo-lista';
 import { calcular, copiar, modeloInicial, pendiente, type Clave, type Datos, type EstadoPedido, type Modelo } from '@/lib/demo-modelo';
 import { formatear, formatoDinero } from '@/lib/formato';
 import type { Idioma } from '@/lib/rutas';
+import { useInclinacion } from './inclinacion';
 import { Mando, Puntero, Subtitulo, Vuelos, useRecorrido } from './recorrido';
 
 /*
@@ -86,6 +87,7 @@ export function DemoCliente({ textos, idioma }: { textos: DemoTextos; idioma: Id
   const { pedidos } = textos;
 
   const raiz = useRef<HTMLDivElement>(null);
+  useInclinacion(raiz);
   const app = useRef<HTMLDivElement>(null);
   const lente = useRef<HTMLDivElement>(null);
   const cuerpo = useRef<HTMLDivElement>(null);

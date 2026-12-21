@@ -1,5 +1,6 @@
 import { LOGOS, tecnologias } from '@/content/tecnologias';
 import type { Idioma } from '@/lib/rutas';
+import { PanalVivo } from './panal-vivo';
 
 /**
  * Tecnologías: panal de logos. Los estilos del panal (.panal y los estados `silueta`, `matices`, `apaisado`) están en
@@ -15,7 +16,7 @@ export function Tecnologias({ idioma }: { idioma: Idioma }) {
           <p className="mt-6 max-w-[28em] text-pizarra">{textos.intro}</p>
         </div>
         <div className="panal">
-          <ul aria-label={textos.etiqueta}>
+          <PanalVivo etiqueta={textos.etiqueta}>
             {LOGOS.map((logo) => (
               <li className={logo.estilo} key={logo.archivo}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -23,7 +24,7 @@ export function Tecnologias({ idioma }: { idioma: Idioma }) {
                 <span>{logo.nombre}</span>
               </li>
             ))}
-          </ul>
+          </PanalVivo>
         </div>
       </div>
     </section>

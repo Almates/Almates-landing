@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { Icono } from '@/components/ui/icono';
 import { ENLACES_PISOS, serviciosPortada, TIPO_SOPORTE, type FilaMuestra } from '@/content/servicios-portada';
 import { ruta, type Idioma } from '@/lib/rutas';
+import { Flotante } from './flotante';
 
 /**
  * Estilo de cada piso (.piso, .piso-claro/-cobalto/-cielo de dist/styles.css). En pantalla alta y sin movimiento
@@ -62,15 +63,15 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
   const textos = serviciosPortada[idioma];
   const { pedidos, api, extraccion, soporte } = textos.muestras;
   const muestras = [
-    <div key="pedidos" className={`bg-white text-marino ${VENTANA}`} data-velocidad="0.07">
+    <Flotante key="pedidos" className={`bg-white text-marino ${VENTANA}`} velocidad={0.07}>
       <div className="text-base leading-normal">
         <Titulo>{pedidos.titulo}</Titulo>
         {pedidos.filas.map((fila) => (
           <Fila fila={fila} key={fila.nombre} />
         ))}
       </div>
-    </div>,
-    <div key="api" className={`bg-marino text-white ${VENTANA}`} data-velocidad="0.07">
+    </Flotante>,
+    <Flotante key="api" className={`bg-marino text-white ${VENTANA}`} velocidad={0.07}>
       <div className="text-base leading-normal">
         <Titulo>{api.titulo}</Titulo>
         <code className="mx-0 mt-0 mb-[0.8rem] block border-b border-(--line-dark) pb-[0.8rem] text-cielo [font:500_0.95rem/1.7_var(--font-mono)] whitespace-pre-wrap">
@@ -89,8 +90,8 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
           {'\n}'}
         </pre>
       </div>
-    </div>,
-    <div key="extraccion" className={`bg-white text-marino ${VENTANA}`} data-velocidad="0.07">
+    </Flotante>,
+    <Flotante key="extraccion" className={`bg-white text-marino ${VENTANA}`} velocidad={0.07}>
       <div className="text-base leading-normal">
         <Titulo>{extraccion.titulo}</Titulo>
         <div className="mb-[0.9rem] rounded-[0.4rem] bg-nube px-4 py-[0.9rem]">
@@ -107,15 +108,15 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
           <Fila fila={fila} key={fila.nombre} />
         ))}
       </div>
-    </div>,
-    <div key="soporte" className={`bg-white text-marino ${VENTANA}`} data-velocidad="0.07">
+    </Flotante>,
+    <Flotante key="soporte" className={`bg-white text-marino ${VENTANA}`} velocidad={0.07}>
       <div className="text-base leading-normal">
         <Titulo>{soporte.titulo}</Titulo>
         {soporte.filas.map((fila) => (
           <Fila fila={fila} key={fila.nombre} />
         ))}
       </div>
-    </div>,
+    </Flotante>,
   ];
 
   return (

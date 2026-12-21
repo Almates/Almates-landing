@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { alCuadro } from '@/lib/cuadro-scroll';
 import { useDemoLista } from '@/lib/demo-lista';
 import { ENLACE_NAV } from './estilos';
 
@@ -115,6 +116,34 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
     pintar();
     addEventListener('scroll', pintar, { passive: true });
     return () => removeEventListener('scroll', pintar);
+  }, [portada]);
+
+  // Sección activa (antes en motion.js): el último enlace cuya sección ha subido del 40 % de la ventana lleva
+  // aria-current="location", y al llegar al final de la página el último (Contacto). Se escribe en el DOM, no en
+  // props, para que cada cuadro solo toque los enlaces que cambian y comparta lectura con el resto de movimiento.
+  useEffect(() => {
+    const barra = cabecera.current;
+    if (!portada || !barra) return;
+    const enlaces = [...barra.querySelectorAll<HTMLElement>('#navigation > a:not([data-idioma]), .nav-boton, .nav-contact')].map((enlace) => ({
+      enlace,
+      destino: document.querySelector(enlace.dataset.seccion ?? (enlace as HTMLAnchorElement).hash),
+    }));
+    const baja = alCuadro(() => {
+      const h = innerHeight;
+      const cimas = enlaces.map(({ destino }) => destino?.getBoundingClientRect().top ?? Infinity);
+      const alFinal = Math.max(0, scrollY) + h >= document.documentElement.scrollHeight - 2;
+      let activo = alFinal ? enlaces.length - 1 : -1;
+      if (!alFinal) cimas.forEach((cima, i) => cima <= h * 0.4 && (activo = i));
+      return () =>
+        enlaces.forEach(({ enlace }, i) => {
+          if (i === activo) enlace.setAttribute('aria-current', 'location');
+          else enlace.removeAttribute('aria-current');
+        });
+    });
+    return () => {
+      baja();
+      enlaces.forEach(({ enlace }) => enlace.removeAttribute('aria-current'));
+    };
   }, [portada]);
 
   const claro = portada && !bajado && !abierto;
