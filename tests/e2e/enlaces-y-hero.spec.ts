@@ -51,6 +51,38 @@ test.describe('Enlaces profundos', () => {
 });
 
 test.describe('Hero con la cascada de luz', () => {
+  for (const [ruta, ancho, alto] of [
+    ['/', 320, 568],
+    ['/es/', 347, 533],
+    ['/es/', 390, 844],
+    ['/', 768, 1024],
+  ] as const) {
+    test(`en móvil ${ruta} separa el texto del haz y muestra la ventana completa a ${ancho} px`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await page.goto(ruta);
+      await page.evaluate(() => document.fonts.ready);
+      const hero = page.locator('#home');
+      const lienzo = hero.locator('.hx-cascada');
+      await expect
+        .poll(async () => (await lienzo.isHidden()) || (await hero.evaluate((el) => el.style.getPropertyValue('--haz-x'))))
+        .toBeTruthy();
+      if (await lienzo.isVisible()) {
+        const hueco = await hero.evaluate((el) => {
+          const haz = parseFloat(el.style.getPropertyValue('--haz-x'));
+          const bloques = el.querySelectorAll('h1, .lead, .hero-actions a');
+          const derecha = Math.max(...Array.from(bloques, (bloque) => bloque.getBoundingClientRect().right));
+          return el.getBoundingClientRect().left + haz - derecha;
+        });
+        expect(hueco).toBeGreaterThanOrEqual(ancho * 0.08);
+      }
+      await expect(hero.locator('.hx-app')).toBeInViewport({ ratio: 1 });
+      // Al escalar la interfaz, IntersectionObserver redondea las fracciones de píxel de los elementos interiores.
+      for (const selector of ['.hx-riel', '.hx-lado', '.hx-col h5', '.hx-bandeja']) {
+        await expect(hero.locator(selector).last()).toBeInViewport({ ratio: 0.9999 });
+      }
+    });
+  }
+
   test('con WebGL el lienzo existe y la página no da errores', async ({ page }) => {
     await page.goto('/');
     const lienzo = page.locator('#home canvas.hx-cascada');

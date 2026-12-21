@@ -78,8 +78,6 @@ export function Cascada() {
 
     const reducido = matchMedia('(prefers-reduced-motion: reduce)');
     const dpr = Math.min(devicePixelRatio || 1, DPR_MAX);
-    let caja = { l: 0, t: 0, r: 0, b: 0 };
-    let x = 0;
     let t = 7;
     let antes = 0;
     let visible = true;
@@ -96,12 +94,23 @@ export function Cascada() {
       return derecha;
     };
 
+    const hazEscritorio = (h: DOMRect, v: DOMRect) => {
+      let x = Math.min(v.right - v.width * 0.12, Math.max(bordeTexto() + 90, v.left + v.width * 0.6));
+      // El haz no cae encima de un enlace del menú: se aparta a su derecha.
+      const enlaces = [...document.querySelectorAll('header #navigation > a:not([hidden]), header .nav-boton, header .nav-contact')]
+        .map((a) => a.getBoundingClientRect())
+        .filter((r) => r.width)
+        .sort((a, b) => a.left - b.left);
+      for (const r of enlaces) {
+        const izquierda = r.left - 28;
+        const derecha = r.right + 28;
+        if (x > izquierda && x < derecha) x = derecha + 6;
+      }
+      return Math.min(x, v.right - v.width * 0.08) - h.left;
+    };
+
     const pintar = () => {
-      gl.uniform2f(u.res, canvas.width, canvas.height);
       gl.uniform1f(u.t, t);
-      gl.uniform1f(u.dpr, dpr);
-      gl.uniform4f(u.win, caja.l, caja.t, caja.r, caja.b);
-      gl.uniform1f(u.x, x);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
@@ -111,20 +120,15 @@ export function Cascada() {
       canvas.width = Math.round(h.width * dpr);
       canvas.height = Math.round(h.height * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      caja = { l: v.left - h.left, t: v.top - h.top, r: v.right - h.left, b: v.bottom - h.top };
-      const ancho = caja.r - caja.l;
-      x = Math.min(caja.r - ancho * 0.12, Math.max(bordeTexto() - h.left + 90, caja.l + ancho * 0.6));
-      // El haz no cae encima de un enlace del menú: se aparta a su derecha.
-      const enlaces = [...document.querySelectorAll('header #navigation > a:not([hidden]), header .nav-boton, header .nav-contact')]
-        .map((a) => a.getBoundingClientRect())
-        .filter((r) => r.width)
-        .sort((a, b) => a.left - b.left);
-      for (const r of enlaces) {
-        const izquierda = r.left - h.left - 28;
-        const derecha = r.right - h.left + 28;
-        if (x > izquierda && x < derecha) x = derecha + 6;
-      }
-      x = Math.min(x, caja.r - ancho * 0.08);
+      const caja = { l: v.left - h.left, t: v.top - h.top, r: v.right - h.left, b: v.bottom - h.top };
+      const movil = parseFloat(getComputedStyle(hero).getPropertyValue('--haz-movil'));
+      const x = movil ? h.width * movil / 100 : hazEscritorio(h, v);
+      // En móvil también reducimos el grosor del haz y su halo, manteniendo el impacto en el canto de la ventana.
+      const escala = Math.min(1, h.width / 960);
+      gl.uniform2f(u.res, canvas.width, canvas.height);
+      gl.uniform1f(u.dpr, dpr * escala);
+      gl.uniform4f(u.win, caja.l / escala, caja.t / escala, caja.r / escala, caja.b / escala);
+      gl.uniform1f(u.x, x / escala);
       // La capa escondida del hover deja libre la columna de luz y el canto de la ventana.
       hero.style.setProperty('--haz-x', `${x.toFixed(1)}px`);
       hero.style.setProperty('--win-t', `${caja.t.toFixed(1)}px`);
@@ -135,7 +139,7 @@ export function Cascada() {
         hero.style.setProperty('--copia-t', `${(titular.top - h.top).toFixed(1)}px`);
         hero.style.setProperty('--copia-b', `${(botones.bottom - h.top).toFixed(1)}px`);
       }
-      ventana.style.setProperty('--impacto', `${(((x - caja.l) / ancho) * 100).toFixed(2)}%`);
+      ventana.style.setProperty('--impacto', `${(((x - caja.l) / v.width) * 100).toFixed(2)}%`);
       pintar();
     };
 

@@ -8,11 +8,10 @@ import { VentanaHero } from './ventana-hero';
 
 // Los dos enlaces del hero: botón azul al contacto y enlace a Usos en cristal oscuro.
 const ENLACE =
-  'inline-flex min-h-[3.35rem] items-center justify-center gap-[0.7rem] rounded-[0.375rem] px-[1.45rem] py-[0.8rem] ' +
-  '[font:var(--at-button)] transition-[background-color,color,border-color] duration-200 forced-colors:border forced-colors:border-solid forced-colors:border-current';
+  'inline-flex items-center justify-center rounded-[0.375rem] transition-[background-color,color,border-color] duration-200 ' +
+  'forced-colors:border forced-colors:border-solid forced-colors:border-current';
 
-/** Portada: la primera pantalla es de los textos y la cascada de luz; la ventana de la aplicación, donde choca la
-    luz, empieza justo debajo y ocupa casi otra pantalla. */
+/** El haz cae junto al texto y desemboca en la ventana de la aplicación. */
 export function Hero({ idioma }: { idioma: Idioma }) {
   const textos = hero[idioma];
   const o = textos.oculto;
@@ -112,15 +111,15 @@ export function Hero({ idioma }: { idioma: Idioma }) {
         </div>
       </div>
 
-      <div className="frame hero-copy relative flex min-h-[calc(100svh_+_2rem)] flex-col justify-center pt-(--bar) pb-[clamp(2rem,6vh,4rem)] text-left">
+      <div className="frame hero-copy relative flex flex-col justify-center text-left">
         <div className="hx-vidrio" aria-hidden="true" />
         <h1 id="titular">
           {textos.titulo.linea1}
           <br />
           {textos.titulo.linea2} <span className="whitespace-nowrap">{textos.titulo.resalte}</span>
         </h1>
-        <p className="lead mt-[1.4rem] max-w-[29em] [font-size:clamp(1.02rem,1.25vw,1.18rem)] leading-[1.55] text-[#a3a8b3]">{textos.lead}</p>
-        <div className="hero-actions mt-[2.2rem] flex flex-wrap justify-start gap-[0.85rem] max-[400px]:*:flex-[1_1_100%]">
+        <p className="lead">{textos.lead}</p>
+        <div className="hero-actions">
           <a className={`group bg-cobalto text-white hover:bg-[#1440c4] ${ENLACE}`} href="#contact">
             {textos.cta}{' '}
             <Icono id="i-derecha" className="transition-transform duration-300 ease-salida group-hover:translate-x-[3px]" />
