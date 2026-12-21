@@ -1,7 +1,8 @@
 import { proceso } from '@/content/proceso';
 import type { Idioma } from '@/lib/rutas';
 import { EscenaAnalisis, EscenaDesarrollo, EscenaLanzamiento, EscenaPrototipo } from './escenas';
-import { Lamina, Lienzo, ListaFases, ProcesoVivo } from './laminas';
+import { ProcesoVivo } from './fase';
+import { Lamina, Lienzo, ListaFases } from './laminas';
 
 /**
  * Proceso: cuatro fases con una lámina animada cada una (dist/proceso.css, dist/proceso.js y la parte de Proceso de
