@@ -17,9 +17,9 @@ interface Opciones {
 }
 
 export function metadatos({ pagina, idioma, titulo, descripcion, ogTitulo, ogDescripcion, ogAlt, indexable = true }: Opciones): Metadata {
-  const imagen = idioma === 'es' ? '/assets/tarjeta-social-es.png' : '/assets/tarjeta-social.png';
+  const imagen = `${WEB}/assets/${idioma === 'es' ? 'tarjeta-social-es.png' : 'tarjeta-social.png'}`;
   return {
-    metadataBase: new URL(WEB),
+    // Sin metadataBase: Next quita la barra final de https://tecalmates.com/ al resolver URL relativas. Todo va absoluto.
     title: { absolute: titulo },
     description: descripcion,
     ...(indexable
