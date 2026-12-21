@@ -15,10 +15,14 @@ const HACES_MOVIL = {
 const TONOS = ['#0fc2b3', '#3d9eff', '#174edd', '#7a4df5'];
 const ESTRECHA = '(max-width: 720px)';
 
+// Se crea la primera vez que se pide, ya en el cliente.
+let consulta: MediaQueryList | undefined;
+const estrechaMQ = () => (consulta ??= matchMedia(ESTRECHA));
+
 function suscribir(aviso: () => void) {
-  const consulta = matchMedia(ESTRECHA);
-  consulta.addEventListener('change', aviso);
-  return () => consulta.removeEventListener('change', aviso);
+  const mq = estrechaMQ();
+  mq.addEventListener('change', aviso);
+  return () => mq.removeEventListener('change', aviso);
 }
 
 /**
@@ -28,7 +32,7 @@ function suscribir(aviso: () => void) {
 export function Hilos({ tipo }: { tipo: 'datos' | 'conexiones' }) {
   const estrecha = useSyncExternalStore(
     suscribir,
-    () => matchMedia(ESTRECHA).matches,
+    () => estrechaMQ().matches,
     () => null,
   );
   const haces = estrecha === null ? [] : (estrecha ? HACES_MOVIL : HACES)[tipo];

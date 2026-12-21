@@ -54,7 +54,7 @@ export function CapasVivas({ children }: { children: ReactNode }) {
     const pantalla = new IntersectionObserver(([e]) => capas.classList.toggle('viva', e.isIntersecting));
     pantalla.observe(capas);
     addEventListener('scroll', alDesplazar, { passive: true });
-    hero.addEventListener('pointermove', alMover);
+    hero.addEventListener('pointermove', alMover, { passive: true });
     reduceMotion.addEventListener('change', alCambiar);
 
     capas.classList.add('lista');
@@ -83,7 +83,7 @@ export function CapasVivas({ children }: { children: ReactNode }) {
       cancelAnimationFrame(pendiente);
       pantalla.disconnect();
       removeEventListener('scroll', alDesplazar);
-      hero.removeEventListener('pointermove', alMover);
+      hero.removeEventListener('pointermove', alMover, { passive: true } as EventListenerOptions);
       reduceMotion.removeEventListener('change', alCambiar);
     };
   }, []);

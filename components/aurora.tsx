@@ -18,7 +18,7 @@ const TRAMOS = 150;
 
 /**
  * Aurora de hilos de luz con WebGL (dist/aurora.js). Decorativa: la usan el hero, el contacto y las páginas de servicio.
- * Ocupa toda su sección (que debe ser `position: relative`) y pausa el dibujo fuera de pantalla, con la pestaña oculta
+ * Ocupa toda su sección (que necesita `relative isolate`: el envoltorio va con `z-[-1]`) y pausa el dibujo fuera de pantalla, con la pestaña oculta
  * y con movimiento reducido (entonces dibuja un solo cuadro). Sin WebGL quedan los velos de color del fondo.
  */
 export function Aurora({ desde, hasta, segundos = 8, className = '' }: AuroraProps) {
@@ -168,7 +168,7 @@ export function Aurora({ desde, hasta, segundos = 8, className = '' }: AuroraPro
     pantalla.observe(canvas);
     document.addEventListener('visibilitychange', arrancar);
     reduceMotion.addEventListener('change', arrancar);
-    seccion.addEventListener('pointermove', mover as EventListener);
+    seccion.addEventListener('pointermove', mover as EventListener, { passive: true });
     medir();
     arrancar();
 
@@ -180,7 +180,7 @@ export function Aurora({ desde, hasta, segundos = 8, className = '' }: AuroraPro
       pantalla.disconnect();
       document.removeEventListener('visibilitychange', arrancar);
       reduceMotion.removeEventListener('change', arrancar);
-      seccion.removeEventListener('pointermove', mover as EventListener);
+      seccion.removeEventListener('pointermove', mover as EventListener, { passive: true } as EventListenerOptions);
       gl.deleteBuffer(memoria);
       liberar();
     };
