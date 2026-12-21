@@ -151,7 +151,7 @@ export function MenuCliente({ textos, hrefs, portada, dentro, noImprimir, marca,
     <header
       ref={cabecera}
       className={cn(
-        'fixed inset-x-0 top-0 z-10 text-(color:--m-tinta) bg-(color:--m-fondo) [&_:focus-visible]:outline-(color:--m-acento)',
+        'absolute inset-x-0 top-0 z-10 text-(color:--m-tinta) bg-(color:--m-fondo) [&_:focus-visible]:outline-(color:--m-acento)',
         COLORES_OSCURO,
         sobreHero && COLORES_HERO,
         sobreHero && !desplegado && 'js:[--m-fondo:#0000]',

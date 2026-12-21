@@ -201,7 +201,8 @@ function Pantalla({ clase, p }: { clase: (typeof CLASES)[number]; p: UsosTextos[
 
 /**
  * Usos: seis tareas en una rejilla de tarjetas oscuras sobre fondo claro. Cada una dice cómo queda con el sistema,
- * cómo se hacía a mano (tachado) y lleva una mini interfaz que trabaja sola (components/portada/usos-vivos.tsx).
+ * cómo se hacía a mano (tachado) y lleva una mini interfaz que se anima al pasar el ratón por encima
+ * (components/portada/usos-vivos.tsx).
  */
 export function Usos({ idioma }: { idioma: Idioma }) {
   const textos = usos[idioma];

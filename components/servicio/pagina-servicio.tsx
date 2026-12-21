@@ -138,7 +138,7 @@ export function PaginaServicio({ idioma, servicio }: { idioma: Idioma; servicio:
 
         <section className="pb-(--band)">
           <div className={`frame ${REJILLA_2}`}>
-            <h2 className="sticky top-[calc(var(--bar)+2.5rem)] max-[960px]:static">{x.senalesTitulo}</h2>
+            <h2 className="sticky top-10 max-[960px]:static">{x.senalesTitulo}</h2>
             <ul>
               {x.senales.map((senal) => (
                 <li className="border-t border-solid border-linea py-[1.7rem] last:border-b" key={senal.titulo}>
@@ -267,7 +267,7 @@ export function PaginaServicio({ idioma, servicio }: { idioma: Idioma; servicio:
 
         <section className="py-(--band)">
           <div className="frame grid grid-cols-[1fr_1.4fr] items-start gap-x-[clamp(2rem,6vw,6rem)] gap-y-10 max-[960px]:grid-cols-[minmax(0,46rem)] max-[960px]:justify-center max-[960px]:gap-y-16">
-            <h2 className="sticky top-[calc(var(--bar)+2.5rem)] max-[960px]:static">{comunes.preguntas}</h2>
+            <h2 className="sticky top-10 max-[960px]:static">{comunes.preguntas}</h2>
             <div>
               {x.preguntas.map((p, i) => (
                 <PreguntaDetalle pregunta={p.pregunta} respuesta={p.respuesta} abierta={i === 0} key={p.pregunta} />

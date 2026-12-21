@@ -66,7 +66,7 @@ export function PaginaLegal({ idioma, pagina, contenido }: { idioma: Idioma; pag
           </p>
         </header>
         <nav
-          className="sticky top-[calc(var(--bar)+2rem)] self-start text-[0.95rem] leading-[1.4] max-[960px]:hidden print:hidden"
+          className="sticky top-8 self-start text-[0.95rem] leading-[1.4] max-[960px]:hidden print:hidden"
           aria-label={t.indice}
         >
           <ol className="list-none border-l border-linea">
@@ -94,7 +94,7 @@ export function PaginaLegal({ idioma, pagina, contenido }: { idioma: Idioma; pag
             </ul>
           </aside>
           {secciones.map((seccion) => (
-            <section key={seccion.id} id={seccion.id} className="scroll-mt-[calc(var(--bar)-1rem)] pt-[2.8rem]">
+            <section key={seccion.id} id={seccion.id} className="pt-[2.8rem]">
               <h2 className="[font-size:clamp(1.4rem,2.2vw,1.75rem)] leading-[1.25] tracking-[-0.03em]">{seccion.titulo}</h2>
               {seccion.contenido}
             </section>

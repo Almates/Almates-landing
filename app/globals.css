@@ -29,9 +29,13 @@
 @custom-variant js (.js &);
 
 /* Servicios de la portada (components/portada/servicios.tsx): los cuatro paneles se apilan pegajosos solo con ventana
-   alta y sin movimiento reducido. Es la media query `(min-width: 961px) and (min-height: 810px) and
+   alta y sin movimiento reducido. Es la media query `(min-width: 961px) and (min-height: 700px) and
    (prefers-reduced-motion: no-preference)`. */
-@custom-variant apilado (@media (min-width: 961px) and (min-height: 810px) and (prefers-reduced-motion: no-preference));
+@custom-variant apilado (@media (min-width: 961px) and (min-height: 700px) and (prefers-reduced-motion: no-preference));
+
+/* Escritorio con ventana baja (portátiles de 1366×768 o 1536×864 al 125 %): algunas secciones se compactan para caber
+   en una pantalla, como el formulario de contacto. */
+@custom-variant bajo (@media (min-width: 961px) and (max-height: 880px));
 
 /* Variables de color de la cabecera (components/menu/menu-cliente.tsx). Registradas para poder animarlas
    a la vez: la cabecera es la única que lleva transición y todo lo de dentro hereda estos colores. */
@@ -89,7 +93,6 @@
     --at-button: 700 1rem/1.5rem var(--font-sans);
     --at-label: 500 0.8125rem/1.125rem var(--font-mono);
     scroll-behavior: smooth;
-    scroll-padding-top: var(--bar);
   }
   /* La cabecera es más baja en móvil (bloque de 960px). */
   @media (max-width: 960px) {

@@ -21,7 +21,7 @@ export function Proceso({ idioma }: { idioma: Idioma }) {
     <section className="bg-nube py-(--band)" id="process" aria-labelledby="metodo">
       <ProcesoVivo>
         <div className="frame grid grid-cols-[1fr_1.05fr] items-start gap-[clamp(2.5rem,7vw,7rem)] max-[960px]:grid-cols-[minmax(0,46rem)] max-[960px]:justify-center max-[960px]:gap-y-16">
-          <div className="sticky top-[calc(var(--bar)+2.5rem)] max-[960px]:static">
+          <div className="sticky top-10 max-[960px]:static">
             <h2 id="metodo">{textos.titulo}</h2>
             <Lienzo className="isolate mt-6 grid before:relative before:-z-1 before:-m-4 before:bg-[radial-gradient(#b4c7e4_1px,transparent_1.4px)] before:bg-center before:bg-size-[20px_20px] before:[grid-area:1/1] before:[mask:radial-gradient(closest-side,#000_45%,transparent)] before:content-[''] max-[960px]:hidden">
               {escenas.map((escena, i) => (

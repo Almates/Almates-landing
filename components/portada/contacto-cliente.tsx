@@ -249,14 +249,14 @@ export function ContactoCliente({
     <>
       <form
         ref={formulario}
-        className="mx-auto mt-[clamp(2.2rem,4vw,3.4rem)] flow-root w-[min(100%,54rem)] rounded-[1.1rem] bg-white shadow-[0_0_0_1px_#0b1d391f,0_2px_4px_#0b1d390a,0_24px_40px_-20px_#17367a33,0_70px_110px_-40px_#17367a4d] transition-shadow duration-300 focus-within:shadow-[0_0_0_1.5px_var(--color-cobalto),0_0_0_6px_#174edd1f,0_24px_40px_-20px_#17367a33,0_70px_110px_-40px_#17367a4d]"
+        className="mx-auto mt-[clamp(2.2rem,4vw,3.4rem)] flow-root w-[min(100%,54rem)] rounded-[1.1rem] bajo:mt-5 bajo:w-[min(100%,50rem)] bg-white shadow-[0_0_0_1px_#0b1d391f,0_2px_4px_#0b1d390a,0_24px_40px_-20px_#17367a33,0_70px_110px_-40px_#17367a4d] transition-shadow duration-300 focus-within:shadow-[0_0_0_1.5px_var(--color-cobalto),0_0_0_6px_#174edd1f,0_24px_40px_-20px_#17367a33,0_70px_110px_-40px_#17367a4d]"
         noValidate
         hidden={!listo || recibido !== null}
         onSubmit={alEnviar}
         onInput={alEscribir}
         onClick={alPulsarHueco}
       >
-        <fieldset className="m-3 grid min-w-0 grid-cols-[repeat(5,auto)] gap-1 rounded-[0.7rem] bg-nube p-[0.3rem] max-[720px]:grid-cols-[repeat(2,minmax(0,1fr))]">
+        <fieldset className="m-3 grid min-w-0 grid-cols-[repeat(5,auto)] gap-1 rounded-[0.7rem] bg-nube p-[0.3rem] bajo:m-2 bajo:p-[0.25rem] max-[720px]:grid-cols-[repeat(2,minmax(0,1fr))]">
           <legend className="oculto">{textos.leyendaTipos}</legend>
           {textos.tipos.map((opcion) => (
             <label className="relative block cursor-pointer max-[720px]:last:col-span-full" key={opcion.valor}>
@@ -269,7 +269,7 @@ export function ContactoCliente({
                 onChange={() => setTipoElegido(opcion.valor)}
               />
               <span
-                className={`flex min-h-[2.75rem] items-center justify-center rounded-[0.5rem] px-[0.8rem] py-[0.4rem] text-center [font-size:0.98rem] leading-[1.25] font-semibold text-pizarra transition-[background-color,box-shadow,color] duration-200 peer-[:hover]:text-marino peer-checked:bg-white peer-checked:text-marino peer-checked:shadow-[0_0_0_1px_#0b1d3914,0_4px_10px_-3px_#0b1d3933] max-[720px]:px-[0.3rem] ${FOCO_ENTRADA}`}
+                className={`flex min-h-[2.75rem] items-center justify-center rounded-[0.5rem] px-[0.8rem] py-[0.4rem] text-center [font-size:0.98rem] leading-[1.25] font-semibold text-pizarra transition-[background-color,box-shadow,color] duration-200 peer-[:hover]:text-marino peer-checked:bg-white peer-checked:text-marino peer-checked:shadow-[0_0_0_1px_#0b1d3914,0_4px_10px_-3px_#0b1d3933] max-[720px]:px-[0.3rem] bajo:min-h-[2.3rem] bajo:text-[0.9rem] ${FOCO_ENTRADA}`}
               >
                 {opcion.etiqueta}
               </span>
@@ -282,7 +282,7 @@ export function ContactoCliente({
         <textarea
           ref={resumen}
           id="summary"
-          className={`block max-h-96 min-h-[9.5rem] w-full resize-none border-0 bg-transparent pt-[1.1rem] pb-[1.4rem] tracking-[-0.02em] text-marino outline-0 [field-sizing:content] [font:500_clamp(1.2rem,1.9vw,1.5rem)/1.5_var(--font-sans)] placeholder:text-[#66788f] placeholder:opacity-100 ${SANGRIA}`}
+          className={`block max-h-96 min-h-[9.5rem] w-full resize-none border-0 bg-transparent pt-[1.1rem] pb-[1.4rem] tracking-[-0.02em] text-marino outline-0 [field-sizing:content] [font:500_clamp(1.2rem,1.9vw,1.5rem)/1.5_var(--font-sans)] placeholder:text-[#66788f] placeholder:opacity-100 bajo:max-h-52 bajo:min-h-[5.6rem] bajo:pt-3 bajo:pb-3 bajo:[font:500_1.15rem/1.45_var(--font-sans)] ${SANGRIA}`}
           rows={4}
           maxLength={1000}
           placeholder={textos.resumenPlaceholders[tipo]}
@@ -293,7 +293,7 @@ export function ContactoCliente({
           required
         />
         <fieldset className={`m-0 min-w-0 border-0 py-0 ${SANGRIA}`}>
-          <legend className="float-left py-[0.45rem] pr-[0.9rem] pl-0 [font-size:0.95rem] leading-[1.5] text-pizarra max-[720px]:float-none">
+          <legend className="float-left py-[0.45rem] pr-[0.9rem] pl-0 [font-size:0.95rem] leading-[1.5] text-pizarra max-[720px]:float-none bajo:py-[0.3rem] bajo:text-[0.9rem]">
             {textos.leyendaProgramas}
           </legend>
           <div className="flex flex-wrap gap-[0.45rem]">
@@ -314,7 +314,7 @@ export function ContactoCliente({
                   }
                 />
                 <span
-                  className={`flex min-h-[2.35rem] items-center justify-center rounded-[2rem] px-[0.9rem] py-[0.3rem] [font-size:0.92rem] font-semibold shadow-[inset_0_0_0_1px_#b4c2d5] transition-[background-color,box-shadow,color] duration-200 peer-[:hover:not(:checked)]:shadow-[inset_0_0_0_1px_var(--color-cobalto)] peer-checked:bg-[#e6eeff] peer-checked:text-cobalto peer-checked:shadow-[inset_0_0_0_1.5px_var(--color-cobalto)] ${FOCO_ENTRADA}`}
+                  className={`flex min-h-[2.35rem] items-center justify-center rounded-[2rem] px-[0.9rem] py-[0.3rem] [font-size:0.92rem] bajo:min-h-[2rem] bajo:px-[0.75rem] bajo:[font-size:0.86rem] font-semibold shadow-[inset_0_0_0_1px_#b4c2d5] transition-[background-color,box-shadow,color] duration-200 peer-[:hover:not(:checked)]:shadow-[inset_0_0_0_1px_var(--color-cobalto)] peer-checked:bg-[#e6eeff] peer-checked:text-cobalto peer-checked:shadow-[inset_0_0_0_1.5px_var(--color-cobalto)] ${FOCO_ENTRADA}`}
                 >
                   {programa.etiqueta}
                 </span>
@@ -323,7 +323,7 @@ export function ContactoCliente({
           </div>
         </fieldset>
         <div
-          className="mt-[1.6rem] grid grid-cols-2 gap-px border-y border-linea bg-linea max-[560px]:grid-cols-[minmax(0,1fr)]"
+          className="mt-[1.6rem] grid grid-cols-2 gap-px border-y border-linea bg-linea max-[560px]:grid-cols-[minmax(0,1fr)] bajo:mt-4 bajo:grid-cols-[1fr_1.15fr_1fr_1.3fr]"
           role="group"
           aria-label={textos.datos.etiquetaGrupo}
         >
@@ -379,7 +379,7 @@ export function ContactoCliente({
           </Dato>
         </div>
         <label
-          className={`flex cursor-pointer gap-[0.8rem] pt-[1.1rem] [font-size:0.95rem] leading-[1.5] has-[[aria-invalid='true']]:text-[#a3261b] ${SANGRIA}`}
+          className={`flex cursor-pointer gap-[0.8rem] pt-[1.1rem] [font-size:0.95rem] leading-[1.5] bajo:pt-3 bajo:text-[0.88rem] has-[[aria-invalid='true']]:text-[#a3261b] ${SANGRIA}`}
         >
           <input
             ref={acepta}
@@ -400,16 +400,16 @@ export function ContactoCliente({
             {textos.permiso.despues}
           </span>
         </label>
-        <div className="flex items-center gap-[1.2rem] py-[0.9rem] pr-[0.9rem] pl-[clamp(1.2rem,3vw,1.9rem)] max-[720px]:flex-wrap max-[720px]:pl-[0.9rem]">
+        <div className="flex items-center gap-[1.2rem] py-[0.9rem] pr-[0.9rem] pl-[clamp(1.2rem,3vw,1.9rem)] max-[720px]:flex-wrap max-[720px]:pl-[0.9rem] bajo:py-[0.6rem] bajo:pr-[0.6rem]">
           <p
-            className={`flex-1 [font-size:0.95rem] leading-[1.45] max-[720px]:flex-[1_0_100%] max-[720px]:px-[0.3rem] max-[720px]:pt-0 max-[720px]:pb-[0.4rem] ${nota.falta ? 'font-semibold text-[#a3261b]' : 'text-pizarra'}`}
+            className={`flex-1 [font-size:0.95rem] leading-[1.45] bajo:text-[0.88rem] max-[720px]:flex-[1_0_100%] max-[720px]:px-[0.3rem] max-[720px]:pt-0 max-[720px]:pb-[0.4rem] ${nota.falta ? 'font-semibold text-[#a3261b]' : 'text-pizarra'}`}
             id="brief-nota"
             role="status"
           >
             {nota.texto}
           </p>
           <button
-            className="group inline-flex min-h-[3.1rem] items-center justify-center gap-[0.7rem] rounded-[0.5rem] bg-cobalto px-[1.45rem] py-[0.8rem] whitespace-nowrap text-white [font:var(--at-button)] transition-[background-color,color,border-color] duration-200 hover:bg-[#1440c4] disabled:bg-pizarra! max-[720px]:flex-[1_1_auto] forced-colors:border forced-colors:border-current"
+            className="group inline-flex min-h-[3.1rem] items-center justify-center gap-[0.7rem] rounded-[0.5rem] bg-cobalto px-[1.45rem] py-[0.8rem] bajo:min-h-[2.75rem] bajo:py-[0.6rem] whitespace-nowrap text-white [font:var(--at-button)] transition-[background-color,color,border-color] duration-200 hover:bg-[#1440c4] disabled:bg-pizarra! max-[720px]:flex-[1_1_auto] forced-colors:border forced-colors:border-current"
             type="submit"
             disabled={enviando}
           >
@@ -443,7 +443,7 @@ export function ContactoCliente({
         </button>
       </div>
       <div
-        className="mt-[2.4rem] text-center"
+        className="mt-[2.4rem] text-center bajo:mt-5"
         role="group"
         aria-labelledby="ejemplos-titulo"
         hidden={!listo || recibido !== null || ocultarEjemplos}
@@ -451,10 +451,10 @@ export function ContactoCliente({
         <p className="text-pizarra [font-size:0.98rem]" id="ejemplos-titulo">
           {textos.ejemplos.titulo}
         </p>
-        <div className="mt-[0.8rem] flex flex-wrap justify-center gap-[0.6rem]">
+        <div className="mt-[0.8rem] flex flex-wrap justify-center gap-[0.6rem] bajo:mt-2 bajo:gap-2">
           {textos.ejemplos.botones.map((etiqueta, i) => (
             <button
-              className="min-h-[2.75rem] rounded-[2rem] bg-[#ffffffd9] px-[1.1rem] py-2 [font-size:0.96rem] font-semibold shadow-[inset_0_0_0_1px_#b4c2d5] transition-[box-shadow,color] duration-200 hover:text-cobalto hover:shadow-[inset_0_0_0_1px_var(--color-cobalto)] aria-pressed:bg-[#e6eeff] aria-pressed:text-cobalto aria-pressed:shadow-[inset_0_0_0_1.5px_var(--color-cobalto)]!"
+              className="min-h-[2.75rem] rounded-[2rem] bg-[#ffffffd9] px-[1.1rem] py-2 [font-size:0.96rem] bajo:min-h-[2.4rem] bajo:py-1 bajo:[font-size:0.9rem] font-semibold shadow-[inset_0_0_0_1px_#b4c2d5] transition-[box-shadow,color] duration-200 hover:text-cobalto hover:shadow-[inset_0_0_0_1px_var(--color-cobalto)] aria-pressed:bg-[#e6eeff] aria-pressed:text-cobalto aria-pressed:shadow-[inset_0_0_0_1.5px_var(--color-cobalto)]!"
               type="button"
               aria-pressed={i === ejemploActual}
               onClick={() => usarEjemplo(i)}
@@ -465,7 +465,7 @@ export function ContactoCliente({
           ))}
         </div>
       </div>
-      <div className="relative mt-[2.6rem] flex flex-wrap items-center justify-center gap-x-[0.6rem] gap-y-[0.2rem]">
+      <div className="relative mt-[2.6rem] bajo:mt-3 flex flex-wrap items-center justify-center gap-x-[0.6rem] gap-y-[0.2rem]">
         <span className="text-pizarra">{textos.correo.antes}</span>
         <a
           ref={enlaceCorreo}
@@ -493,7 +493,7 @@ export function ContactoCliente({
 }
 
 const ENTRADA_DATO =
-  'w-full rounded-none border-0 bg-transparent px-[clamp(1.2rem,3vw,1.9rem)] pt-[2.05rem] pb-[0.85rem] tracking-[-0.01em] text-marino outline-0 [font:600_1.1rem/1.4_var(--font-sans)]';
+  'w-full rounded-none border-0 bg-transparent px-[clamp(1.2rem,3vw,1.9rem)] pt-[2.05rem] pb-[0.85rem] tracking-[-0.01em] text-marino outline-0 [font:600_1.1rem/1.4_var(--font-sans)] bajo:px-4 bajo:pt-[1.7rem] bajo:pb-[0.55rem] bajo:[font:600_1rem/1.4_var(--font-sans)]';
 
 /** Casilla de datos: etiqueta flotante sobre el campo. Se pone roja si el campo lleva aria-invalid. */
 function Dato({
@@ -510,7 +510,7 @@ function Dato({
   return (
     <div className="group relative bg-white transition-colors duration-200 focus-within:bg-[#f3f7ff] focus-within:shadow-[inset_0_-2px_var(--color-cobalto)] has-[[aria-invalid='true']]:bg-[#fff5f3]! has-[[aria-invalid='true']]:shadow-[inset_0_-2px_#a3261b]!">
       <label
-        className="pointer-events-none absolute inset-x-[clamp(1.2rem,3vw,1.9rem)] top-[0.8rem] [font-size:0.88rem] leading-[1.4] text-pizarra group-focus-within:text-cobalto group-has-[[aria-invalid='true']]:text-[#a3261b]!"
+        className="pointer-events-none absolute inset-x-[clamp(1.2rem,3vw,1.9rem)] top-[0.8rem] [font-size:0.88rem] bajo:inset-x-4 bajo:top-[0.6rem] bajo:text-[0.8rem] bajo:whitespace-nowrap leading-[1.4] text-pizarra group-focus-within:text-cobalto group-has-[[aria-invalid='true']]:text-[#a3261b]!"
         htmlFor={id}
       >
         {etiqueta}

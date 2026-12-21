@@ -6,7 +6,7 @@ export function Preguntas({ idioma }: { idioma: Idioma }) {
   return (
     <section className="py-(--band)" id="faq" aria-labelledby="preguntas-titulo">
       <div className="frame grid grid-cols-[1fr_1.4fr] items-start gap-x-[clamp(2rem,6vw,6rem)] gap-y-10 max-[960px]:grid-cols-[minmax(0,46rem)] max-[960px]:justify-center max-[960px]:gap-y-16">
-        <h2 className="sticky top-[calc(var(--bar)+2.5rem)] max-[960px]:static" id="preguntas-titulo">
+        <h2 className="sticky top-10 max-[960px]:static" id="preguntas-titulo">
           {textos.titulo}
         </h2>
         <div>
