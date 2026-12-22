@@ -1,25 +1,29 @@
 import { describe, expect, it } from 'vitest';
 import { DATOS_LEGALES, faltan, legalesCompletos } from './legal';
 
-const completos = {
-  ...DATOS_LEGALES,
-  titular: 'Almates LLC',
-  identificacion: '12-3456789',
-  domicilio: 'Calle 1, Ciudad',
-  ley: { es: 'las leyes de Florida', en: 'the laws of Florida' },
-};
-
 describe('datos legales', () => {
-  it('lista los obligatorios que faltan, en orden', () => {
-    expect(faltan(DATOS_LEGALES)).toEqual(['titular', 'identificacion', 'domicilio', 'ley']);
+  it('identifica a la sociedad por el registro de Texas y tiene completos los datos públicos', () => {
+    expect(DATOS_LEGALES.titular).toBe('ALMATECH LLC');
+    expect(DATOS_LEGALES.identificacion).toBe('6000111614');
+    expect(DATOS_LEGALES.domicilio).toContain('Richmond');
+    expect(faltan()).toEqual([]);
+    expect(legalesCompletos()).toBe(true);
   });
 
-  it('no falta nada cuando están todos', () => {
-    expect(faltan(completos)).toEqual([]);
-    expect(legalesCompletos(completos)).toBe(true);
+  it('lista los obligatorios que faltan, en orden, aunque solo contengan espacios', () => {
+    const incompletos = {
+      ...DATOS_LEGALES,
+      titular: '',
+      identificacion: ' ',
+      domicilio: '',
+      ley: { es: '', en: '' },
+    };
+    expect(faltan(incompletos)).toEqual(['titular', 'identificacion', 'domicilio', 'ley']);
+    expect(legalesCompletos(incompletos)).toBe(false);
   });
 
-  it('la ley cuenta como pendiente si falta en uno de los dos idiomas', () => {
-    expect(faltan({ ...completos, ley: { es: 'las leyes de Florida', en: '' } })).toEqual(['ley']);
+  it.each(['es', 'en'])('la ley cuenta como pendiente si falta en %s', (idioma) => {
+    const ley = { ...DATOS_LEGALES.ley, [idioma]: '' };
+    expect(faltan({ ...DATOS_LEGALES, ley })).toEqual(['ley']);
   });
 });

@@ -21,7 +21,7 @@ export const privacidad: Bilingue<PaginaLegal> = {
         titulo: 'Quién es responsable de tus datos',
         contenido: (
           <>
-            <p>El responsable de los datos que nos das en esta web es:</p>
+            <p><Dato valor={DATOS_LEGALES.titular} pendiente="Pendiente: nombre legal" /> es responsable del tratamiento de los datos que nos facilitas en esta web.</p>
             <FichaTitular idioma="es" />
           </>
         ),
@@ -161,7 +161,7 @@ export const privacidad: Bilingue<PaginaLegal> = {
         titulo: 'Who is responsible for your data',
         contenido: (
           <>
-            <p>The party responsible for the data you give us on this website is:</p>
+            <p><Dato valor={DATOS_LEGALES.titular} pendiente="Pending: legal name" /> is responsible for processing the personal data you provide on this website.</p>
             <FichaTitular idioma="en" />
           </>
         ),

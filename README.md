@@ -91,20 +91,20 @@ Los layouts `app/(en)/layout.tsx` y `app/(es)/layout.tsx` envuelven las páginas
 
 ### Datos legales
 
-Rellena `DATOS_LEGALES` en `lib/legal.ts`:
+La ficha de privacidad y términos usa los datos públicos de `DATOS_LEGALES` en `lib/legal.ts`.
 
 | Campo | Uso |
 | --- | --- |
 | `titular` | Nombre legal de la empresa o persona responsable. |
-| `identificacion` | Número fiscal o de registro. |
-| `domicilio` | Dirección completa. |
+| `identificacion` | Número de registro de la Secretaría de Estado de Texas. El EIN queda fuera de la web. |
+| `domicilio` | Ubicación de la empresa que se muestra en la web. |
 | `ley.es` y `ley.en` | Ley aplicable, redactada en ambos idiomas. |
 | `correo` | Contacto que utilizan los textos legales. |
 | `conservacion.es` y `conservacion.en` | Plazo de conservación que promete la política de privacidad. |
 | `plazo.es` y `plazo.en` | Plazo de respuesta a solicitudes sobre datos personales. |
 | `fecha` | Fecha de versión de los textos legales, en formato `AAAA-MM-DD`. |
 
-Actualmente están vacíos `titular`, `identificacion`, `domicilio` y las dos versiones de `ley`. `faltan()` y `legalesCompletos()` comprueban esos cuatro campos; para la ley exigen texto en los dos idiomas. No comprueban la suficiencia jurídica de lo escrito.
+`faltan()` y `legalesCompletos()` comprueban que `titular`, `identificacion`, `domicilio` y las dos versiones de `ley` tengan contenido. La revisión jurídica de los textos se hace por separado.
 
 Mientras falte alguno, **privacidad y términos**, en los dos idiomas, llevan `noindex`, no tienen canonical ni alternativas `hreflang` y quedan fuera del sitemap. Los datos vacíos que se muestran en las páginas aparecen resaltados como pendientes. Al completar todos los obligatorios y recompilar, se elimina esa restricción de indexación, se añaden canonical y alternativas y ambas páginas entran en el sitemap. Esto permite su indexación; no garantiza que un buscador las indexe.
 
@@ -136,7 +136,7 @@ Con una dirección configurada, el navegador envía un **POST con `Content-Type:
   "correo": "ana@example.com",
   "empresa": "",
   "telefono": "",
-  "privacidad": "2026-12-20"
+  "privacidad": "2026-12-22"
 }
 ```
 

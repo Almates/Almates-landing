@@ -4,10 +4,11 @@ import type { Bilingue, Idioma } from '@/lib/rutas';
 import type { ReactNode } from 'react';
 
 interface Textos {
-  nombreComercial: string;
+  marca: string;
   titular: string;
   identificacion: string;
   direccion: string;
+  pais: string;
   correo: string;
   pendienteTitular: string;
   pendienteIdentificacion: string;
@@ -16,24 +17,26 @@ interface Textos {
 
 const textos: Bilingue<Textos> = {
   es: {
-    nombreComercial: 'Nombre comercial',
-    titular: 'Titular',
-    identificacion: 'Identificación',
-    direccion: 'Dirección',
+    marca: 'Marca',
+    titular: 'Titular de la web',
+    identificacion: 'Registro en Texas',
+    direccion: 'Ubicación',
+    pais: 'Estados Unidos',
     correo: 'Correo',
     pendienteTitular: 'Pendiente: nombre legal',
-    pendienteIdentificacion: 'Pendiente: número fiscal o de registro',
-    pendienteDireccion: 'Pendiente: dirección',
+    pendienteIdentificacion: 'Pendiente: número de registro',
+    pendienteDireccion: 'Pendiente: ubicación',
   },
   en: {
-    nombreComercial: 'Trade name',
-    titular: 'Legal owner',
-    identificacion: 'Registration',
-    direccion: 'Address',
+    marca: 'Brand',
+    titular: 'Website operator',
+    identificacion: 'Texas file number',
+    direccion: 'Location',
+    pais: 'United States',
     correo: 'Email',
     pendienteTitular: 'Pending: legal name',
-    pendienteIdentificacion: 'Pending: tax or registration number',
-    pendienteDireccion: 'Pending: address',
+    pendienteIdentificacion: 'Pending: registration number',
+    pendienteDireccion: 'Pending: location',
   },
 };
 
@@ -42,11 +45,12 @@ const FILA = 'grid grid-cols-[11rem_1fr] gap-x-4 gap-y-[0.1rem] border-b border-
 /** Quién está detrás de la web. Un dato vacío sale como «Pendiente: …». */
 export function FichaTitular({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma];
+  const domicilio = DATOS_LEGALES.domicilio.trim();
   const filas: { etiqueta: string; valor: ReactNode }[] = [
-    { etiqueta: t.nombreComercial, valor: 'Almates' },
     { etiqueta: t.titular, valor: <Dato valor={DATOS_LEGALES.titular} pendiente={t.pendienteTitular} /> },
+    { etiqueta: t.marca, valor: 'Almates' },
     { etiqueta: t.identificacion, valor: <Dato valor={DATOS_LEGALES.identificacion} pendiente={t.pendienteIdentificacion} /> },
-    { etiqueta: t.direccion, valor: <Dato valor={DATOS_LEGALES.domicilio} pendiente={t.pendienteDireccion} /> },
+    { etiqueta: t.direccion, valor: <Dato valor={domicilio && `${domicilio}, ${t.pais}`} pendiente={t.pendienteDireccion} /> },
     { etiqueta: t.correo, valor: <Correo /> },
   ];
   return (

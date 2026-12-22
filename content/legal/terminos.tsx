@@ -93,7 +93,8 @@ export const terminos: Bilingue<PaginaLegal> = {
         titulo: 'Qué ley se aplica',
         contenido: (
           <>
-            <p>Estos términos se rigen por <Dato valor={DATOS_LEGALES.ley.es} pendiente="Pendiente: ley aplicable" />. Si surge un problema, escríbenos primero a <Correo />: lo normal es que podamos resolverlo hablando. Si la ley de tu país te permite reclamar allí, conservas ese derecho.</p>
+            <p>Estos términos se rigen por <Dato valor={DATOS_LEGALES.ley.es} pendiente="Pendiente: ley aplicable" />. Conservas los derechos irrenunciables que te reconozca la legislación aplicable, incluido el derecho a reclamar en tu país cuando corresponda.</p>
+            <p>Si surge algún problema, puedes escribirnos a <Correo /> para que intentemos resolverlo contigo.</p>
           </>
         ),
       },
@@ -196,7 +197,8 @@ export const terminos: Bilingue<PaginaLegal> = {
         titulo: 'Which law applies',
         contenido: (
           <>
-            <p>These terms are governed by <Dato valor={DATOS_LEGALES.ley.en} pendiente="Pending: governing law" />. If a problem comes up, write to us first at <Correo />: we can usually resolve it by talking. If the law of your country allows you to file a claim there, you keep that right.</p>
+            <p>These terms are governed by <Dato valor={DATOS_LEGALES.ley.en} pendiente="Pending: governing law" />. You keep all rights that cannot be waived under applicable law, including the right to bring a claim in your country where that right applies.</p>
+            <p>If a problem arises, you can email us at <Correo /> so we can try to resolve it with you.</p>
           </>
         ),
       },
