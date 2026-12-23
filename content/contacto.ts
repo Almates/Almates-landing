@@ -52,6 +52,9 @@ export interface ContactoTextos {
     correoRevisa: string;
     privacidad: string;
     sinEnvio: string;
+    limite: string;
+    datos: string;
+    version: string;
     enviandoMensaje: string;
     falloEnvio: string;
     cambialo: string;
@@ -147,8 +150,11 @@ export const contacto: Bilingue<ContactoTextos> = {
       correoRevisa: 'Revisa el correo: parece que falta algo.',
       privacidad: 'Marca la casilla de privacidad para poder responderte.',
       sinEnvio: 'El envío por la web aún no está activo. Escríbenos a {0}.',
+      limite: 'Hay demasiados envíos. Espera unos minutos o escríbenos a {0}.',
+      datos: 'Revisa tu nombre, el correo y la descripción. También puedes escribirnos a {0}.',
+      version: 'La política de privacidad cambió. Copia tu mensaje y recarga la página para revisar la nueva versión.',
       enviandoMensaje: 'Enviando tu mensaje…',
-      falloEnvio: 'No hemos podido enviarlo. Prueba otra vez o escríbenos a {0}.',
+      falloEnvio: 'No pudimos confirmar la recepción. Vuelve a intentarlo o escríbenos a {0}.',
       cambialo: 'Cámbialo con tus palabras antes de enviarlo.',
     },
   },
@@ -240,8 +246,11 @@ export const contacto: Bilingue<ContactoTextos> = {
       correoRevisa: 'Check the email address: something seems to be missing.',
       privacidad: 'Check the privacy box so we can reply to you.',
       sinEnvio: 'The form isn’t active yet. Write to us at {0}.',
+      limite: 'Too many requests. Wait a few minutes or email us at {0}.',
+      datos: 'Check your name, email and description. You can also email us at {0}.',
+      version: 'The privacy policy has changed. Copy your message and reload this page to review the new version.',
       enviandoMensaje: 'Sending your message…',
-      falloEnvio: 'We couldn’t send it. Try again or write to us at {0}.',
+      falloEnvio: 'We couldn’t confirm receipt. Try again or email us at {0}.',
       cambialo: 'Put it in your own words before sending it.',
     },
   },

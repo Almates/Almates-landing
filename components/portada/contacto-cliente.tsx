@@ -15,14 +15,10 @@ import { flushSync } from 'react-dom';
 import { Icono } from '@/components/ui/icono';
 import type { ContactoTextos, ProgramaContacto, TipoContacto } from '@/content/contacto';
 import { formatear } from '@/lib/formato';
+import { enviarConsulta, urlContacto } from '@/lib/envio-contacto';
 import type { Idioma } from '@/lib/rutas';
 
-// Dirección que recibe el formulario por POST, en JSON:
-// { idioma, tipo, tarea, programas: [], nombre, correo, empresa, telefono, privacidad }
-// idioma es 'en' o 'es'. tipo y programas llegan siempre en español, en los dos idiomas.
-// privacidad es la fecha de la versión de la política que aceptó el visitante.
-// Cualquier respuesta 2xx cuenta como recibida. Mientras esté vacía no se envía nada y el cuadro lo dice.
-const ENVIO = '';
+const ENVIO = urlContacto(process.env.NEXT_PUBLIC_CONTACTO_URL);
 
 // Las páginas de servicio enlazan con ?type=… y el formulario se abre con ese tipo marcado.
 const TIPOS_DE_LA_URL: Record<string, TipoContacto> = {
@@ -68,7 +64,8 @@ export function ContactoCliente({
   const [tipoElegido, setTipoElegido] = useState<TipoContacto | null>(null);
   const [tarea, setTarea] = useState('');
   const [programas, setProgramas] = useState<ProgramaContacto[]>([]);
-  const [nota, setNota] = useState({ texto: textos.nota, falta: false });
+  const notaInicial = ENVIO ? textos.nota : formatear(textos.mensajes.sinEnvio, textos.correo.direccion);
+  const [nota, setNota] = useState({ texto: notaInicial, falta: false });
   const [invalido, setInvalido] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [recibido, setRecibido] = useState<Recibido | null>(null);
@@ -81,6 +78,7 @@ export function ContactoCliente({
   const caja = useRef<HTMLDivElement>(null);
   const enlaceCorreo = useRef<HTMLAnchorElement>(null);
   const formulario = useRef<HTMLFormElement>(null);
+  const intento = useRef<{ id: string; contenido: string } | null>(null);
   const temporizador = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const tipo = tipoElegido ?? pedido ?? textos.tipos[0].valor;
@@ -132,6 +130,7 @@ export function ContactoCliente({
 
   // Los enlaces con data-tipo (el de soporte de Servicios) dejan marcado el tipo de proyecto en el formulario.
   const alPulsarTipo = useEffectEvent((valor: string) => {
+    if (enviando) return;
     if (recibido) enviarOtro();
     const elegido = textos.tipos.find((opcion) => opcion.valor === valor);
     if (elegido) setTipoElegido(elegido.valor);
@@ -168,7 +167,9 @@ export function ContactoCliente({
     if (!resumen.current?.value.trim()) return [resumen.current!, 'summary', m.cuentaTarea];
     if (!nombre.current?.value.trim()) return [nombre.current!, 'nombre', m.nombre];
     if (!correo.current?.value.trim()) return [correo.current!, 'correo', m.correoFalta];
-    if (!correo.current.checkValidity()) return [correo.current, 'correo', m.correoRevisa];
+    if (!correo.current.checkValidity() || !/\.[^.]+$/.test(correo.current.value.split('@')[1] ?? '')) {
+      return [correo.current, 'correo', m.correoRevisa];
+    }
     if (!acepta.current?.checked) return [acepta.current!, 'acepta', m.privacidad];
     return null;
   }
@@ -186,6 +187,8 @@ export function ContactoCliente({
       empresa: campo('empresa'),
       telefono: campo('telefono'),
       privacidad: acepta.current!.value,
+      acepta: acepta.current!.checked,
+      web: campo('web'),
     };
   }
 
@@ -204,22 +207,24 @@ export function ContactoCliente({
       mostrarNota(formatear(textos.mensajes.sinEnvio, direccion), true);
       return;
     }
-    const datos = respuestas();
+    const campos = respuestas();
+    const contenido = JSON.stringify(campos);
+    if (intento.current?.contenido !== contenido) {
+      intento.current = { id: crypto.randomUUID(), contenido };
+    }
+    const datos = { ...campos, id: intento.current.id };
     setEnviando(true);
     mostrarNota(textos.mensajes.enviandoMensaje);
     try {
-      const respuesta = await fetch(ENVIO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(datos),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!respuesta.ok) throw new Error('Respuesta ' + respuesta.status);
+      const resultado = await enviarConsulta(ENVIO, datos);
+      if (resultado !== 'recibida') {
+        const mensaje = resultado === 'error' ? textos.mensajes.falloEnvio : textos.mensajes[resultado];
+        mostrarNota(formatear(mensaje, direccion), true);
+        return;
+      }
+      intento.current = null;
       setRecibido({ nombre: datos.nombre, correo: datos.correo, tarea: datos.tarea });
       mostrarNota(textos.nota);
-    } catch {
-      // Lo escrito se conserva para volver a intentarlo.
-      mostrarNota(formatear(textos.mensajes.falloEnvio, direccion), true);
     } finally {
       setEnviando(false);
     }
@@ -231,13 +236,13 @@ export function ContactoCliente({
     setProgramas(ejemplo.programas);
     setInvalido((actual) => (actual === 'summary' ? null : actual));
     setTipoElegido(ejemplo.tipo);
-    mostrarNota(textos.mensajes.cambialo);
+    mostrarNota(ENVIO ? textos.mensajes.cambialo : notaInicial);
   }
 
   function alEscribir(evento: FormEvent) {
     const objetivo = evento.target as HTMLElement;
     if (objetivo.id === invalido) setInvalido(null);
-    mostrarNota(textos.nota);
+    mostrarNota(notaInicial);
   }
 
   // Todo el cuadro se comporta como una hoja: un clic en un hueco lleva al texto.
@@ -255,7 +260,11 @@ export function ContactoCliente({
         onSubmit={alEnviar}
         onInput={alEscribir}
         onClick={alPulsarHueco}
+        aria-busy={enviando}
       >
+        <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
+          <input type="text" name="web" autoComplete="off" tabIndex={-1} aria-label="Website" />
+        </div>
         <fieldset className="m-3 grid min-w-0 grid-cols-[repeat(5,auto)] gap-1 rounded-[0.7rem] bg-nube p-[0.3rem] bajo:m-2 bajo:p-[0.25rem] max-[720px]:grid-cols-[repeat(2,minmax(0,1fr))]">
           <legend className="oculto">{textos.leyendaTipos}</legend>
           {textos.tipos.map((opcion) => (
@@ -263,6 +272,7 @@ export function ContactoCliente({
               <input
                 className={ENTRADA}
                 type="radio"
+                disabled={enviando}
                 name="tipo"
                 value={opcion.valor}
                 checked={tipo === opcion.valor}
@@ -282,6 +292,7 @@ export function ContactoCliente({
         <textarea
           ref={resumen}
           id="summary"
+          readOnly={enviando}
           className={`block max-h-96 min-h-[9.5rem] w-full resize-none border-0 bg-transparent pt-[1.1rem] pb-[1.4rem] tracking-[-0.02em] text-marino outline-0 [field-sizing:content] [font:500_clamp(1.2rem,1.9vw,1.5rem)/1.5_var(--font-sans)] placeholder:text-[#66788f] placeholder:opacity-100 bajo:max-h-52 bajo:min-h-[5.6rem] bajo:pt-3 bajo:pb-3 bajo:[font:500_1.15rem/1.45_var(--font-sans)] ${SANGRIA}`}
           rows={4}
           maxLength={1000}
@@ -302,6 +313,7 @@ export function ContactoCliente({
                 <input
                   className={ENTRADA}
                   type="checkbox"
+                  disabled={enviando}
                   name="programa"
                   value={programa.valor}
                   checked={programas.includes(programa.valor)}
@@ -331,6 +343,7 @@ export function ContactoCliente({
             <input
               ref={nombre}
               id="nombre"
+              readOnly={enviando}
               className={ENTRADA_DATO}
               name="nombre"
               type="text"
@@ -345,6 +358,7 @@ export function ContactoCliente({
             <input
               ref={correo}
               id="correo"
+              readOnly={enviando}
               className={ENTRADA_DATO}
               name="correo"
               type="email"
@@ -358,6 +372,7 @@ export function ContactoCliente({
           <Dato id="empresa" etiqueta={textos.datos.empresa} opcional={textos.datos.opcional}>
             <input
               id="empresa"
+              readOnly={enviando}
               className={ENTRADA_DATO}
               name="empresa"
               type="text"
@@ -369,6 +384,7 @@ export function ContactoCliente({
           <Dato id="telefono" etiqueta={textos.datos.telefono} opcional={textos.datos.opcional}>
             <input
               id="telefono"
+              readOnly={enviando}
               className={ENTRADA_DATO}
               name="telefono"
               type="tel"
@@ -384,6 +400,7 @@ export function ContactoCliente({
           <input
             ref={acepta}
             id="acepta"
+            disabled={enviando}
             className="mt-[0.1rem] mr-[3px] mb-[3px] ml-1 size-5 flex-none cursor-pointer accent-cobalto aria-invalid:outline-2 aria-invalid:outline-offset-1 aria-invalid:outline-[#a3261b]"
             name="acepta"
             type="checkbox"
@@ -411,7 +428,7 @@ export function ContactoCliente({
           <button
             className="group inline-flex min-h-[3.1rem] items-center justify-center gap-[0.7rem] rounded-[0.5rem] bg-cobalto px-[1.45rem] py-[0.8rem] bajo:min-h-[2.75rem] bajo:py-[0.6rem] whitespace-nowrap text-white [font:var(--at-button)] transition-[background-color,color,border-color] duration-200 hover:bg-[#1440c4] disabled:bg-pizarra! max-[720px]:flex-[1_1_auto] forced-colors:border forced-colors:border-current"
             type="submit"
-            disabled={enviando}
+            disabled={enviando || !ENVIO}
           >
             <span>{enviando ? textos.enviando : textos.enviar}</span>{' '}
             <Icono id="i-derecha" className="transition-transform duration-300 ease-salida group-hover:translate-x-[3px]" />
@@ -457,6 +474,7 @@ export function ContactoCliente({
               className="min-h-[2.75rem] rounded-[2rem] bg-[#ffffffd9] px-[1.1rem] py-2 [font-size:0.96rem] bajo:min-h-[2.4rem] bajo:py-1 bajo:[font-size:0.9rem] font-semibold shadow-[inset_0_0_0_1px_#b4c2d5] transition-[box-shadow,color] duration-200 hover:text-cobalto hover:shadow-[inset_0_0_0_1px_var(--color-cobalto)] aria-pressed:bg-[#e6eeff] aria-pressed:text-cobalto aria-pressed:shadow-[inset_0_0_0_1.5px_var(--color-cobalto)]!"
               type="button"
               aria-pressed={i === ejemploActual}
+              disabled={enviando}
               onClick={() => usarEjemplo(i)}
               key={etiqueta}
             >

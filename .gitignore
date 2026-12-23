@@ -8,3 +8,6 @@ comparacion/*
 test-results/
 playwright-report/
 *.tsbuildinfo
+.env*.local
+.clasprc.json
+.clasp.json

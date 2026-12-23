@@ -120,42 +120,13 @@ Para activarla, registra el sitio en Umami Cloud, escribe su identificador en `A
 
 Los dominios del script están escritos en `data-domains` dentro de `components/documento.tsx`; no se calculan desde `WEB`.
 
-## 7. Conectar el formulario
+## 7. Contacto con Google Workspace
 
-La dirección receptora se configura en `ENVIO`, al principio de `components/portada/contacto-cliente.tsx`. Está vacía: después de validar los campos, el formulario muestra un aviso para escribir por correo y no hace ninguna petición. La recepción y el almacenamiento de mensajes deben implementarse en el sistema al que apunte esa dirección.
+El formulario usa [Google Apps Script](integraciones/google/Contacto.gs) para registrar cada oportunidad en una hoja privada de Google Sheets y enviar los avisos desde la cuenta de Almates con MailApp. Consulta la [guía de configuración y pruebas](integraciones/google/README.md).
 
-Con una dirección configurada, el navegador envía un **POST con `Content-Type: application/json`**. Este es un ejemplo del cuerpo, con todos sus campos:
+La compilación de producción toma `NEXT_PUBLIC_CONTACTO_URL` de `.env.production`. Solo contiene la URL pública de la aplicación web que acaba en `/exec`. En desarrollo, si no se configura esa variable, la página deshabilita el envío y permite escribir por correo. El enlace de correo también funciona sin JavaScript.
 
-```json
-{
-  "idioma": "es",
-  "tipo": "una automatización con IA",
-  "tarea": "Recibimos pedidos en PDF y copiamos sus líneas al ERP.",
-  "programas": ["correo", "un ERP"],
-  "nombre": "Ana Pérez",
-  "correo": "ana@example.com",
-  "empresa": "",
-  "telefono": "",
-  "privacidad": "2026-12-22"
-}
-```
-
-- `idioma` es `en` o `es`. Los valores de `tipo` y `programas` llegan siempre en español, aunque las etiquetas visibles estén en inglés. Sus opciones están tipadas en `content/contacto.ts`.
-- `tarea`, `nombre` y `correo` son obligatorios, además de la aceptación de privacidad. La tarea admite hasta 1000 caracteres en la interfaz; los campos de contacto, hasta 120 cada uno. `empresa` y `telefono` pueden ser cadenas vacías y `programas` puede ser una lista vacía.
-- `privacidad` es una cadena con la fecha de versión aceptada, tomada de `DATOS_LEGALES.fecha`. No es un booleano ni la fecha del envío.
-- Cualquier respuesta **2xx** muestra la confirmación. El cliente no interpreta el cuerpo de la respuesta. Otra respuesta, un corte de red o el agotamiento del límite de **15 segundos** muestran un aviso y conservan lo escrito para reintentar en la misma página.
-- Mientras se envía, se desactiva el botón y se evita otro envío simultáneo desde ese formulario.
-
-En el sistema receptor:
-
-1. Si está en otro dominio, configura CORS para permitir el origen de la web, el POST y la cabecera `Content-Type`, incluida la petición previa que corresponda.
-2. Valida de nuevo los campos, tipos, opciones, longitudes, correo y versión aceptada. Aplica límites a los envíos repetidos; la comprobación del navegador no basta para evitar abusos.
-3. Guarda `privacidad` y la fecha del envío registrada por el servidor, junto con el mensaje, para conservar la prueba de autorización.
-4. Implementa la conservación y el borrado, y la atención de solicitudes de acceso, copia, corrección, retirada de autorización y eliminación que promete `content/legal/privacidad.tsx`.
-
-La política actual permite conservar los mensajes mientras dure la conversación y hasta 12 meses después del último mensaje; después promete borrarlos. También promete responder las solicitudes en un máximo de 10 días hábiles, con las salvedades que explica para contratos y obligaciones legales. Esos plazos salen de `lib/legal.ts`; el sistema receptor debe poder cumplir los valores que se publiquen.
-
-Los textos del formulario, sus ejemplos y el correo alternativo están en `content/contacto.ts`. Sin JavaScript, el formulario queda oculto y permanece el enlace de correo.
+La web envía los datos mediante POST y confirma la recepción solo si el servicio devuelve el identificador de la consulta guardada. Un fallo conserva los campos. Al reintentar sin cambios se reutiliza el identificador. Los avisos de correo se gestionan por separado en la hoja.
 
 ## 8. Despliegue en AWS Amplify
 
@@ -181,7 +152,7 @@ Antes de publicar:
 - Revisa `WEB` en `lib/rutas.ts`, actualmente `https://tecalmates.com`. De él salen las URLs absolutas de rutas, metadatos y sitemap. Si cambia el dominio, revisa también la URL del sitemap escrita en `app/robots.ts`, `data-domains` de Umami en `components/documento.tsx` y el dominio citado en `content/legal/terminos.tsx`.
 - Da de alta el dominio en Google Search Console y envía `sitemap.xml`.
 - Comprueba las páginas en ambos idiomas, los enlaces `.html`, el selector de idioma y una ruta inexistente con estado HTTP 404.
-- Verifica el formulario con el sistema receptor si activas `ENVIO`, y la configuración y los textos legales si activas Umami.
+- Comprueba que la versión de privacidad coincide en Apps Script y en la web. Si activas Umami, revisa también los textos legales.
 - Ejecuta las comprobaciones de la sección siguiente sobre una compilación actualizada.
 
 ## 9. Pruebas
@@ -192,7 +163,7 @@ npm run typecheck
 npm run lint
 ```
 
-`npm test` ejecuta Vitest una vez. `vitest.config.ts` descubre archivos `*.test.ts`; las pruebas actuales están junto a las utilidades de `lib/` y cubren rutas, metadatos, datos legales, formato, guiones y coordinación del scroll. `typecheck` ejecuta `tsc --noEmit`; `lint`, `eslint .`.
+`npm test` ejecuta Vitest. Las pruebas incluyen las utilidades de `lib/` y el receptor de `integraciones/google/` con servicios simulados.
 
 Para las pruebas de navegador, primero genera la web:
 
@@ -206,7 +177,7 @@ Si todavía falta el navegador de Playwright, instálalo con `npx playwright ins
 
 `playwright.config.ts` usa `tests/e2e/` y <http://127.0.0.1:4177/>. Arranca automáticamente `scripts/servir.mjs out 4177`, o reutiliza un servidor ya abierto en ese puerto. **No hace el build**: debe existir un `out/` actualizado.
 
-Las pruebas actuales revisan el selector de idioma, el menú móvil, Proceso con movimiento normal y reducido, el asunto del enlace de correo, la respuesta 404, los enlaces profundos a secciones, la preselección del tipo de proyecto y la cascada del hero con su alternativa sin WebGL y su estado reducido. `tests/e2e/base.ts` vigila excepciones de página y errores de consola; exceptúa los avisos de carga de recursos que puede provocar la prueba de 404. No hay en estos archivos una prueba de recepción real del POST del formulario.
+Playwright comprueba la navegación, los enlaces, las animaciones, el formulario y las páginas legales en ambos idiomas. Las pruebas de contacto interceptan el POST para evitar envíos reales. Sin URL configurada comprueban el aviso y el enlace de correo alternativo.
 
 ## 10. La portada, sección por sección
 
