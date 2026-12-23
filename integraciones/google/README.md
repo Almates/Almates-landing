@@ -2,11 +2,20 @@
 
 ## Configurar la cuenta de Google Workspace
 
-1. Desde `almatech@tecalmates.com`, crea un proyecto independiente en [Apps Script](https://script.google.com/home). Pega el contenido de [Contacto.gs](Contacto.gs) en el editor, guarda y ejecuta `instalar` desde el selector de funciones. La cuenta debe poder enviar correo y crear hojas. El instalador comprueba el correo principal del usuario que lo ejecuta.
+1. En la raíz de la web, ejecuta `node integraciones/google/preparar.mjs`. En la primera instalación, crea un proyecto independiente en [Apps Script](https://script.google.com/home) desde `almatech@tecalmates.com`. Pega el contenido completo de `integraciones/google/generado/Almates.txt` en el editor, guarda y ejecuta `instalar`. El instalador comprueba el correo principal del usuario que lo ejecuta.
 2. Autoriza el acceso que solicita Google para identificar la cuenta, gestionar la hoja, enviar correos y programar reintentos. El código usa MailApp y no lee el buzón. La ejecución inicial crea la hoja **Almates - Oportunidades comerciales** y muestra su enlace en el registro. Confirma en Compartir que el acceso general sea **Restringido** y que solo el equipo autorizado tenga acceso. El instalador guarda el ID en las propiedades del script. Volver a ejecutarlo en el mismo proyecto reutiliza la hoja y el activador.
 3. En **Implementar > Nueva implementación > Aplicación web**, elige ejecutar como propietario y permitir el acceso a **Cualquier persona**, incluidos los visitantes sin cuenta de Google. Solo se expone el receptor de consultas. La hoja y el editor del script siguen privados. Si el administrador del dominio bloquea las aplicaciones anónimas, la página pública no podrá enviar consultas por este medio.
 4. La compilación de Amplify usa la dirección pública `/exec` de `NEXT_PUBLIC_CONTACTO_URL` en `.env.production`. Si creas una implementación distinta, actualiza la dirección y vuelve a compilar. Una variable de entorno de la rama de Amplify tiene prioridad sobre el archivo. Para probar con `npm run dev`, usa `.env.local`. Nunca incluyas credenciales, tokens ni el enlace privado a Sheets en esta variable.
 5. Comprueba en una ventana sin sesión que el formulario funciona en ambos idiomas con direcciones de prueba controladas. Revisa la fila, el aviso al equipo, su campo de respuesta y la confirmación en el buzón de prueba. Si cambias el código del receptor, publica una versión nueva de la misma implementación para conservar la URL.
+
+## Actualizar los correos
+
+El archivo [Contacto.gs](Contacto.gs) gestiona los registros y el envío. [Correo.gs](Correo.gs) define las plantillas HTML y de texto simple. El aviso interno incluye los datos recibidos y un enlace a la hoja privada. La confirmación solo muestra una referencia, la fecha de recepción en horario de Texas central y las instrucciones de contacto en el idioma de la consulta. [La cabecera](cabecera.jpg) se incorpora al propio mensaje. No hace falta subirla a un servidor ni compartir la hoja.
+
+1. Genera el paquete con `node integraciones/google/preparar.mjs`. Puedes abrir `es.html`, `en.html` y `equipo.html` en la carpeta `generado` para revisar las vistas previas con datos de ejemplo. El enlace a Sheets de la vista previa es genérico.
+2. En el proyecto **Almates - Contacto web**, sustituye el contenido de `Código.gs` por el de `generado/Almates.txt` y guarda. El archivo incluye la imagen incrustada y ambos módulos. No hace falta ejecutar `instalar` de nuevo.
+3. Para una prueba real autorizada, ejecuta una vez `probarCorreos` desde el editor. Envía tres mensajes con el prefijo `[Prueba]` solo a la cuenta corporativa, sin crear filas. Las pruebas automatizadas no envían correos.
+4. Tras comprobar el resultado, usa **Implementar → Gestionar implementaciones → Editar → Nueva versión** y conserva la URL actual. Para volver atrás, selecciona la versión anterior y restaura también el código del editor que usa el activador de reintentos.
 
 ## Recepción y seguimiento
 

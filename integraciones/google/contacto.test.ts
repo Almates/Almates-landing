@@ -5,7 +5,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { contacto } from '../../content/contacto';
 import { DATOS_LEGALES } from '../../lib/legal';
 
-const codigo = readFileSync(new URL('./Contacto.gs', import.meta.url), 'utf8');
+const codigo = ['Contacto.gs', 'Correo.gs'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+const cabecera = readFileSync(new URL('cabecera.jpg', import.meta.url));
+const enlace = 'https://docs.google.com/spreadsheets/d/privada/edit';
 const consulta = {
   id: randomUUID(), nombre: 'María', correo: 'Persona@Example.com', idioma: 'es',
   empresa: 'Ejemplo', telefono: '+1 000', tipo: 'una aplicación a medida',
@@ -13,7 +15,7 @@ const consulta = {
   acepta: true, privacidad: DATOS_LEGALES.fecha, web: '',
 };
 
-type Mensaje = { to: string; replyTo: string; subject: string; body: string };
+type Mensaje = { to: string; replyTo: string; subject: string; body: string; htmlBody: string; inlineImages: { almates: Buffer } };
 
 // Ejecutamos el .gs que se despliega con sustitutos locales de las APIs de Google.
 function entorno() {
@@ -21,6 +23,7 @@ function entorno() {
   const enviar = vi.fn<(m: Mensaje) => void>();
   const bloqueo = { tryLock: vi.fn(() => true), releaseLock: vi.fn() };
   const hoja = {
+    getParent: () => ({ getUrl: () => enlace }),
     getMaxRows: () => 1000, getLastRow: () => filas.length,
     getRange(f: number, c: number, n = 1, m = 1) {
       return {
@@ -33,11 +36,17 @@ function entorno() {
   };
   const ss = { openById: () => ({ getSheetByName: () => hoja }), flush: vi.fn() };
   const quota = vi.fn(() => 200);
-  const api = runInNewContext(codigo + '\n;({doPost, procesarPendientes, CABECERA, TIPOS, PROGRAMAS, BUZON, PRIVACIDAD})', {
+  const api = runInNewContext(codigo + '\n;({doPost, procesarPendientes, probarCorreos, CABECERA, TIPOS, PROGRAMAS, BUZON, PRIVACIDAD})', {
+    Session: { getEffectiveUser: () => ({ getEmail: () => DATOS_LEGALES.correo }) },
+    imagenCorreo_: () => cabecera.toString('base64'),
     MailApp: { sendEmail: enviar, getRemainingDailyQuota: quota },
     SpreadsheetApp: ss, LockService: { getScriptLock: () => bloqueo },
     PropertiesService: { getScriptProperties: () => ({ getProperty: () => 'hoja' }) },
     Utilities: {
+      getUuid: randomUUID,
+      base64Decode: (s: string) => Buffer.from(s, 'base64'),
+      newBlob: (bytes: Buffer) => bytes,
+      formatDate: (fecha: Date) => fecha.toISOString().slice(0, 10),
       DigestAlgorithm: { SHA_256: 'SHA-256' }, Charset: { UTF_8: 'UTF-8' },
       computeDigest: (_: string, value: string) => createHash('sha256').update(value).digest(),
       base64EncodeWebSafe: (b: Buffer) => b.toString('base64url'),
@@ -82,7 +91,44 @@ describe('Google Workspace', () => {
     expect(cliente.body).toContain(idioma === 'es' ? 'Recibimos tu consulta' : 'We received your request');
     expect(cliente.body).not.toContain(consulta.tarea);
     expect(cliente.body).not.toContain(consulta.nombre);
+    expect(cliente.htmlBody).toContain(idioma === 'es' ? 'Recibimos tu consulta' : 'We received your request');
+    expect(cliente.htmlBody).toContain('lang="' + idioma + '"');
+    expect(cliente.htmlBody).toContain('mailto:' + DATOS_LEGALES.correo);
+    for (const mensaje of [equipo, cliente]) {
+      expect(mensaje.htmlBody).toContain('cid:almates');
+      expect(mensaje.inlineImages.almates.equals(cabecera)).toBe(true);
+      expect(mensaje.htmlBody).toContain(consulta.id.slice(0, 8).toUpperCase());
+    }
+    expect(equipo.htmlBody).toContain(enlace);
+    expect(equipo.htmlBody).toContain('mailto:persona@example.com');
+    expect(cliente.htmlBody).not.toContain(enlace);
+    expect(cliente.body).not.toContain(enlace);
     expect(filas[1].slice(15, 17)).toEqual(['Enviado', 'Enviado']);
+  });
+
+  it('escapa el texto interno y evita que el visitante controle el contenido de la confirmación', () => {
+    const { post, enviar } = entorno();
+    const tarea = '<a href="https://ejemplo.invalid">Haz clic</a>\n& detalles';
+    const nombre = '<img src=x onerror=alert(1)>';
+    expect(post({ nombre, tarea, correo: 'persona+uno@example.com' }).ok).toBe(true);
+    const [interno, recibo] = enviar.mock.calls.map(([m]) => m);
+    expect(interno.htmlBody).toContain('&lt;a href=&quot;https://ejemplo.invalid&quot;&gt;');
+    expect(interno.htmlBody).toContain('&lt;/a&gt;<br>&amp; detalles');
+    expect(interno.htmlBody).not.toContain(nombre);
+    expect(interno.htmlBody).toContain('mailto:persona%2Buno@example.com?subject=');
+    expect(recibo.htmlBody + recibo.body).not.toMatch(/ejemplo\.invalid|onerror|persona\+uno|Haz clic/);
+  });
+
+  it('la prueba de plantillas se limita al buzón corporativo y no altera la hoja', () => {
+    const { api, enviar, filas } = entorno();
+    api.probarCorreos();
+    expect(filas).toHaveLength(1);
+    expect(enviar).toHaveBeenCalledTimes(3);
+    for (const [m] of enviar.mock.calls) {
+      expect(m.to).toBe(DATOS_LEGALES.correo);
+      expect(m.replyTo).toBe(m.to);
+      expect(m.subject).toMatch(/^\[Prueba\]/);
+    }
   });
 
   it.each([{ web: 'robot' }, { acepta: false }, { privacidad: '2021-01-01' }, { nombre: '' },

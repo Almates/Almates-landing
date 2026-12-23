@@ -1,5 +1,5 @@
 // Aplicación web de Google Apps Script para la web estática de Almates.
-// Ejecutar instalar() una vez desde la cuenta de la empresa. Nunca se publica la hoja.
+// Desplegar el archivo completo que genera preparar.mjs. Nunca se publica la hoja.
 const BUZON = 'almatech@tecalmates.com';
 const PRIVACIDAD = '2026-12-22';
 const TIPOS = ['una aplicación a medida', 'una integración entre sistemas', 'una automatización con IA',
@@ -133,33 +133,12 @@ function doPost(e) {
   }
 }
 
-function mensajes_(r) {
-  const ref = r[0].slice(0, 8).toUpperCase();
-  const en = r[10] === 'en';
-  const equipo = [
-    'Nueva consulta ' + ref + ' desde tecalmates.com', '',
-    'Nombre: ' + r[4], 'Correo: ' + r[2], 'Empresa: ' + (r[5] || 'Sin indicar'),
-    'Teléfono: ' + (r[6] || 'Sin indicar'), 'Idioma: ' + r[10],
-    'Proyecto: ' + r[7], 'Programas: ' + (r[9] || 'Sin indicar'), '', r[8]
-  ].join('\n');
-  // La confirmación nunca reproduce el mensaje, enlaces o nombres escritos por un visitante.
-  const cliente = en
-    ? 'We received your request. Our team will review it and reply to this email address.\n\nReference: ' + ref +
-      '\nReply to this email if you would like to add anything.\n\nAlmates\nhttps://www.tecalmates.com/'
-    : 'Recibimos tu consulta. Nuestro equipo la revisará y te responderá a esta dirección.\n\nReferencia: ' + ref +
-      '\nSi quieres añadir algo, responde a este correo.\n\nAlmates\nhttps://www.tecalmates.com/es/';
-  return [
-    { to: BUZON, replyTo: r[2], name: 'Almates', subject: 'Nueva oportunidad web ' + ref, body: equipo },
-    { to: r[2], replyTo: BUZON, name: 'Almates', subject: en ? 'Almates received your request' : 'Almates recibió tu consulta', body: cliente },
-  ];
-}
-
 const INTENTOS = ['Pendiente', 'Reintentar 1', 'Reintentar 2', 'Revisar'];
 
 function notificar_(hoja, fila) {
   const r = hoja.getRange(fila, 1, 1, CABECERA.length).getValues()[0];
   if (!correoValido_(r[2])) return;
-  const mensajes = mensajes_(r);
+  const mensajes = mensajes_(r, hoja.getParent().getUrl());
   for (let i = 0; i < mensajes.length; i++) {
     const n = INTENTOS.indexOf(r[15 + i]);
     if (n < 0 || n >= 3 || MailApp.getRemainingDailyQuota() < 1) continue;

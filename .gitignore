@@ -11,3 +11,4 @@ playwright-report/
 .env*.local
 .clasprc.json
 .clasp.json
+integraciones/google/generado/
