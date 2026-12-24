@@ -23,7 +23,7 @@ const FONDOS_PLANO: Record<IdServicio, string> = {
 /** Etiquetas, título (con el sufijo de la marca) y descripción de la página; `og:title` y `og:description` repiten los de la página y no hay `og:image:alt`. */
 export function metadatosServicio(servicio: IdServicio, idioma: Idioma): Metadata {
   const { titulo, descripcion } = servicios[idioma][servicio];
-  return metadatos({ pagina: servicio, idioma, titulo: `${titulo} | Almates`, descripcion, ogTitulo: titulo, ogDescripcion: descripcion });
+  return metadatos({ pagina: servicio, idioma, titulo: `${titulo} | AlmaTech`, descripcion, ogTitulo: titulo, ogDescripcion: descripcion });
 }
 
 /** JSON-LD de la página: el servicio y la miga de pan. */
@@ -43,7 +43,7 @@ function datosServicio(servicio: IdServicio, idioma: Idioma) {
         description: x.descripcion,
         url: pagina,
         areaServed: comunes.zonas,
-        provider: { '@type': 'Organization', '@id': `${WEB}/#empresa`, name: 'Almates', url: inicio },
+        provider: { '@type': 'Organization', '@id': `${WEB}/#empresa`, name: 'AlmaTech', url: inicio },
       },
       {
         '@type': 'BreadcrumbList',

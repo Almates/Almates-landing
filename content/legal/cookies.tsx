@@ -6,7 +6,7 @@ import { type Bilingue, ruta } from '@/lib/rutas';
 export const cookies: Bilingue<PaginaLegal> = {
   es: {
     titulo: 'Política de cookies',
-    descripcion: 'La web de Almates no usa cookies. Explicamos qué significa, cómo lo comprobamos y qué pasaría si eso cambiara.',
+    descripcion: 'La web de AlmaTech no usa cookies. Explicamos qué significa, cómo lo comprobamos y qué pasaría si eso cambiara.',
     resumen: [
       'Esta web no usa cookies, ni propias ni de terceros.',
       'Por eso no ves un aviso que tengas que aceptar.',
@@ -65,7 +65,7 @@ export const cookies: Bilingue<PaginaLegal> = {
   },
   en: {
     titulo: 'Cookie policy',
-    descripcion: 'The Almates website doesn’t use cookies. We explain what that means, how to check it and what would happen if that changed.',
+    descripcion: 'The AlmaTech website doesn’t use cookies. We explain what that means, how to check it and what would happen if that changed.',
     resumen: [
       'This website doesn’t use cookies, either its own or from third parties.',
       'That’s why you don’t see a banner you have to accept.',

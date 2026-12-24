@@ -19,7 +19,7 @@ export interface PieTextos {
 export const pie: Bilingue<PieTextos> = {
   es: {
     navegacion: 'Pie de página',
-    inicio: 'Almates, volver al inicio',
+    inicio: 'AlmaTech, volver al inicio',
     lema: 'Un solo equipo, de la interfaz a los datos.',
     cta: 'Cuéntanos tu proyecto',
     empresa: 'Empresa',
@@ -29,12 +29,12 @@ export const pie: Bilingue<PieTextos> = {
     privacidad: 'Política de privacidad',
     cookies: 'Política de cookies',
     terminos: 'Términos de uso',
-    derechos: (anio) => `© ${anio} Almates`,
+    derechos: (anio) => `© ${anio} AlmaTech`,
     alcance: 'Trabajamos en remoto con Latinoamérica y Estados Unidos',
   },
   en: {
     navegacion: 'Footer',
-    inicio: 'Almates, back to home',
+    inicio: 'AlmaTech, back to home',
     lema: 'One team, from interface to data.',
     cta: 'Tell us about your project',
     empresa: 'Company',
@@ -44,7 +44,7 @@ export const pie: Bilingue<PieTextos> = {
     privacidad: 'Privacy policy',
     cookies: 'Cookie policy',
     terminos: 'Terms of use',
-    derechos: (anio) => `© ${anio} Almates`,
+    derechos: (anio) => `© ${anio} AlmaTech`,
     alcance: 'We work remotely with Latin America and the United States',
   },
 };

@@ -22,16 +22,16 @@ export function Menu({ idioma, pagina }: { idioma: Idioma; pagina: PaginaMarco }
   const logo = (clase: string, src: string) => (
     // Logotipo SVG estático: next/image no aporta nada en una exportación estática.
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={clase} src={src} width={162} height={30} alt="" />
+    <img className={clase} src={src} width={184} height={30} alt="" />
   );
   const marca = portada ? (
     <a className="grid" href="#home" aria-label={t.inicio}>
-      {logo('[grid-area:1/1] w-40 h-auto max-[960px]:w-[8.6rem] opacity-[calc(1_-_var(--m-claro))]', '/assets/almates.svg')}
-      {logo('[grid-area:1/1] w-40 h-auto max-[960px]:w-[8.6rem] opacity-(--m-claro)', '/assets/almates-tinta.svg')}
+      {logo('[grid-area:1/1] w-40 h-auto max-[960px]:w-[8.6rem] opacity-[calc(1_-_var(--m-claro))]', '/assets/almatech.svg')}
+      {logo('[grid-area:1/1] w-40 h-auto max-[960px]:w-[8.6rem] opacity-(--m-claro)', '/assets/almatech-tinta.svg')}
     </a>
   ) : (
     <a href={ruta('inicio', idioma)} aria-label={t.inicio}>
-      {logo('w-40 h-auto max-[960px]:w-[8.6rem]', '/assets/almates.svg')}
+      {logo('w-40 h-auto max-[960px]:w-[8.6rem]', '/assets/almatech.svg')}
     </a>
   );
 

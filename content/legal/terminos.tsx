@@ -7,7 +7,7 @@ import { type Bilingue, ruta } from '@/lib/rutas';
 export const terminos: Bilingue<PaginaLegal> = {
   es: {
     titulo: 'Términos de uso',
-    descripcion: 'Condiciones de uso de la web de Almates: qué son las pantallas de ejemplo, qué valor tiene la información y qué puedes hacer con el contenido.',
+    descripcion: 'Condiciones de uso de la web de AlmaTech: qué son las pantallas de ejemplo, qué valor tiene la información y qué puedes hacer con el contenido.',
     resumen: [
       'La web informa sobre nuestros servicios. No es un contrato ni una oferta cerrada.',
       'Las pantallas de ejemplo usan datos inventados.',
@@ -53,7 +53,7 @@ export const terminos: Bilingue<PaginaLegal> = {
             <ul>
               <li>Intentar entrar en zonas o sistemas sin permiso, o hacer que la web deje de funcionar.</li>
               <li>Usar el formulario para enviar publicidad, contenido ilegal o datos de otra persona sin su permiso.</li>
-              <li>Hacerte pasar por Almates o dar a entender que trabajas con nosotros si no es así.</li>
+              <li>Hacerte pasar por AlmaTech o dar a entender que trabajas con nosotros si no es así.</li>
             </ul>
           </>
         ),
@@ -63,7 +63,7 @@ export const terminos: Bilingue<PaginaLegal> = {
         titulo: 'De quién es el contenido',
         contenido: (
           <>
-            <p>Los textos, el diseño, el logotipo y el código propio de esta web pertenecen a Almates. Puedes citar fragmentos con un enlace a la página. Para cualquier otro uso, pídenos permiso.</p>
+            <p>Los textos, el diseño, el logotipo y el código propio de esta web pertenecen a AlmaTech. Puedes citar fragmentos con un enlace a la página. Para cualquier otro uso, pídenos permiso.</p>
             <p>Los nombres y logotipos de tecnologías, como React, Python o Gmail, son marcas de sus propietarios. Los mostramos para indicar con qué trabajamos. No significa que esas empresas nos patrocinen o avalen. Las tipografías, los iconos y la librería de animación de terceros conservan sus propias licencias.</p>
           </>
         ),
@@ -111,7 +111,7 @@ export const terminos: Bilingue<PaginaLegal> = {
   },
   en: {
     titulo: 'Terms of use',
-    descripcion: 'Terms for using the Almates website: what the sample screens are, how far you can rely on the information and what you can do with the content.',
+    descripcion: 'Terms for using the AlmaTech website: what the sample screens are, how far you can rely on the information and what you can do with the content.',
     resumen: [
       'The website provides information about our services. It is not a contract or a binding offer.',
       'The sample screens use made-up data.',
@@ -157,7 +157,7 @@ export const terminos: Bilingue<PaginaLegal> = {
             <ul>
               <li>Try to access areas or systems without permission, or make the website stop working.</li>
               <li>Use the form to send advertising, illegal content or someone else’s data without their permission.</li>
-              <li>Impersonate Almates or suggest that you work with us if you don’t.</li>
+              <li>Impersonate AlmaTech or suggest that you work with us if you don’t.</li>
             </ul>
           </>
         ),
@@ -167,7 +167,7 @@ export const terminos: Bilingue<PaginaLegal> = {
         titulo: 'Who owns the content',
         contenido: (
           <>
-            <p>The text, design, logo and original code of this website belong to Almates. You can quote excerpts with a link to the page. For any other use, ask us for permission.</p>
+            <p>The text, design, logo and original code of this website belong to AlmaTech. You can quote excerpts with a link to the page. For any other use, ask us for permission.</p>
             <p>Technology names and logos, such as React, Python or Gmail, are trademarks of their owners. We show them to indicate what we work with. It doesn’t mean those companies sponsor or endorse us. Third-party fonts, icons and the animation library keep their own licenses.</p>
           </>
         ),

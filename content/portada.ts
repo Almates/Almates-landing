@@ -13,13 +13,13 @@ interface TextosPortada {
 
 export const portada: Bilingue<TextosPortada> = {
   en: {
-    titulo: 'Custom software and AI integration for businesses | Almates',
+    titulo: 'Custom software and AI integration for businesses | AlmaTech',
     descripcion:
       'We build custom web applications, connect your systems and integrate AI to handle orders, invoices and requests without copying data by hand.',
-    ogTitulo: 'Almates: custom software and AI integration for businesses',
+    ogTitulo: 'AlmaTech: custom software and AI integration for businesses',
     ogDescripcion:
       'We build custom applications, connect your systems and integrate AI so your team can stop copying data by hand.',
-    ogAlt: 'Almates, one team, from interface to data',
+    ogAlt: 'AlmaTech, one team, from interface to data',
     empresa: {
       descripcion: 'Custom software development, system integration and artificial intelligence for businesses.',
       zonas: ['Latin America', 'United States'],
@@ -48,13 +48,13 @@ export const portada: Bilingue<TextosPortada> = {
     ],
   },
   es: {
-    titulo: 'Software a medida e integración de IA para empresas | Almates',
+    titulo: 'Software a medida e integración de IA para empresas | AlmaTech',
     descripcion:
       'Creamos aplicaciones web a medida, conectamos tus sistemas e integramos IA para gestionar pedidos, facturas y solicitudes sin copiar datos a mano.',
-    ogTitulo: 'Almates: software a medida e integración de IA para empresas',
+    ogTitulo: 'AlmaTech: software a medida e integración de IA para empresas',
     ogDescripcion:
       'Creamos aplicaciones a medida, conectamos tus sistemas e integramos IA para que tu equipo deje de copiar datos a mano.',
-    ogAlt: 'Almates, un solo equipo, de la interfaz a los datos',
+    ogAlt: 'AlmaTech, un solo equipo, de la interfaz a los datos',
     empresa: {
       descripcion: 'Desarrollo de software a medida, integración de sistemas e inteligencia artificial para empresas.',
       zonas: ['Latinoamérica', 'Estados Unidos'],

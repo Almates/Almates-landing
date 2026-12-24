@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { metadatos } from './metadatos';
 
-const base = { titulo: 'T | Almates', descripcion: 'D', ogTitulo: 'OG', ogDescripcion: 'OGD' };
+const base = { titulo: 'T | AlmaTech', descripcion: 'D', ogTitulo: 'OG', ogDescripcion: 'OGD' };
 
 describe('metadatos', () => {
   it('una página indexable lleva canonical y hreflang absolutos', () => {
@@ -25,7 +25,7 @@ describe('metadatos', () => {
 
   it('la tarjeta social española es la de español', () => {
     const m = metadatos({ ...base, pagina: 'inicio', idioma: 'es' });
-    expect(JSON.stringify(m.openGraph)).toContain('/assets/tarjeta-social-es.png');
+    expect(JSON.stringify(m.openGraph)).toContain('/assets/almatech-social-es.png');
     expect(JSON.stringify(m.openGraph)).toContain('es_LA');
   });
 });

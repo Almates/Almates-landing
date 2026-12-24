@@ -7,7 +7,7 @@ export const DATOS_LEGALES = {
   correo: 'almatech@tecalmates.com',
   conservacion: { es: '12 meses', en: '12 months' },
   plazo: { es: '10 días hábiles', en: '10 business days' },
-  fecha: '2026-12-22', // Fecha de la versión. Cámbiala cuando cambie un texto legal
+  fecha: '2026-12-23', // Fecha de la versión. Cámbiala cuando cambie un texto legal
 };
 
 export type DatosLegales = typeof DATOS_LEGALES;

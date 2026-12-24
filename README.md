@@ -1,8 +1,8 @@
-# Almates · Sitio de servicios de software
+# AlmaTech · Sitio de servicios de software
 
 ## 1. Qué es y requisitos
 
-Sitio de presentación de Almates: software a medida, integración de sistemas, automatización con IA y soporte. Incluye portada, tres páginas de servicio y páginas legales en inglés y español.
+Sitio de presentación de AlmaTech: software a medida, integración de sistemas, automatización con IA y soporte. Incluye portada, tres páginas de servicio y páginas legales en inglés y español.
 
 Está construido con Next.js 16 y su App Router, React 19, TypeScript y Tailwind CSS 4. Las animaciones usan `motion`, CSS y WebGL. `next.config.ts` configura `output: 'export'`: la publicación consiste en archivos estáticos dentro de `out/`.
 
@@ -122,7 +122,7 @@ Los dominios del script están escritos en `data-domains` dentro de `components/
 
 ## 7. Contacto con Google Workspace
 
-El formulario usa [Google Apps Script](integraciones/google/Contacto.gs) para registrar cada oportunidad en una hoja privada de Google Sheets y enviar los avisos desde la cuenta de Almates con MailApp. Consulta la [guía de configuración y pruebas](integraciones/google/README.md).
+El formulario usa [Google Apps Script](integraciones/google/Contacto.gs) para registrar cada oportunidad en una hoja privada de Google Sheets y enviar los avisos desde la cuenta de AlmaTech con MailApp. Consulta la [guía de configuración y pruebas](integraciones/google/README.md).
 
 La compilación de producción toma `NEXT_PUBLIC_CONTACTO_URL` de `.env.production`. Solo contiene la URL pública de la aplicación web que acaba en `/exec`. En desarrollo, si no se configura esa variable, la página deshabilita el envío y permite escribir por correo. El enlace de correo también funciona sin JavaScript.
 

@@ -8,6 +8,7 @@ for (const idioma of IDIOMAS) {
       await page.goto(ruta(pagina, idioma));
       const ficha = page.locator('main .ficha');
       await expect(ficha).toContainText(DATOS_LEGALES.titular);
+      await expect(ficha).toContainText('AlmaTech');
       await expect(ficha).toContainText(DATOS_LEGALES.identificacion);
       await expect(ficha).toContainText(DATOS_LEGALES.domicilio);
       await expect(ficha.getByRole('link')).toHaveAttribute('href', `mailto:${DATOS_LEGALES.correo}`);

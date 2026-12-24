@@ -59,7 +59,7 @@ export function Pie({ idioma, pagina }: { idioma: Idioma; pagina: PaginaMarco })
           {/* Logotipo SVG estático: next/image no aporta nada en una exportación estática. El alto va fijo porque el preflight de Tailwind pone `height: auto`. */}
           <a href={inicio || '#home'} aria-label={t.inicio}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="h-7" src="/assets/almates.svg" width={152} height={28} alt="" />
+            <img className="h-7 w-auto" src="/assets/almatech.svg" width={171} height={28} alt="" />
           </a>
           <p className="mt-[1.2rem] max-w-[15em] text-[1.1rem] text-balance text-[#b9c8de]">{t.lema}</p>
           <a

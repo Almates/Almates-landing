@@ -15,7 +15,7 @@ const consulta = {
   acepta: true, privacidad: DATOS_LEGALES.fecha, web: '',
 };
 
-type Mensaje = { to: string; replyTo: string; subject: string; body: string; htmlBody: string; inlineImages: { almates: Buffer } };
+type Mensaje = { name: string; to: string; replyTo: string; subject: string; body: string; htmlBody: string; inlineImages: { almatech: Buffer } };
 
 // Ejecutamos el .gs que se despliega con sustitutos locales de las APIs de Google.
 function entorno() {
@@ -95,8 +95,10 @@ describe('Google Workspace', () => {
     expect(cliente.htmlBody).toContain('lang="' + idioma + '"');
     expect(cliente.htmlBody).toContain('mailto:' + DATOS_LEGALES.correo);
     for (const mensaje of [equipo, cliente]) {
-      expect(mensaje.htmlBody).toContain('cid:almates');
-      expect(mensaje.inlineImages.almates.equals(cabecera)).toBe(true);
+      expect(mensaje.name).toBe('AlmaTech');
+      expect(mensaje.htmlBody).toContain('alt="AlmaTech"');
+      expect(mensaje.htmlBody).toContain('cid:almatech');
+      expect(mensaje.inlineImages.almatech.equals(cabecera)).toBe(true);
       expect(mensaje.htmlBody).toContain(consulta.id.slice(0, 8).toUpperCase());
     }
     expect(equipo.htmlBody).toContain(enlace);

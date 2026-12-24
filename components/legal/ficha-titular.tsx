@@ -48,7 +48,7 @@ export function FichaTitular({ idioma }: { idioma: Idioma }) {
   const domicilio = DATOS_LEGALES.domicilio.trim();
   const filas: { etiqueta: string; valor: ReactNode }[] = [
     { etiqueta: t.titular, valor: <Dato valor={DATOS_LEGALES.titular} pendiente={t.pendienteTitular} /> },
-    { etiqueta: t.marca, valor: 'Almates' },
+    { etiqueta: t.marca, valor: 'AlmaTech' },
     { etiqueta: t.identificacion, valor: <Dato valor={DATOS_LEGALES.identificacion} pendiente={t.pendienteIdentificacion} /> },
     { etiqueta: t.direccion, valor: <Dato valor={domicilio && `${domicilio}, ${t.pais}`} pendiente={t.pendienteDireccion} /> },
     { etiqueta: t.correo, valor: <Correo /> },

@@ -10,10 +10,10 @@ export const viewport = VIEWPORT_OSCURO;
 const base = metadatos({
   pagina: 'inicio',
   idioma: 'en',
-  titulo: 'Page not found | Almates',
-  descripcion: 'This page doesn’t exist on the Almates website.',
+  titulo: 'Page not found | AlmaTech',
+  descripcion: 'This page doesn’t exist on the AlmaTech website.',
   ogTitulo: 'Page not found',
-  ogDescripcion: 'This page doesn’t exist on the Almates website.',
+  ogDescripcion: 'This page doesn’t exist on the AlmaTech website.',
   indexable: false,
 });
 

@@ -9,7 +9,7 @@ import type { Bilingue } from '@/lib/rutas';
 export const privacidad: Bilingue<PaginaLegal> = {
   es: {
     titulo: 'Política de privacidad',
-    descripcion: 'Qué datos recoge la web de Almates, para qué se usan, cuánto tiempo se guardan y cómo pedir que se corrijan o se borren.',
+    descripcion: 'Qué datos recoge la web de AlmaTech, para qué se usan, cuánto tiempo se guardan y cómo pedir que se corrijan o se borren.',
     resumen: [
       'Recogemos lo que nos escribes para contactarnos y el registro técnico básico de visitas del servidor.',
       'Usamos tus datos para responderte. No los vendemos ni te enviamos publicidad.',
@@ -149,7 +149,7 @@ export const privacidad: Bilingue<PaginaLegal> = {
   },
   en: {
     titulo: 'Privacy policy',
-    descripcion: 'What data the Almates website collects, what it is used for, how long it is kept and how to ask for it to be corrected or deleted.',
+    descripcion: 'What data the AlmaTech website collects, what it is used for, how long it is kept and how to ask for it to be corrected or deleted.',
     resumen: [
       'We collect what you write to contact us and the server’s basic technical log of visits.',
       'We use your data to reply to you. We don’t sell it or send you advertising.',

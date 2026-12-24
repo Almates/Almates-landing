@@ -17,7 +17,7 @@ export interface MenuTextos {
 export const menu: Bilingue<MenuTextos> = {
   es: {
     saltar: 'Saltar al contenido',
-    inicio: 'Almates, inicio',
+    inicio: 'AlmaTech, inicio',
     abrir: 'Abrir menú',
     cerrar: 'Cerrar menú',
     navegacion: 'Principal',
@@ -30,7 +30,7 @@ export const menu: Bilingue<MenuTextos> = {
   },
   en: {
     saltar: 'Skip to content',
-    inicio: 'Almates, home',
+    inicio: 'AlmaTech, home',
     abrir: 'Open menu',
     cerrar: 'Close menu',
     navegacion: 'Main',

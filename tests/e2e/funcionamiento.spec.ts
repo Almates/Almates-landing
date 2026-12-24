@@ -24,6 +24,25 @@ test('El selector de idioma cambia la página de servicio a español y vuelve a 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+for (const [ruta, ancho, tarjeta] of [['/', 1280, 'almatech-social.png'], ['/es/', 375, 'almatech-social-es.png']] as const) {
+  test('AlmaTech en portada, formulario y vista compartida de ' + ruta, async ({ page }, info) => {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.goto(ruta);
+    await expect(page).toHaveTitle(/\| AlmaTech$/);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'AlmaTech');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://tecalmates.com/assets/' + tarjeta);
+    const inicio = page.locator('header').first().getByRole('link', { name: /^AlmaTech,/ });
+    await expect(inicio).toBeVisible();
+    await expect(page.locator('footer')).toContainText('AlmaTech');
+    await expect(page.locator('#contact button[type=submit]')).toContainText('AlmaTech');
+    await expect(page.locator('#contact label[for=acepta], #contact label:has(#acepta)')).toContainText('AlmaTech');
+    const logos = page.locator('header img[src*="almatech"], footer img[src*="almatech"]');
+    await expect(logos).toHaveCount(3);
+    await expect.poll(() => logos.evaluateAll(imgs => imgs.every(img => (img as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    await page.screenshot({ path: info.outputPath('portada-' + ancho + '.png') });
+  });
+}
+
 test('El botón del menú móvil abre y cierra la navegación', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');
@@ -93,8 +112,8 @@ test.describe('Escenas de Proceso', () => {
 });
 
 for (const { ruta, idioma, asunto } of [
-  { ruta: '/', idioma: 'inglés', asunto: 'subject=Project%20with%20Almates' },
-  { ruta: '/es/', idioma: 'español', asunto: 'subject=Proyecto%20con%20Almates' },
+  { ruta: '/', idioma: 'inglés', asunto: 'subject=Project%20with%20AlmaTech' },
+  { ruta: '/es/', idioma: 'español', asunto: 'subject=Proyecto%20con%20AlmaTech' },
 ]) {
   test(`El enlace de correo de contacto incluye el asunto en ${idioma}`, async ({ page }) => {
     await page.goto(ruta);

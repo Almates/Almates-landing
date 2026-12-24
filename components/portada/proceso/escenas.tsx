@@ -120,7 +120,7 @@ export function EscenaPrototipo({ textos }: { textos: TextosPrototipo }) {
         <path className="l-visto" d="m-43 .5 4.500 4.500 8.500-9.500" /><text className="l-t-blanco l-izq" x="-21" y="5">{textos.acuerdo}</text>
       </g></g>
       <circle className="l-toque b-toque" r="20" opacity="0" cx="382" cy="140" />
-      <g className="b-puntero" opacity="0"><path className="l-puntero l-azul" d="M0 0 18 9.500 10 12 6.300 19.500z" /><rect className="l-azul" x="14" y="18" width="74" height="24" rx="6" /><text className="l-t-blanco l-t-menor" x="51" y="34.500">{textos.almates}</text></g>
+      <g className="b-puntero" opacity="0"><path className="l-puntero l-azul" d="M0 0 18 9.500 10 12 6.300 19.500z" /><rect className="l-azul" x="14" y="18" width="74" height="24" rx="6" /><text className="l-t-blanco l-t-menor" x="51" y="34.500">{textos.marca}</text></g>
       <g className="b-puntero" opacity="0"><path className="l-puntero l-tinta" d="M0 0 18 9.500 10 12 6.300 19.500z" /><rect className="l-tinta" x="14" y="18" width="84" height="24" rx="6" /><text className="l-t-blanco l-t-menor" x="56" y="34.500">{textos.tuEquipo}</text></g>
     </>
   );
@@ -235,7 +235,7 @@ export function EscenaLanzamiento({ textos }: { textos: TextosLanzamiento }) {
         <circle className="l-verde" cx="-84" r="12" /><path className="l-visto" d="m-89 .5 3.500 3.500 7-7.500" /><text className="l-izq" x="-62" y="5">{textos.avisoEquipo}</text>
       </g></g>
       <g className="d-toques"><circle className="l-toque" r="18" cx="330" cy="60" opacity="0" /><circle className="l-toque" r="18" cx="49" cy="137" opacity="0" /><circle className="l-toque" r="18" cx="49" cy="181" opacity="0" /><circle className="l-toque" r="18" cx="381" cy="265" opacity="0" /><circle className="l-toque" r="18" cx="49" cy="225" opacity="0" /></g>
-      <g className="d-puntero" opacity="0"><path className="l-puntero l-azul" d="M0 0 18 9.500 10 12 6.300 19.500z" /><rect className="l-azul" x="14" y="18" width="74" height="24" rx="6" /><text className="l-t-blanco l-t-menor" x="51" y="34.500">{textos.almates}</text></g>
+      <g className="d-puntero" opacity="0"><path className="l-puntero l-azul" d="M0 0 18 9.500 10 12 6.300 19.500z" /><rect className="l-azul" x="14" y="18" width="74" height="24" rx="6" /><text className="l-t-blanco l-t-menor" x="51" y="34.500">{textos.marca}</text></g>
       <g className="d-puntero" opacity="0"><path className="l-puntero l-tinta" d="M0 0 18 9.500 10 12 6.300 19.500z" /><rect className="l-tinta" x="14" y="18" width="56" height="24" rx="6" /><text className="l-t-blanco l-t-menor" x="42" y="34.500">{textos.lucia}</text></g>
       <g className="d-puntero" opacity="0"><path className="l-puntero l-verde" d="M0 0 18 9.500 10 12 6.300 19.500z" /><rect className="l-verde" x="14" y="18" width="50" height="24" rx="6" /><text className="l-t-blanco l-t-menor" x="39" y="34.500">{textos.ivan}</text></g>
     </>

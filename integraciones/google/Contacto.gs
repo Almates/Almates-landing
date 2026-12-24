@@ -1,7 +1,7 @@
-// Aplicación web de Google Apps Script para la web estática de Almates.
+// Aplicación web de Google Apps Script para la web estática de AlmaTech.
 // Desplegar el archivo completo que genera preparar.mjs. Nunca se publica la hoja.
 const BUZON = 'almatech@tecalmates.com';
-const PRIVACIDAD = '2026-12-22';
+const PRIVACIDAD = '2026-12-23';
 const TIPOS = ['una aplicación a medida', 'una integración entre sistemas', 'una automatización con IA',
   'soporte para un sistema', 'otro tipo de proyecto'];
 const PROGRAMAS = ['correo', 'Excel', 'WhatsApp', 'una tienda online', 'un ERP', 'un programa propio'];
@@ -10,7 +10,7 @@ const CABECERA = ['ID', 'Recibida', 'Correo', 'Etapa', 'Nombre', 'Empresa', 'Tel
   'Responsable', 'Aviso al equipo', 'Confirmación', 'Huella'];
 const ETAPAS = ['Nueva', 'Contactada', 'Reunión', 'Propuesta', 'Ganada', 'Perdida'];
 const HOJA = 'Oportunidades';
-const CLAVE = 'ALMATES_SHEET_ID';
+const CLAVE = 'ALMATES_SHEET_ID'; // Propiedad de producción. Conserva la hoja existente al cambiar la marca.
 
 function instalar() {
   if (Session.getEffectiveUser().getEmail().toLowerCase() !== BUZON) {
@@ -18,7 +18,7 @@ function instalar() {
   }
   const propiedades = PropertiesService.getScriptProperties();
   if (!propiedades.getProperty(CLAVE)) {
-    const libro = SpreadsheetApp.create('Almates - Oportunidades comerciales');
+    const libro = SpreadsheetApp.create('AlmaTech - Oportunidades comerciales');
     const hoja = libro.getSheets()[0].setName(HOJA);
     const cabecera = hoja.getRange(1, 1, 1, CABECERA.length);
     cabecera.setValues([CABECERA]).setBackground('#0B1D39').setFontColor('#FFFFFF').setFontWeight('bold');

@@ -10,10 +10,10 @@ test.beforeAll(() => {
 });
 
 for (const plantilla of ['es', 'en', 'equipo']) {
-  test('correo adaptable de Almates · ' + plantilla, async ({ page }, info) => {
+  test('correo adaptable de AlmaTech · ' + plantilla, async ({ page }, info) => {
     const html = readFileSync(new URL('generado/' + plantilla + '.html', google), 'utf8');
     await page.setContent(html);
-    const logo = page.getByRole('img', { name: 'Almates' });
+    const logo = page.getByRole('img', { name: 'AlmaTech' });
     await expect(logo).toBeVisible();
     expect(await logo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(600);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

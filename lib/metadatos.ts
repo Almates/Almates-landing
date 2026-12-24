@@ -17,7 +17,7 @@ interface Opciones {
 }
 
 export function metadatos({ pagina, idioma, titulo, descripcion, ogTitulo, ogDescripcion, ogAlt, indexable = true }: Opciones): Metadata {
-  const imagen = `${WEB}/assets/${idioma === 'es' ? 'tarjeta-social-es.png' : 'tarjeta-social.png'}`;
+  const imagen = `${WEB}/assets/${idioma === 'es' ? 'almatech-social-es.png' : 'almatech-social.png'}`;
   return {
     // Sin metadataBase: Next quita la barra final de https://tecalmates.com/ al resolver URL relativas. Todo va absoluto.
     title: { absolute: titulo },
@@ -28,7 +28,7 @@ export function metadatos({ pagina, idioma, titulo, descripcion, ogTitulo, ogDes
     ...(indexable && {
       openGraph: {
         type: 'website',
-        siteName: 'Almates',
+        siteName: 'AlmaTech',
         locale: idioma === 'en' ? 'en_US' : 'es_LA',
         alternateLocale: idioma === 'en' ? 'es_LA' : 'en_US',
         title: ogTitulo,

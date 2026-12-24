@@ -29,8 +29,8 @@ export interface TextosPrototipo {
   peticionCambio: string;
   /** Estado de aprobación del prototipo. */
   acuerdo: string;
-  /** Nombre junto al puntero de Almates. */
-  almates: string;
+  /** Nombre junto al puntero de AlmaTech. */
+  marca: string;
   /** Etiqueta junto al puntero del equipo cliente. */
   tuEquipo: string;
 }
@@ -61,8 +61,8 @@ export interface TextosLanzamiento {
   entrar: string;
   /** Confirmación de que el equipo ya usa la aplicación. */
   avisoEquipo: string;
-  /** Nombre junto al puntero de Almates. */
-  almates: string;
+  /** Nombre junto al puntero de AlmaTech. */
+  marca: string;
   /** Nombre junto al puntero de Lucía. */
   lucia: string;
   /** Nombre junto al puntero de Iván. */
@@ -138,7 +138,7 @@ export const proceso: Bilingue<ProcesoTextos> = {
         agenda: 'Agenda',
         peticionCambio: 'La agenda, arriba',
         acuerdo: 'Acordado',
-        almates: 'Almates',
+        marca: 'AlmaTech',
         tuEquipo: 'Tu equipo',
       },
       desarrollo: {
@@ -162,7 +162,7 @@ export const proceso: Bilingue<ProcesoTextos> = {
         hora: '11:00',
         entrar: 'Entrar',
         avisoEquipo: 'Tu equipo ya lo usa',
-        almates: 'Almates',
+        marca: 'AlmaTech',
         lucia: 'Lucía',
         ivan: 'Iván',
       },
@@ -221,7 +221,7 @@ export const proceso: Bilingue<ProcesoTextos> = {
         agenda: 'Schedule',
         peticionCambio: 'Schedule on top',
         acuerdo: 'Approved',
-        almates: 'Almates',
+        marca: 'AlmaTech',
         tuEquipo: 'Your team',
       },
       desarrollo: {
@@ -245,7 +245,7 @@ export const proceso: Bilingue<ProcesoTextos> = {
         hora: '11:00',
         entrar: 'Join',
         avisoEquipo: 'Your team is using it',
-        almates: 'Almates',
+        marca: 'AlmaTech',
         lucia: 'Lucía',
         ivan: 'Iván',
       },

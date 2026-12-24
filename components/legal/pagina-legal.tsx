@@ -28,7 +28,7 @@ export function metadatosLegal(pagina: PaginaDeLegal, idioma: Idioma, contenido:
   const { openGraph, twitter, ...resto } = metadatos({
     pagina,
     idioma,
-    titulo: `${titulo} | Almates`,
+    titulo: `${titulo} | AlmaTech`,
     descripcion,
     ogTitulo: titulo,
     ogDescripcion: descripcion,

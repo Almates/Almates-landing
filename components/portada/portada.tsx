@@ -26,14 +26,14 @@ function datosPortada(idioma: Idioma) {
   const x = portada[idioma];
   const inicio = url('inicio', idioma);
   const empresa = `${WEB}/#empresa`;
-  const imagen = `${WEB}/assets/${idioma === 'es' ? 'tarjeta-social-es.png' : 'tarjeta-social.png'}`;
+  const imagen = `${WEB}/assets/${idioma === 'es' ? 'almatech-social-es.png' : 'almatech-social.png'}`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Organization',
         '@id': empresa,
-        name: 'Almates',
+        name: 'AlmaTech',
         url: inicio,
         logo: `${WEB}/assets/icono-180.png`,
         image: imagen,
@@ -42,7 +42,7 @@ function datosPortada(idioma: Idioma) {
         areaServed: x.empresa.zonas,
         contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'almatech@tecalmates.com', availableLanguage: ['en', 'es'] },
       },
-      { '@type': 'WebSite', '@id': `${WEB}/#web`, url: inicio, name: 'Almates', inLanguage: idioma, publisher: { '@id': empresa } },
+      { '@type': 'WebSite', '@id': `${WEB}/#web`, url: inicio, name: 'AlmaTech', inLanguage: idioma, publisher: { '@id': empresa } },
       {
         '@type': 'WebPage',
         '@id': `${inicio}#pagina`,

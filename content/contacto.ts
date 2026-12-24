@@ -103,10 +103,10 @@ export const contacto: Bilingue<ContactoTextos> = {
     permiso: {
       antes: 'He leído la ',
       enlace: 'política de privacidad',
-      despues: ' y autorizo a Almates a usar mis datos para responderme.',
+      despues: ' y autorizo a AlmaTech a usar mis datos para responderme.',
     },
     nota: 'Usamos tus datos solo para responderte.',
-    enviar: 'Enviar a Almates',
+    enviar: 'Enviar a AlmaTech',
     enviando: 'Enviando…',
     recibido: {
       titulo: 'Recibido, {0}.',
@@ -138,7 +138,7 @@ export const contacto: Bilingue<ContactoTextos> = {
     correo: {
       antes: 'O escríbenos directamente a',
       direccion: 'almatech@tecalmates.com',
-      asunto: 'Proyecto con Almates',
+      asunto: 'Proyecto con AlmaTech',
       copiar: 'Copiar correo',
       copiado: 'Correo copiado',
       seleccionada: 'Dirección seleccionada. Usa la opción Copiar.',
@@ -199,10 +199,10 @@ export const contacto: Bilingue<ContactoTextos> = {
     permiso: {
       antes: 'I have read the ',
       enlace: 'privacy policy',
-      despues: ' and authorize Almates to use my data to reply to me.',
+      despues: ' and authorize AlmaTech to use my data to reply to me.',
     },
     nota: 'We only use your data to reply to you.',
-    enviar: 'Send to Almates',
+    enviar: 'Send to AlmaTech',
     enviando: 'Sending…',
     recibido: {
       titulo: 'Got it, {0}.',
@@ -234,7 +234,7 @@ export const contacto: Bilingue<ContactoTextos> = {
     correo: {
       antes: 'Or write to us directly at',
       direccion: 'almatech@tecalmates.com',
-      asunto: 'Project with Almates',
+      asunto: 'Project with AlmaTech',
       copiar: 'Copy email',
       copiado: 'Email copied',
       seleccionada: 'Address selected. Use the Copy option.',

@@ -6,7 +6,7 @@ const id = 'abce1234-ef01-4723-b432-9876affedcba';
 const datos = {
   id, idioma: 'es', nombre: 'Ana', correo: 'ana@example.com', tarea: 'Recibir solicitudes',
   tipo: 'una aplicación a medida', programas: ['Excel'], empresa: '', telefono: '',
-  privacidad: '2026-12-22', acepta: true, web: '',
+  privacidad: '2026-12-23', acepta: true, web: '',
 } as const;
 
 afterEach(() => vi.unstubAllGlobals());

@@ -34,7 +34,7 @@ function plantillaCorreo_(en, vistaPrevia, titulo, contenido, interno) {
   return `<!doctype html>
 <html lang="${en ? 'en' : 'es'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="x-apple-disable-message-reformatting"><title>${titulo} · Almates</title>
+<meta name="x-apple-disable-message-reformatting"><title>${titulo} · AlmaTech</title>
 <style>
   body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
   table,td{mso-table-lspace:0;mso-table-rspace:0}
@@ -60,13 +60,13 @@ function plantillaCorreo_(en, vistaPrevia, titulo, contenido, interno) {
 <!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table ${TABLA_CORREO} width="100%" bgcolor="#FFFFFF" style="max-width:640px;table-layout:fixed;border-radius:18px;box-shadow:0 5px 24px #0b1d390d">
 <tr><td bgcolor="#0B1D39" style="border-radius:18px 18px 0 0">
-<a href="${web}" style="text-decoration:none"><img src="cid:almates" width="640" alt="Almates" style="display:block;width:100%;max-width:640px;height:auto;border:0;border-radius:18px 18px 0 0;color:white;font:700 30px/64px ${FUENTE_CORREO}"></a>
+<a href="${web}" style="text-decoration:none"><img src="cid:almatech" width="640" alt="AlmaTech" style="display:block;width:100%;max-width:640px;height:auto;border:0;border-radius:18px 18px 0 0;color:white;font:700 30px/64px ${FUENTE_CORREO}"></a>
 </td></tr>
 <tr><td class="contenido" style="padding:36px 42px 30px;font:16px/26px ${FUENTE_CORREO};color:#0B1D39;word-wrap:break-word;overflow-wrap:anywhere">
 <h1 class="titulo" style="font:700 36px/42px ${FUENTE_CORREO};letter-spacing:-1.4px;margin:0;color:#0B1D39">${titulo}<span style="color:#174EDD">.</span></h1>
 ${contenido}
 <table ${TABLA_CORREO} width="100%" style="margin-top:32px;border-top:1px solid #D8E2EF"><tr>
-<td class="firma" style="padding-top:21px;font:700 15px/22px ${FUENTE_CORREO};color:#0B1D39">${interno ? 'Almates' : en ? 'The Almates team' : 'El equipo de Almates'}</td>
+<td class="firma" style="padding-top:21px;font:700 15px/22px ${FUENTE_CORREO};color:#0B1D39">${interno ? 'AlmaTech' : en ? 'The AlmaTech team' : 'El equipo de AlmaTech'}</td>
 <td align="right" class="firma" style="padding-top:21px;font:14px/22px ${FUENTE_CORREO}"><a style="text-decoration:none;color:#174EDD" href="${web}">tecalmates.com</a></td>
 </tr></table>
 </td></tr></table>
@@ -95,7 +95,7 @@ function confirmacionCorreo_(ref, recibida, en) {
   const descripcion = en
     ? 'Thanks for reaching out. Our team will review your message and reply to this email address.'
     : 'Gracias por escribirnos. Nuestro equipo revisará tu mensaje y te responderá a esta dirección de correo.';
-  const asunto = (en ? 'Almates received your request' : 'Almates recibió tu consulta') + ' · ' + ref;
+  const asunto = (en ? 'AlmaTech received your request' : 'AlmaTech recibió tu consulta') + ' · ' + ref;
   const responder = 'mailto:' + BUZON + '?subject=' + encodeURIComponent('Re: ' + asunto);
   const accion = accionCorreo_(responder, en ? 'Add details' : 'Añadir detalles',
     en ? 'or reply directly to this email.' : 'o responde directamente a este correo.');
@@ -104,7 +104,7 @@ function confirmacionCorreo_(ref, recibida, en) {
     subject: asunto,
     body: [titulo + '.', descripcion, (en ? 'Reference' : 'Referencia') + ' #' + ref + ' · ' + fecha,
       en ? 'Reply to this email to add details.' : 'Para añadir detalles, responde a este correo.',
-      (en ? 'The Almates team' : 'El equipo de Almates') + '\n' + SITIO_CORREO + (en ? '/' : '/es/')].join('\n\n'),
+      (en ? 'The AlmaTech team' : 'El equipo de AlmaTech') + '\n' + SITIO_CORREO + (en ? '/' : '/es/')].join('\n\n'),
     htmlBody: plantillaCorreo_(en, descripcion, titulo, html, false),
   };
 }
@@ -119,7 +119,7 @@ function avisoCorreo_(r, ref, urlHoja) {
     <td class="contacto" width="112" valign="top" style="padding:0 0 8px;font:14px/22px ${FUENTE_CORREO};color:#506784">${k}</td>
     <td class="contacto detalle" style="padding:0 0 8px;font:600 15px/22px ${FUENTE_CORREO};color:#0B1D39;word-break:break-word;overflow-wrap:anywhere">${textoHtml_(v)}</td>
   </tr>`).join('');
-  const mailto = 'mailto:' + encodeURIComponent(r[2]).replace('%40','@') + '?subject=' + encodeURIComponent('Almates · ' + (r[10] === 'en' ? 'Your request' : 'Tu consulta') + ' #' + ref);
+  const mailto = 'mailto:' + encodeURIComponent(r[2]).replace('%40','@') + '?subject=' + encodeURIComponent('AlmaTech · ' + (r[10] === 'en' ? 'Your request' : 'Tu consulta') + ' #' + ref);
   const enlace = `<a href="${textoHtml_(urlHoja)}" style="color:#174EDD;text-decoration:underline">Abrir en Google Sheets</a>`;
   const html = `<p style="margin:10px 0 0;color:#465B73">Solicitud de ${textoHtml_(proyecto)}</p>
     ${fichaCorreo_(ref, fechaCorreo_(r[1], false), false)}
@@ -130,26 +130,26 @@ function avisoCorreo_(r, ref, urlHoja) {
     subject: 'Nueva oportunidad web ' + ref,
     body: ['Nueva consulta #' + ref + ' desde tecalmates.com', 'Proyecto: ' + proyecto, '',
       ...datos.map(([k,v]) => k + ': ' + v), '', r[8], '', 'Google Sheets', urlHoja].join('\n'),
-    htmlBody: plantillaCorreo_(false, 'Consulta en ' + idioma.toLowerCase() + ' · ' + ref + ' · Formulario de Almates', 'Nueva oportunidad', html, true),
+    htmlBody: plantillaCorreo_(false, 'Consulta en ' + idioma.toLowerCase() + ' · ' + ref + ' · Formulario de AlmaTech', 'Nueva oportunidad', html, true),
   };
 }
 
 function mensajes_(r, urlHoja) {
   const ref = String(r[0]).slice(0, 8).toUpperCase();
   if (!/^[0-9A-F]{8}$/.test(ref) || !correoValido_(r[2])) throw new Error('Datos de contacto inválidos.');
-  const inlineImages = { almates: Utilities.newBlob(Utilities.base64Decode(imagenCorreo_()), 'image/jpeg', 'Almates.jpg') };
+  const inlineImages = { almatech: Utilities.newBlob(Utilities.base64Decode(imagenCorreo_()), 'image/jpeg', 'AlmaTech.jpg') };
   return [
-    { to: BUZON, replyTo: r[2], name: 'Almates', inlineImages, ...avisoCorreo_(r, ref, urlHoja) },
-    { to: r[2], replyTo: BUZON, name: 'Almates', inlineImages, ...confirmacionCorreo_(ref, r[1], r[10] === 'en') },
+    { to: BUZON, replyTo: r[2], name: 'AlmaTech', inlineImages, ...avisoCorreo_(r, ref, urlHoja) },
+    { to: r[2], replyTo: BUZON, name: 'AlmaTech', inlineImages, ...confirmacionCorreo_(ref, r[1], r[10] === 'en') },
   ];
 }
 
 // Prueba manual desde el editor. No agrega oportunidades ni recibe direcciones externas.
 function probarCorreos() {
-  if (Session.getEffectiveUser().getEmail().toLowerCase() !== BUZON) throw new Error('Usa la cuenta de Almates.');
+  if (Session.getEffectiveUser().getEmail().toLowerCase() !== BUZON) throw new Error('Usa la cuenta de AlmaTech.');
   const url = hoja_().getParent().getUrl();
-  const fila = [Utilities.getUuid(), new Date(), BUZON, 'Nueva', 'Prueba interna', 'Almates', '',
-    TIPOS[1], 'Prueba de la plantilla de Almates. Queremos conectar la tienda con el sistema de inventario.\nNo requiere respuesta.', 'Excel, correo', 'es'];
+  const fila = [Utilities.getUuid(), new Date(), BUZON, 'Nueva', 'Prueba interna', 'AlmaTech', '',
+    TIPOS[1], 'Prueba de la plantilla de AlmaTech. Queremos conectar la tienda con el sistema de inventario.\nNo requiere respuesta.', 'Excel, correo', 'es'];
   const [aviso, es] = mensajes_(fila, url);
   fila[0] = Utilities.getUuid();
   fila[10] = 'en';
